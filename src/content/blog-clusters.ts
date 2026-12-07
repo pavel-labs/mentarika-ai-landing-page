@@ -45,6 +45,7 @@ export const BLOG_CLUSTERS: BlogClusterDefinition[] = [
       secondaryHref: '/resources',
     },
     slugs: [
+      'interview-practice-for-a-specific-job',
       'behavioral-interview-prep-for-software-engineers',
       'how-to-answer-tell-me-about-yourself-engineering',
     ],
