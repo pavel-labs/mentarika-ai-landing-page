@@ -1,61 +1,60 @@
 ---
-title: 'How to practice system design interviews when you are alone'
+title: 'How to practice system design interviews on your own'
 date: 2026-05-19
 locale: en
-summary: 'Solo system design prep breaks when nobody pushes on scope, trade-offs, or failure modes. The fix is a more adversarial practice loop.'
+summary: 'Practicing system design alone is easy to fake: you draw boxes and it feels like progress. Here is how to practice so that the hard questions still get asked.'
 ---
 
-System design prep is easy to fake.
+System design practice is easy to fake. You open a blank page, draw a few boxes – load
+balancer, cache, queue, database – and it feels like progress. Then a real interviewer asks:
+why is the cache there? What happens when writes double? What changes if users are in two
+regions? What breaks first if traffic jumps ten times?
 
-You open a blank canvas, sketch a few boxes, say "load balancer, cache, queue, database,"
-and it feels productive. Then a real interviewer asks why that cache exists, where the
-write bottleneck moves, how multi-region changes the design, or what breaks first under
-unexpected traffic.
+That is where most people get stuck. Not because they do not know the words, but because
+nobody made them explain the reasons.
 
-That is usually the gap. Not raw concepts. Pressure on reasoning.
+## Why practicing alone stalls
 
-## Why solo prep often stalls
+On your own you skip the slow parts:
 
-When you practice alone, you tend to skip the parts that feel slow:
+- asking what exactly the system has to do;
+- agreeing on a small first version;
+- picking one trade-off and defending it, instead of listing five;
+- walking through what breaks and how you would notice.
 
-- clarifying requirements,
-- defining the first version tightly,
-- defending one trade-off instead of naming five,
-- and walking through failure modes in detail.
+With nobody asking questions, you can know all the right words and still not be able to
+explain a design.
 
-Without pushback, you can confuse breadth with depth.
+## A better way to practice alone
 
-## A better solo loop
+1. Take one narrow task. Not "design YouTube" but "design the view counter for YouTube
+   videos".
+2. Spend the first five minutes only on requirements: how many users, what must be fast, what
+   can be a little out of date.
+3. Draw the simplest design that works. Only then make it bigger.
+4. Ask yourself three questions about it: where is the bottleneck, what happens when one part
+   fails, what costs the most.
+5. Record yourself and listen back. Mark every place where you said "and then we just scale
+   it" without saying how.
 
-If you do not have a human interviewer every week, structure the session so something still
-pushes back.
+Step 5 shows you exactly where a real interviewer would dig in.
 
-1. Pick one narrow prompt, not a giant domain.
-2. Spend the first minutes only on requirements and success criteria.
-3. Commit to a smallest viable design before expanding.
-4. Force at least one pass on scaling, bottlenecks, and failures.
-5. Review where your explanation became hand-wavy.
+## What a good practice interviewer does
 
-That is exactly where an interviewer changes the quality of the session: they keep asking
-the annoying but necessary next question.
+In system design, a "helpful" partner who finishes your answer for you does not help. You need
+someone who notices when you skipped an assumption, forgot what something costs to run, or
+stayed too general for your level.
 
-## What a useful mock interviewer should do
+A useful practice interviewer:
 
-For system design, "helpful" is often the wrong behavior. You do not need a coach that
-completes your answer for you. You need an interviewer that notices when you jumped past an
-assumption, ignored an operational cost, or stayed too abstract for your level.
+- fits the questions to your role and level;
+- keeps the task narrow;
+- asks "why" instead of accepting buzzwords;
+- tells you after the session which weak spots keep coming back.
 
-The practice loop gets much stronger when the system can:
+## How Mentarika helps
 
-- adapt by role and seniority,
-- keep the prompt constrained,
-- probe trade-offs instead of accepting buzzwords,
-- and summarize recurring weaknesses after the session.
-
-## What we are trying to build
-
-Mentarika is not meant to publish your internal architecture diagrams back to you or act like
-an over-eager tutor. The goal is narrower: simulate the pressure of defending a design in
-front of someone who keeps asking the next uncomfortable question.
-
-If that sounds closer to the practice loop you actually need, see the [launch details](/#waitlist).
+In Mentarika, system design is one of the topics you can pick for an interview, at junior,
+middle or senior level. The interviewer asks follow-up questions about your design, and the
+report shows which parts were weak and what to practice next. It is free on the web:
+[start an interview](https://app.mentarika.app).

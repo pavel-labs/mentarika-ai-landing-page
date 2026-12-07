@@ -1,52 +1,59 @@
 ---
-title: 'Jak samodzielnie ćwiczyć rozmowy z projektowania systemów'
+title: 'Jak samodzielnie ćwiczyć rozmowy z system designu'
 date: 2026-05-19
-summary: 'Samodzielne przygotowania do projektowania systemów zawodzą, gdy nikt nie dopytuje o zakres, kompromisy i tryby awarii. Rozwiązaniem jest bardziej wymagająca pętla ćwiczeń.'
 locale: pl
+summary: 'Samodzielne ćwiczenie system designu łatwo udawać: rysujesz prostokąty i wydaje się, że jest postęp. Jak ćwiczyć, żeby trudne pytania i tak padały.'
 ---
 
-Łatwo udawać, że ćwiczy się projektowanie systemów.
+System design łatwo ćwiczyć na niby. Otwierasz pustą stronę, rysujesz kilka prostokątów –
+load balancer, cache, kolejka, baza danych – i wydaje się, że praca idzie. A potem prawdziwy
+rekruter pyta: po co tu cache? Co się stanie, gdy zapisów będzie dwa razy więcej? Co się zmieni,
+jeśli użytkownicy są w dwóch regionach? Co padnie pierwsze, jeśli ruch wzrośnie dziesięciokrotnie?
 
-Otwierasz pustą planszę, rysujesz kilka prostokątów, mówisz „load balancer, cache, kolejka, baza danych” i masz poczucie, że zrobiłeś coś pożytecznego. Potem prawdziwa osoba prowadząca rozmowę pyta, po co jest ten cache, gdzie przeniesie się wąskie gardło zapisu, jak projekt zmieni się w środowisku wieloregionowym albo co jako pierwsze przestanie działać przy nieoczekiwanym ruchu.
+Właśnie tu potyka się większość. Nie dlatego, że nie znają słów, tylko dlatego, że nikt nie kazał
+im tłumaczyć powodów.
 
-Na tym zwykle polega problem. Nie na braku znajomości pojęć, lecz na braku presji na uzasadnienie.
+## Dlaczego samodzielne ćwiczenie stoi w miejscu
 
-## Dlaczego samodzielne ćwiczenia często stają w miejscu
+Sam pomijasz wolne części:
 
-Ćwicząc samodzielnie, łatwo pominąć elementy, które wydają się czasochłonne:
+- ustalenie, co dokładnie system ma robić;
+- umówienie się na małą pierwszą wersję;
+- wybór jednego kompromisu i obronę go, zamiast wymieniania pięciu;
+- przejście przez to, co może się zepsuć i jak byś to zauważył.
 
-- doprecyzowanie wymagań,
-- precyzyjne zdefiniowanie pierwszej wersji rozwiązania,
-- uzasadnienie jednego kompromisu zamiast wymieniania pięciu,
-- oraz szczegółowe omówienie trybów awarii.
+Kiedy nikt nie zadaje pytań, możesz znać wszystkie właściwe słowa i nadal nie umieć wytłumaczyć
+architektury.
 
-Bez pytań podważających łatwo pomylić szeroki zakres z głęboką analizą.
+## Jak lepiej ćwiczyć samemu
 
-## Lepsza samodzielna pętla ćwiczeń
+1. Weź jedno wąskie zadanie. Nie „zaprojektuj YouTube", tylko „zaprojektuj licznik wyświetleń
+   filmów na YouTube".
+2. Pierwsze pięć minut – tylko wymagania: ilu użytkowników, co musi działać szybko, co może być
+   trochę nieaktualne.
+3. Narysuj najprostszy projekt, który działa. Dopiero potem go rozbudowuj.
+4. Zadaj sobie trzy pytania: gdzie jest wąskie gardło, co się stanie, gdy padnie jedna część, co
+   kosztuje najwięcej.
+5. Nagraj się i odsłuchaj. Zaznacz każde miejsce, w którym powiedziałeś „a potem po prostu
+   skalujemy", nie mówiąc jak.
 
-Jeśli nie masz co tydzień dostępu do osoby prowadzącej rozmowę, zaplanuj sesję tak, by coś mimo wszystko stawiało opór.
+Krok 5 pokazuje dokładnie te miejsca, w które wszedłby prawdziwy rekruter.
 
-1. Wybierz jeden wąski temat, a nie ogromną dziedzinę.
-2. Przez pierwsze minuty zajmij się wyłącznie wymaganiami i kryteriami sukcesu.
-3. Zdecyduj się na najmniejszy działający projekt, zanim zaczniesz go rozbudowywać.
-4. Koniecznie przeanalizuj skalowanie, wąskie gardła i awarie.
-5. Zastanów się, w których miejscach wyjaśnienie stało się niekonkretne.
+## Co robi dobry rekruter treningowy
 
-Właśnie tu osoba prowadząca rozmowę zmienia jakość sesji: nie przestaje zadawać irytującego, ale koniecznego, kolejnego pytania.
+W system designie nie pomaga „pomocny" partner, który kończy odpowiedź za ciebie. Potrzebujesz
+kogoś, kto zauważy, że przeskoczyłeś założenie, zapomniałeś o kosztach utrzymania albo zostałeś
+zbyt ogólny jak na swój poziom.
 
-## Co powinna robić przydatna osoba prowadząca próbną rozmowę
+Przydatny rekruter treningowy:
 
-Przy projektowaniu systemów „pomocność” często oznacza niewłaściwe zachowanie. Nie potrzebujesz trenera, który dokończy za Ciebie odpowiedź. Potrzebujesz osoby prowadzącej rozmowę, która zauważy pominięte założenie, nieuwzględniony koszt operacyjny lub zbyt abstrakcyjne podejście jak na Twój poziom.
+- dobiera pytania do twojej roli i poziomu;
+- trzyma zadanie w wąskich ramach;
+- pyta „dlaczego", zamiast przyjmować modne słowa;
+- po sesji mówi, które słabe punkty się powtarzają.
 
-Pętla ćwiczeń działa znacznie lepiej, gdy system potrafi:
+## Jak pomaga Mentarika
 
-- dostosować się do roli i stażu,
-- utrzymywać wąski zakres zadania,
-- dociekać kompromisów zamiast przyjmować modne hasła,
-- oraz podsumować powtarzające się słabe strony po sesji.
-
-## Co próbujemy stworzyć
-
-Mentarika nie ma publikować z powrotem Twoich wewnętrznych diagramów architektury ani zachowywać się jak nadgorliwy korepetytor. Cel jest węższy: symulować presję uzasadniania projektu przed osobą, która bezustannie zadaje kolejne niewygodne pytanie.
-
-Jeśli to bardziej przypomina pętlę ćwiczeń, której potrzebujesz, zobacz [szczegóły uruchomienia](/#waitlist).
+W Mentarice system design to jeden z tematów, które możesz wybrać do rozmowy, na poziomie junior,
+middle lub senior. Rekruter dopytuje o twój projekt, a raport pokazuje, które części były słabe i
+co ćwiczyć dalej. Za darmo w przeglądarce: [zacznij rozmowę](https://app.mentarika.app).

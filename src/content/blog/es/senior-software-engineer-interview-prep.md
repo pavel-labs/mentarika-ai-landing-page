@@ -1,53 +1,57 @@
 ---
-title: 'Preparación para entrevistas de ingeniero de software sénior: qué cambia en este nivel'
+title: 'Cómo preparar una entrevista para ingeniero senior: qué cambia en este nivel'
 date: 2026-05-19
-summary: 'Las entrevistas sénior no son simplemente entrevistas júnior más difíciles. La atención se desplaza hacia el criterio, las compensaciones y cómo trabajas en sistemas complejos.'
 locale: es
+summary: 'Una entrevista senior no es una entrevista junior más difícil. Importa menos si resolviste la tarea y más cómo tomas decisiones.'
 ---
 
-Muchos candidatos se preparan para las entrevistas sénior haciendo más de lo que hacían para prepararse en un nivel intermedio.
+Mucha gente prepara una entrevista senior igual que preparó la de middle, solo que con problemas
+más difíciles.
 
-Eso ayuda un poco, pero pasa por alto el verdadero cambio. En el nivel sénior, las empresas suelen evaluar menos la capacidad de resolver problemas en bruto y más el criterio de ingeniería.
+Eso ayuda un poco, pero se pierde el cambio principal. En el nivel senior a las empresas les
+importa menos si terminaste la tarea y más cómo tomas decisiones de ingeniería.
 
-## Qué cambia en el nivel sénior
+## Qué escuchan los entrevistadores
 
-Los entrevistadores empiezan a fijarse en cosas como:
+- Cómo comparas opciones: qué ganas y qué pagas a cambio.
+- Qué haces cuando la tarea no está clara.
+- Si sabes simplificar un problema enredado.
+- Cómo explicas los límites: tiempo, dinero, personas, sistemas antiguos.
+- Si piensas en producción: monitorización, fallos, despliegues.
 
-- cómo razonas sobre las compensaciones;
-- cómo manejas la ambigüedad;
-- si puedes simplificar un problema complejo;
-- cómo comunicas las restricciones; y
-- si tu criterio parece tener en cuenta la producción.
+Sigues necesitando buen nivel técnico. Pero un buen nivel técnico sin criterio suele sonar a «buen
+desarrollador, pero todavía no senior».
 
-Sigues necesitando agudeza técnica. Pero sin criterio, esa agudeza suele interpretarse como «buen implementador, quizá todavía no sénior».
+## El error habitual
 
-## Un error de preparación frecuente
+Se resuelven problemas más difíciles y se practica demasiado poco explicar las decisiones. Las
+respuestas están bien técnicamente, pero se quedan cortas:
 
-Los candidatos se centran demasiado en resolver problemas más difíciles y poco en explicar sus decisiones.
+- nada sobre cómo funcionará en producción;
+- nada sobre qué hacer primero y qué puede esperar;
+- ni una palabra de por qué esta opción y no otra.
 
-Eso produce respuestas técnicamente aceptables, pero demasiado limitadas:
+## Tres preguntas después de cada respuesta de práctica
 
-- les falta perspectiva operativa;
-- priorizan poco; y
-- no explican lo suficiente por qué eligieron una opción en vez de otra.
+- ¿He dicho en voz alta qué gano y a qué renuncio?
+- ¿He mencionado límites reales: carga, coste, equipo, plazos?
+- ¿Confiarían en mí en la revisión de una caída en producción?
 
-## Un enfoque mejor para prepararte
+Sirven igual para código, system design y preguntas sobre tu experiencia.
 
-Después de cada respuesta de práctica para una entrevista sénior, pregúntate:
+## Qué debería mostrarte la práctica
 
-- ¿Hice explícitas las compensaciones?
-- ¿Mostré que entiendo las restricciones del mundo real?
-- ¿Me comuniqué como alguien en quien otros confiarían para hablar de producción?
+Una buena práctica en este nivel muestra:
 
-Ese enfoque importa en las entrevistas de programación, diseño de sistemas y comportamiento.
+- dónde sigues pensando solo en el código que tienes delante;
+- dónde te saltas la parte de negocio o de operación;
+- dónde suenas seguro pero no lo has pensado bien;
+- dónde tu forma de hablar no encaja con tu experiencia real.
 
-## Qué debería revelar una práctica realista
+Por eso la práctica necesita preguntas de seguimiento y no solo una lista de preguntas. Una
+herramienta educada que acepta cualquier respuesta te hará sentir preparado y te dejará fallar en
+la entrevista real.
 
-Una buena práctica para este nivel debería revelar:
-
-- dónde sigues respondiendo de forma demasiado táctica;
-- dónde omites el contexto de negocio u operaciones;
-- dónde pareces decidido sin haber reflexionado; y
-- dónde tu comunicación no está a la altura de tu experiencia real.
-
-Por eso creemos que las entrevistas simuladas necesitan preguntas exigentes, no solo preguntas generadas. En el nivel sénior, una herramienta amable que acepta cualquier respuesta puede halagarte hasta llevarte a una mala entrevista presencial.
+En Mentarika puedes elegir el nivel senior para cualquier rol. El entrevistador espera entonces
+más profundidad y sigue preguntando hasta conseguirla, y el informe compara cada respuesta con el
+listón de ese nivel. [Pruébalo gratis](https://app.mentarika.app).

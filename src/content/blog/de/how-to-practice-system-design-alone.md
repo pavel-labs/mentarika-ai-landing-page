@@ -1,64 +1,61 @@
 ---
-title: 'Systemdesign-Interviews allein üben: So geht es'
+title: 'System-Design-Interviews allein üben: So geht es'
 date: 2026-05-19
 locale: de
-summary: 'Beim alleinigen Üben von Systemdesign fehlt oft der Druck, den Umfang, Abwägungen und Fehlerfälle wirklich zu durchdenken. Eine kritischere Übungsschleife hilft.'
+summary: 'System Design allein zu üben, ist leicht vorgetäuscht: Du zeichnest Kästchen, und es fühlt sich nach Fortschritt an. So übst du, dass die unbequemen Fragen trotzdem gestellt werden.'
 ---
 
-Systemdesign lässt sich leicht nur zum Schein üben.
+System Design lässt sich leicht zum Schein üben. Du öffnest eine leere Seite, zeichnest ein paar
+Kästchen – Load Balancer, Cache, Queue, Datenbank – und es fühlt sich nach Arbeit an. Dann fragt
+ein echter Interviewer: Warum ist der Cache da? Was passiert, wenn sich die Schreibzugriffe
+verdoppeln? Was ändert sich, wenn die Nutzer in zwei Regionen sind? Was bricht zuerst, wenn der
+Traffic auf das Zehnfache steigt?
 
-Du öffnest eine leere Fläche, zeichnest ein paar Kästen, sagst „Load Balancer, Cache, Queue,
-Datenbank“ und hast das Gefühl, etwas geschafft zu haben. Dann fragt eine echte
-interviewende Person, warum es den Cache gibt, wohin sich der Schreibengpass verlagert, wie
-mehrere Regionen das Design verändern oder was bei unerwartetem Traffic zuerst ausfällt.
+Genau dort hängen die meisten fest. Nicht weil sie die Begriffe nicht kennen, sondern weil sie nie
+jemand gezwungen hat, die Gründe zu erklären.
 
-Genau hier liegt meist die Lücke. Nicht bei den Grundkonzepten, sondern beim Denken unter
-Druck.
+## Warum Üben allein stockt
 
-## Warum das Üben allein oft ins Stocken gerät
+Allein überspringst du die langsamen Teile:
 
-Wenn du allein übst, überspringst du oft die Teile, die sich langsam anfühlen:
+- klären, was das System genau tun muss;
+- sich auf eine kleine erste Version festlegen;
+- eine Abwägung wählen und verteidigen, statt fünf aufzuzählen;
+- durchgehen, was kaputtgehen kann und wie du es merken würdest.
 
-- Anforderungen klären,
-- die erste Version klar begrenzen,
-- eine Abwägung verteidigen, statt fünf zu nennen,
-- und Fehlerfälle im Detail durchgehen.
+Wenn niemand Fragen stellt, kannst du alle richtigen Begriffe kennen und trotzdem kein Design
+erklären.
 
-Ohne kritische Rückfragen kann man Breite mit Tiefe verwechseln.
+## So übst du allein besser
 
-## Eine bessere Übungsschleife allein
+1. Nimm eine enge Aufgabe. Nicht „Entwirf YouTube", sondern „Entwirf den Aufrufzähler für
+   YouTube-Videos".
+2. Die ersten fünf Minuten nur Anforderungen: wie viele Nutzer, was schnell sein muss, was
+   etwas veraltet sein darf.
+3. Zeichne das einfachste Design, das funktioniert. Erst dann vergrößere es.
+4. Stell dir drei Fragen dazu: Wo ist der Engpass, was passiert, wenn ein Teil ausfällt, was
+   kostet am meisten?
+5. Nimm dich auf und hör es dir an. Markiere jede Stelle, an der du „und dann skalieren wir
+   einfach" gesagt hast, ohne zu sagen, wie.
 
-Wenn du nicht jede Woche eine menschliche interviewende Person zur Verfügung hast, strukturiere
-die Sitzung so, dass trotzdem Widerspruch entsteht.
+Schritt 5 zeigt dir genau die Stellen, an denen ein echter Interviewer nachbohren würde.
 
-1. Wähle eine eng gefasste Frage statt eines riesigen Themengebiets.
-2. Nutze die ersten Minuten nur für Anforderungen und Erfolgskriterien.
-3. Lege dich auf das kleinstmögliche tragfähige Design fest, bevor du es erweiterst.
-4. Prüfe mindestens einmal Skalierung, Engpässe und Fehlerfälle.
-5. Überprüfe, wo deine Erklärung vage wurde.
+## Was ein guter Übungsinterviewer tut
 
-Genau darin verbessert eine interviewende Person die Qualität der Sitzung: Sie stellt immer
-wieder die lästige, aber notwendige nächste Frage.
+Im System Design hilft ein „hilfsbereiter" Partner, der deine Antwort für dich zu Ende bringt,
+nicht. Du brauchst jemanden, der merkt, wenn du eine Annahme übersprungen, die Betriebskosten
+vergessen hast oder für dein Level zu allgemein geblieben bist.
 
-## Was ein nützlicher Probeinterviewer tun sollte
+Ein nützlicher Übungsinterviewer:
 
-Beim Systemdesign ist „hilfreich“ oft das falsche Verhalten. Du brauchst keinen Coach, der
-deine Antwort für dich vervollständigt. Du brauchst eine interviewende Person, die bemerkt,
-wenn du eine Annahme überspringst, Betriebskosten ignorierst oder für deine Erfahrungsstufe
-zu abstrakt bleibst.
+- passt die Fragen an deine Rolle und dein Level an;
+- hält die Aufgabe eng;
+- fragt „warum", statt Schlagworte durchzuwinken;
+- sagt dir nach der Sitzung, welche Schwächen immer wiederkehren.
 
-Die Übungsschleife wird deutlich besser, wenn das System:
+## Wie Mentarika hilft
 
-- sich an Rolle und Seniorität anpasst,
-- die Fragestellung begrenzt hält,
-- Abwägungen hinterfragt, statt Schlagwörter gelten zu lassen,
-- und wiederkehrende Schwächen nach der Sitzung zusammenfasst.
-
-## Was wir entwickeln möchten
-
-Mentarika soll weder interne Architekturdiagramme veröffentlichen noch wie ein übereifriger
-Tutor auftreten. Das Ziel ist enger gefasst: den Druck zu simulieren, ein Design vor einer
-Person zu verteidigen, die immer wieder die nächste unangenehme Frage stellt.
-
-Wenn das näher an der Übung liegt, die du wirklich brauchst, findest du hier die
-[Details zum Start](/#waitlist).
+In Mentarika ist System Design eines der Themen, die du für ein Interview wählen kannst, auf
+Junior-, Middle- oder Senior-Level. Der Interviewer fragt zu deinem Design nach, und der Bericht
+zeigt, welche Teile schwach waren und was du als Nächstes üben solltest. Im Web kostenlos:
+[Interview starten](https://app.mentarika.app).
