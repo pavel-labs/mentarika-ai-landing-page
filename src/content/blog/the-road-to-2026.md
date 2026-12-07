@@ -2,33 +2,42 @@
 title: 'Building Mentarika: the road to 2026'
 date: 2026-05-18
 locale: en
-summary: 'Why we are building an AI interviewer that pushes back, and what ships at launch.'
+summary: 'Why we are building an AI interviewer that asks follow-up questions, and what you can use today.'
 ---
 
-Most interview prep is a quiz in a trench coat. You grind problems alone, nobody
-challenges a hand-wavy answer, and you grade yourself far too generously. Then the real
-loop punishes exactly the things the quiz never measured: communication, structure, and
-holding up under follow-ups.
+Most interview practice is a quiz in disguise. You solve problems alone, nobody questions a vague
+answer, and you grade yourself too kindly. Then the real interview checks exactly what the quiz
+never did: how clearly you explain, how you structure an answer and how you handle follow-up
+questions.
 
-Mentarika is the opposite of that. An AI interviewer that stays in character for your role
-and level, follows up, probes edge cases, and gets harder when you cruise – collecting
-evidence **while you talk**, so the report reflects the interview you actually had.
+Mentarika does the opposite. Its AI interviewer stays in role for your job and level, asks about
+what you actually said, checks edge cases and gets harder when you answer easily. It collects
+evidence while you talk, so the report describes the interview you really had.
 
-## What ships at launch (2026)
+## What you can use today
 
-_Updated September 2026: this list now matches what the product actually does. The original
-version promised behavioral rounds and live scoring; the interview is a technical
-conversation, and scoring feeds the report rather than a live number._
+_Updated December 2026 to match what is open now._
 
-- Structured technical interviews for frontend, backend and algorithms roles, from junior to
-  senior, with follow-up questions built on your own answers. Type or answer out loud.
-- Coding assessments as a separate step: an editor, runnable examples and hidden tests.
-- A report after every interview, scored from evidence in your answers, with weak areas and
-  a learning path.
-- Daily challenges, streaks and achievements so practice becomes a habit, not a panic.
-- Mentarika for teams: company interviews, candidate assignments and a privacy-first team report.
-- The web, iOS and Android.
+Mentarika is open on the web and free.
 
-## What's next
+- **Interviews for six roles:** software engineer (frontend, backend, algorithms), QA, DevOps,
+  business analyst, data analyst and product manager, from junior to senior.
+- **Interviews for a specific job:** upload your résumé or paste a frontend or backend job
+  posting, and the interview follows it. Neither is stored.
+- **Text or voice:** type or dictate your answers, or have a spoken interview where the
+  interviewer talks.
+- **Coding assessments:** a separate step with an editor, examples you can run and hidden tests.
+- **A report after every interview:** scores based on your answers, weak areas, a learning plan,
+  a review of each answer against the bar for your level, and the chance to answer again.
+- **An AI coach** that has read your interview and helps you decide what to practice next.
+- **Daily challenges and achievements,** so practice becomes a habit.
 
-We'll post launch milestones and changes here and on the [home page](/).
+## What is not there yet
+
+- iOS and Android apps. They come later; the web app works in a phone browser.
+- Mentarika for teams. It is in development and not open yet.
+
+## Try it
+
+[Start a free interview](https://app.mentarika.app). We will post changes here and on the
+[home page](/).

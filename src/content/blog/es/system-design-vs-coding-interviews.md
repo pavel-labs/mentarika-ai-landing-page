@@ -1,47 +1,52 @@
 ---
-title: 'Entrevistas de diseño de sistemas vs. entrevistas de programación: por qué debes prepararte de forma distinta'
+title: 'Entrevistas de system design y de código: por qué prepararlas de forma distinta'
 date: 2026-05-19
-summary: 'Los candidatos suelen usar el mismo estilo de preparación para ambos tipos de entrevista. Eso normalmente deja una de las dos áreas menos trabajada.'
 locale: es
+summary: 'Mucha gente prepara las dos igual. Normalmente eso deja una de ellas sin entrenar lo suficiente.'
 ---
 
-Las entrevistas de programación y las de diseño de sistemas parecen técnicas, pero penalizan debilidades muy distintas.
+Las entrevistas de código y las de system design son técnicas las dos, pero detectan debilidades
+distintas.
 
-En las entrevistas de programación suelen penalizarse las carencias de implementación, el reconocimiento débil de patrones y el manejo descuidado de casos límite. En las entrevistas de diseño de sistemas suelen penalizarse el razonamiento impreciso, los requisitos poco claros y el análisis superficial de las compensaciones.
+Una entrevista de código detecta errores en el código, lentitud para reconocer patrones típicos y
+casos límite olvidados. Una de system design detecta ideas vagas, requisitos poco claros y
+razonamientos superficiales sobre los compromisos.
 
-Si usas el mismo estilo de preparación para ambas, normalmente descuidas una de las dos.
+Si preparas las dos igual, una suele salir perdiendo.
 
-## Qué valoran las entrevistas de programación
+## Qué premia una entrevista de código
 
-- La velocidad.
-- La corrección.
-- La atención a los casos límite.
-- El razonamiento claro durante un proceso breve e intenso.
+- Rapidez.
+- Código correcto.
+- Revisar los casos límite siempre.
+- Explicar con claridad mientras escribes.
 
-El estilo de práctica más útil combina volumen y revisión.
+Lo que más ayuda: muchas sesiones cortas, y después de cada una, revisar los errores.
 
-## Qué valoran las entrevistas de diseño de sistemas
+## Qué premia una entrevista de system design
 
-- El control del alcance.
-- Los supuestos explícitos.
-- La priorización.
-- La defensa de compensaciones en una conversación.
+- Mantener la tarea en un tamaño abarcable.
+- Decir tus suposiciones en voz alta.
+- Decidir qué importa primero.
+- Defender tus decisiones en la conversación.
 
-El estilo de práctica más útil combina simulación y preguntas exigentes de seguimiento.
+Lo que más ayuda: sesiones largas con alguien que no deja de hacer preguntas de seguimiento.
 
 ## Por qué importa
 
-Un candidato puede destacar en una modalidad y flaquear en la otra.
+Puedes ser fuerte en una y flojo en la otra.
 
-Puedes escribir código sólido y aun así tener una entrevista de diseño débil porque tus respuestas se quedan en las palabras de moda. También puedes explicar bien la arquitectura y tropezar con los detalles de implementación cuando te piden programar.
+Puedes escribir buen código y aun así fallar una entrevista de diseño porque tus respuestas no
+pasan de las palabras de moda. O hablar bien de arquitectura y tropezar cuando te piden escribir
+el código.
 
-Por eso conviene separar deliberadamente los ciclos de preparación.
+## Un plan mejor
 
-## Cómo sería un plan de preparación mejor
+- Practica código a menudo, en sesiones cortas.
+- Practica system design en sesiones largas con preguntas.
+- Revísalas por separado.
+- Lleva una lista de errores distinta para cada una.
 
-- Practica programación con ejercicios breves y frecuentes.
-- Practica diseño de sistemas en sesiones más largas y exigentes.
-- Revisa ambas áreas por separado.
-- Registra los distintos patrones de error de cada una.
-
-Mentarika parte de esa idea: distintos tipos de ronda, distintas presiones y un mismo objetivo. No se trata solo de practicar más, sino de hacerlo de una forma mejor adaptada.
+Mentarika las separa a propósito. La entrevista es una conversación con preguntas de seguimiento,
+y system design es uno de sus temas. El código es una prueba aparte: escribes en un editor y lo
+comprueban tests ocultos. [Prueba las dos gratis](https://app.mentarika.app).

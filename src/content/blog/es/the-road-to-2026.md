@@ -1,25 +1,45 @@
 ---
-title: 'Construir Mentarika: el camino hacia 2026'
+title: 'Construyendo Mentarika: el camino hacia 2026'
 date: 2026-05-18
-summary: 'Por qué estamos creando un entrevistador de IA que cuestiona tus respuestas y qué estará disponible en el lanzamiento.'
 locale: es
+summary: 'Por qué estamos creando un entrevistador de IA que hace preguntas de seguimiento, y qué puedes usar hoy.'
 ---
 
-La mayoría de la preparación para entrevistas es un cuestionario disfrazado. Practicas problemas por tu cuenta, nadie cuestiona una respuesta imprecisa y te evalúas con demasiada generosidad. Luego, el proceso real penaliza justo lo que el cuestionario nunca midió: la comunicación, la estructura y la capacidad de sostener tus respuestas ante preguntas de seguimiento.
+Casi toda la preparación de entrevistas es un cuestionario disfrazado. Resuelves problemas a
+solas, nadie cuestiona una respuesta vaga y te pones notas demasiado generosas. Luego la entrevista
+real comprueba justo lo que el cuestionario nunca midió: con qué claridad explicas, cómo
+estructuras una respuesta y cómo llevas las preguntas de seguimiento.
 
-Mentarika busca ofrecer lo contrario: un entrevistador de IA que mantiene su papel según tu puesto y nivel, hace preguntas de seguimiento, explora los casos límite y aumenta la dificultad cuando te resulta fácil, recopilando evidencia **mientras hablas** para que el informe refleje la entrevista que realmente tuviste.
+Mentarika hace lo contrario. Su entrevistador de IA mantiene el papel para tu profesión y tu
+nivel, pregunta sobre lo que realmente dijiste, revisa casos límite y aprieta más cuando respondes
+con facilidad. Reúne evidencias mientras hablas, así que el informe describe la entrevista que de
+verdad tuviste.
 
-## Qué incluye el lanzamiento (2026)
+## Qué puedes usar hoy
 
-_Actualizado en septiembre de 2026: esta lista ahora coincide con lo que hace realmente el producto. La versión original prometía rondas conductuales y puntuación en directo; la entrevista es una conversación técnica, y la puntuación se incorpora al informe en lugar de mostrarse como un número en directo._
+_Actualizado en diciembre de 2026 para reflejar lo que ya está abierto._
 
-- Entrevistas técnicas estructuradas para puestos de frontend, backend y algoritmos, desde júnior hasta sénior, con preguntas de seguimiento basadas en tus propias respuestas. Puedes escribir o responder en voz alta.
-- Evaluaciones de programación como paso independiente: un editor, ejemplos ejecutables y pruebas ocultas.
-- Un informe después de cada entrevista, puntuado a partir de la evidencia de tus respuestas, con áreas débiles y una ruta de aprendizaje.
-- Retos diarios, rachas y logros para convertir la práctica en un hábito y no en una reacción de última hora.
-- Mentarika para equipos: entrevistas de empresa, tareas para candidatos e informes de equipo que priorizan la privacidad.
-- La web, iOS y Android.
+Mentarika está abierta en la web y es gratis.
 
-## Qué viene después
+- **Entrevistas para seis roles:** desarrollo de software (frontend, backend, algoritmos), QA,
+  DevOps, análisis de negocio, análisis de datos y product management, de junior a senior.
+- **Entrevistas para un empleo concreto:** sube tu currículum o pega una oferta de desarrollo
+  frontend o backend, y la entrevista la sigue. No se guarda ninguno de los dos.
+- **Texto o voz:** escribe o dicta tus respuestas, o haz una entrevista hablada en la que el
+  entrevistador habla.
+- **Pruebas de código:** un paso aparte con editor, ejemplos que puedes ejecutar y tests ocultos.
+- **Un informe tras cada entrevista:** puntuaciones basadas en tus respuestas, puntos débiles, un
+  plan de estudio, la revisión de cada respuesta frente al listón de tu nivel y la opción de
+  volver a responder.
+- **Un coach de IA** que ha leído tu entrevista y te ayuda a decidir qué practicar después.
+- **Retos diarios y logros,** para que practicar se convierta en hábito.
 
-Publicaremos aquí y en la [página de inicio](/) las novedades y los hitos del lanzamiento.
+## Lo que todavía no está
+
+- Apps para iOS y Android. Llegarán más adelante; la web se puede abrir en el navegador del móvil.
+- Mentarika para equipos. Está en desarrollo y todavía no está abierta.
+
+## Pruébala
+
+[Empieza una entrevista gratis](https://app.mentarika.app). Publicaremos los cambios aquí y en la
+[página principal](/es/).

@@ -1,55 +1,59 @@
 ---
-title: 'Przygotowanie do rozmowy na stanowisko staff engineera'
+title: 'Jak przygotować się do rozmowy na staff engineera'
 date: 2026-05-19
-summary: 'Rozmowy na stanowiska staff engineera sprawdzają wpływ, architekturę, umiejętność przekonywania i jasność myślenia w niejednoznacznych sytuacjach. Przygotowywanie się do nich jak do testu programistycznego to zwykle błąd kategorii.'
 locale: pl
+summary: 'Rozmowa na staffa sprawdza, jak wpływasz na systemy i decyzje poza własnymi zadaniami. Przygotowanie się do niej jak do testu z kodowania zwykle mija się z celem.'
 ---
 
-Rozmowy na poziomie staff engineera nie dotyczą przede wszystkim tego, czy nadal potrafisz programować.
+Rozmowa na staffa nie dotyczy przede wszystkim tego, czy wciąż umiesz programować.
 
-Oczywiście potrzebujesz pogłębionej wiedzy technicznej. Ważniejsze jest jednak to, czy potrafisz działać na poziomie systemów, organizacji i decyzji, które wpływają na więcej niż tylko Twoją listę zadań.
+Głębia techniczna jest potrzebna. Ale ważniejsze pytanie brzmi: czy twoja praca zmienia coś więcej
+niż twoja lista zadań – systemy, zespoły, decyzje, na których opierają się inni.
 
-## Co zwykle sprawdza komisja
+## Czego szukają rekruterzy
 
-Podczas rozmów na poziomie staff engineera często ocenia się:
+Na poziomie staff zwykle sprawdzają:
 
-- trafność decyzji architektonicznych,
-- umiejętność wyznaczania kierunku bez formalnych uprawnień,
-- ustalanie priorytetów przy konkurujących ograniczeniach,
-- wiarygodność techniczną w szerokim zakresie,
-- oraz komunikację, która buduje porozumienie zamiast wprowadzać zamęt.
+- jak podejmujesz decyzje architektoniczne;
+- czy potrafisz wyznaczyć kierunek ludziom, którzy ci nie podlegają;
+- jak wybierasz między celami, które ciągną w różne strony;
+- czy twojej opinii technicznej ufa się w szerokim obszarze;
+- czy po twoim wyjaśnieniu ludzie lepiej rozumieją, o co chodzi.
 
-To zupełnie inny zestaw sygnałów niż podczas standardowej rundy programistycznej.
+To coś zupełnie innego niż zwykła rozmowa programistyczna.
 
-## Dlaczego przygotowania często mijają się z celem
+## Dlaczego przygotowanie często chybia
 
-Kandydaci czasem nadal rozwiązują pojedyncze zadania, a za mało ćwiczą:
+Ludzie dalej rozwiązują pojedyncze zadania i za mało ćwiczą:
 
-- narrację o projekcie,
-- opowieści o wpływie na wiele zespołów,
-- kompromisy w długiej perspektywie,
-- oraz uzasadnianie decyzji architektonicznych pod presją.
+- opowiadanie historii projektu od problemu do wyniku;
+- historie o przekonywaniu innych zespołów;
+- decyzje, których koszt wychodzi po roku;
+- bronienie wyboru architektury, gdy ktoś się nie zgadza.
 
-Powstaje przez to rozdźwięk między aspiracjami związanymi ze stanowiskiem a wynikiem rozmowy.
+W efekcie na rozmowie brzmisz jak mocny senior, a nie jak staff.
 
-## Lepsze pytania pomocne w przygotowaniach
+## Lepsze pytania do ćwiczeń
 
-Zamiast pytać wyłącznie „czy potrafiłbym to rozwiązać?”, zapytaj:
+Zamiast tylko „czy dałbym radę to rozwiązać?", pytaj siebie:
 
-- Czy umiałbym przedstawić ten problem na odpowiednim poziomie szczegółowości?
-- Czy potrafiłbym wyjaśnić, dlaczego ten kompromis ma znaczenie teraz, a nie tylko w teorii?
-- Czy tą odpowiedzią przekonałbym sceptycznych współpracowników?
-- Czy pokazuje ona szeroki wpływ, czy tylko sprawne wykonanie zadania?
+- Czy opisałem problem na właściwym poziomie – ani za nisko, ani za wysoko?
+- Czy wyjaśniłem, dlaczego ten kompromis ma znaczenie teraz, a nie tylko w teorii?
+- Czy ta odpowiedź przekonałaby sceptycznego kolegę?
+- Czy brzmi to tak, jakbym zmienił sposób pracy innych, czy tylko dobrze zrobił swoją część?
 
-Te pytania zbliżają ćwiczenie do rzeczywistego przebiegu rozmowy na stanowisko staff engineera.
+## Co robi przydatna próbna rozmowa
 
-## Co powinna robić przydatna próbna rozmowa
+Przy przygotowaniu na staffa rekruter nie powinien nagradzać długiej listy modnych słów. Powinien
+dopytywać, aż odpowiedź stanie się konkretna:
 
-Podczas przygotowań na poziomie staff engineera osoba prowadząca rozmowę nie powinna nagradzać pozornej wszechstronności. Powinna dopytywać, aż odpowiedź stanie się konkretna:
+- co zmieniło się dzięki twojej decyzji;
+- jakie ograniczenia na nią wpłynęły;
+- czego świadomie nie poprawiałeś najpierw i dlaczego;
+- jak radziłeś sobie z tymi, którzy byli przeciw.
 
-- co zmieniło się w wyniku Twojej decyzji,
-- jakie ograniczenia nią kierowały,
-- z czego świadomie zrezygnowałeś na początku,
-- oraz jak poradziłeś sobie z niezgodą.
+Taka presja pokazuje lukę na tyle wcześnie, żeby zdążyć ją zamknąć.
 
-Taka presja pomaga odpowiednio wcześnie ujawnić braki, które można jeszcze uzupełnić.
+Najwyższy poziom w Mentarice to senior, więc pełnej rozmowy na staffa nie symuluje. Ale rozmowa na
+poziomie senior z tematem system design to dobre miejsce, żeby ćwiczyć najtrudniejsze: bronić
+projektu, gdy ktoś ciągle pyta „dlaczego". [Wypróbuj za darmo](https://app.mentarika.app).

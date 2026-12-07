@@ -2,56 +2,58 @@
 title: 'Staff engineer interview preparation'
 date: 2026-05-19
 locale: en
-summary: 'Staff interviews test leverage, architecture, influence, and clarity under ambiguity. Preparing for them like a coding screen is usually a category error.'
+summary: 'Staff interviews check how you shape systems and decisions beyond your own tasks. Preparing for them like a coding test usually misses the point.'
 ---
 
-Staff-level interviews are not primarily about whether you can still code.
+A staff interview is not mainly about whether you can still code.
 
-Of course you need technical depth. But the deeper question is whether you operate at the
-level of systems, organizations, and decisions that move more than your own ticket queue.
+You do need technical depth. But the bigger question is whether your work changes more than your
+own task list: systems, teams, decisions other people build on.
 
-## What panels tend to probe
+## What interviewers look for
 
-At staff level, interviews often look for:
+At staff level they usually check:
 
-- architectural judgment,
-- ability to drive direction without formal authority,
-- prioritization across competing constraints,
-- technical credibility with broad scope,
-- and communication that creates alignment instead of confusion.
+- how you make architecture decisions;
+- whether you can set a direction for people who do not report to you;
+- how you choose between goals that pull in different directions;
+- whether your technical opinion is trusted across a wide area;
+- whether people understand each other better after you explain something.
 
-That is a very different signal profile from a standard coding loop.
+That is very different from a normal coding interview.
 
-## Why prep often misses the mark
+## Why preparation often misses
 
-Candidates sometimes keep solving individual problems while undertraining:
+People keep solving individual problems and practice too little:
 
-- design narrative,
-- cross-team influence stories,
-- long-horizon trade-offs,
-- and how to defend architectural choices under pressure.
+- telling the story of a design from problem to result;
+- stories about convincing other teams;
+- decisions whose cost shows up a year later;
+- defending an architecture choice when someone disagrees.
 
-That creates a mismatch between title aspiration and interview performance.
+So the interview sounds like a strong senior, not like a staff engineer.
 
-## Better questions for your prep
+## Better questions for your practice
 
-Instead of asking only "could I solve this?", ask:
+Instead of only "could I solve this?", ask yourself:
 
-- Could I frame this problem at the right altitude?
-- Could I explain why this trade-off matters now, not just in theory?
-- Could I persuade skeptical peers with this answer?
-- Would this sound like leverage, or just execution?
+- Did I describe the problem at the right level, not too low and not too high?
+- Did I explain why this trade-off matters now, not just in theory?
+- Would this answer convince a skeptical colleague?
+- Does it sound like I changed how others work, or only that I did my part well?
 
-Those questions shift the session closer to what staff interviews actually feel like.
+## What a useful mock interview does
 
-## What a useful mock should do
+For staff practice, the interviewer should not reward a long list of buzzwords. It should keep
+asking until the answer gets concrete:
 
-For staff prep, the interviewer should not reward breadth theater. It should push until the
-answer becomes concrete:
+- what changed because of your decision;
+- which limits drove it;
+- what you chose not to improve first, and why;
+- how you handled people who disagreed.
 
-- what changed because of your decision,
-- what constraints drove it,
-- what you deliberately did not optimize first,
-- and how you handled disagreement.
+That is the kind of pressure that shows the gap early enough to fix it.
 
-That is the kind of pressure that makes the gap visible early enough to fix it.
+Mentarika's highest level is senior, so it does not simulate a full staff interview. But a
+senior interview with system design as a topic is a good place to practice the hardest part:
+defending a design while someone keeps asking "why". [Try it free](https://app.mentarika.app).

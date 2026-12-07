@@ -1,51 +1,47 @@
 ---
-title: 'Text vs. voice mock interviews: which one should you practice with?'
+title: 'Text or voice mock interviews: which one should you practice with?'
 date: 2026-05-19
 locale: en
-summary: 'Text is easier to start. Voice is closer to the room. Strong interview prep usually uses both modes for different jobs.'
+summary: 'Text is easier to start with. Voice is closer to a real interview. Good preparation usually uses both, for different things.'
 ---
 
-Text and voice practice do not train the same thing.
+Practicing in text and practicing by voice train different things.
 
-Text gives you more control. You can pause, edit mentally, and shape a cleaner answer before
-you hit send. That makes it great for early reps, especially when you are learning a new
-topic or rebuilding confidence.
+Text gives you more control. You can pause, think and fix the answer before you send it. That is
+good at the start, when you are learning a topic or getting your confidence back.
 
-Voice is harsher. It exposes hesitation, structure problems, and places where your thinking
-falls apart before the sentence is done. That is exactly why it matters.
+Voice is harder. You hear every pause, every answer that starts in the wrong place, every moment
+your thought falls apart before the sentence ends. That is exactly why it matters.
 
-## When text practice is the right tool
+## When text is the right choice
 
 - You are still learning the topic.
-- You want faster volume with lower stress.
-- You are drilling answer structure.
-- You want to test many scenarios quickly.
+- You want to practice a lot with less stress.
+- You are working on the structure of your answers.
+- You want to try many different questions quickly.
 
-## When voice practice matters more
+## When voice matters more
 
-- You need realism.
-- You ramble when speaking.
+- You need it to feel like the real thing.
+- You ramble when you speak.
 - You freeze on follow-up questions.
-- You sound less senior out loud than you do on paper.
+- On paper you sound senior, out loud you do not.
 
 ## The trap
 
-Many candidates stay in text too long because it feels productive.
+Many people stay in text too long because it feels productive. It is, up to a point. If your
+real interview is spoken, your practice has to be spoken too at some point. Clear writing does
+not automatically turn into clear speaking.
 
-It is productive, but only up to a point. If the real interview is spoken, then eventually
-your prep has to become spoken too. Otherwise you are training clarity in one medium and
-expecting it to transfer automatically to another.
+## A simple order
 
-## The better loop
+Use text to get your thinking clear. Use voice to check that it survives pressure.
 
-Use text to build clean thinking. Use voice to test whether that thinking survives contact
-with pressure.
+Mentarika has both:
 
-That is one of the reasons Mentarika supports both. The product is not trying to force a
-single modality. It is trying to give you a progression:
+- **Text interview.** You type, or dictate and edit the text before you send it.
+- **Voice interview.** The interviewer asks its questions out loud and you answer out loud, as in
+  a real call. The free plan has 3 voice interviews every 30 days.
 
-- type when you need reps,
-- speak when you need realism,
-- then review where the gap still is.
-
-That gap is where interview prep usually becomes honest.
+After either one you get the same report, so you can compare where the gap is.
+[Start free](https://app.mentarika.app).

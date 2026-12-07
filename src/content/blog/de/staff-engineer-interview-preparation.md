@@ -1,59 +1,61 @@
 ---
-title: 'Vorbereitung auf Staff-Engineer-Interviews'
+title: 'Vorbereitung auf Interviews als Staff Engineer'
 date: 2026-05-19
 locale: de
-summary: 'Bei Staff-Interviews geht es um Wirkung, Architektur, Einfluss und Klarheit bei Mehrdeutigkeit. Sich darauf wie auf ein Coding-Screening vorzubereiten, verfehlt meist die Kategorie.'
+summary: 'Staff-Interviews prüfen, wie du Systeme und Entscheidungen über deine eigenen Aufgaben hinaus prägst. Wer sich darauf wie auf einen Coding-Test vorbereitet, verfehlt meist das Ziel.'
 ---
 
-Bei Interviews auf Staff-Level geht es nicht in erster Linie darum, ob du noch programmieren
-kannst.
+Bei einem Staff-Interview geht es nicht in erster Linie darum, ob du noch programmieren kannst.
 
-Technische Tiefe ist natürlich nötig. Die wichtigere Frage ist aber, ob du auf der Ebene von
-Systemen, Organisationen und Entscheidungen arbeitest, die mehr bewegen als deine eigene
-Aufgabenliste.
+Technische Tiefe brauchst du. Aber die größere Frage ist, ob deine Arbeit mehr verändert als deine
+eigene Aufgabenliste: Systeme, Teams, Entscheidungen, auf denen andere aufbauen.
 
-## Was Interviewgremien typischerweise prüfen
+## Worauf Interviewer achten
 
-Bei Staff-Interviews suchen sie häufig nach:
+Auf Staff-Level prüfen sie meist:
 
-- architektonischem Urteilsvermögen,
-- der Fähigkeit, ohne formale Weisungsbefugnis eine Richtung vorzugeben,
-- Priorisierung bei konkurrierenden Rahmenbedingungen,
-- technischer Glaubwürdigkeit mit großem Wirkungsbereich,
-- und Kommunikation, die für Abstimmung sorgt statt Verwirrung zu stiften.
+- wie du Architekturentscheidungen triffst;
+- ob du Menschen eine Richtung geben kannst, die dir nicht unterstellt sind;
+- wie du zwischen Zielen wählst, die in verschiedene Richtungen ziehen;
+- ob deinem technischen Urteil in einem breiten Bereich vertraut wird;
+- ob andere nach deiner Erklärung besser verstehen, worum es geht.
 
-Das ist ein ganz anderes Signalprofil als bei einer gewöhnlichen Coding-Runde.
+Das ist etwas ganz anderes als ein normales Coding-Interview.
 
-## Warum die Vorbereitung oft am Ziel vorbeigeht
+## Warum die Vorbereitung oft danebengeht
 
-Manche Kandidaten lösen weiterhin einzelne Aufgaben, während sie Folgendes zu wenig trainieren:
+Man löst weiter einzelne Aufgaben und übt zu wenig:
 
-- eine schlüssige Darstellung des Designs,
-- Geschichten über teamübergreifenden Einfluss,
-- langfristige Abwägungen,
-- und das Verteidigen architektonischer Entscheidungen unter Druck.
+- die Geschichte eines Designs vom Problem bis zum Ergebnis zu erzählen;
+- Geschichten darüber, wie du andere Teams überzeugt hast;
+- Entscheidungen, deren Kosten erst ein Jahr später sichtbar werden;
+- eine Architekturentscheidung zu verteidigen, wenn jemand widerspricht.
 
-So entsteht eine Diskrepanz zwischen angestrebtem Titel und Interviewleistung.
+Im Interview klingst du dann wie ein starker Senior, nicht wie Staff.
 
-## Bessere Fragen für deine Vorbereitung
+## Bessere Fragen für deine Übung
 
-Frage nicht nur „Könnte ich das lösen?“, sondern auch:
+Statt nur „Könnte ich das lösen?" frag dich:
 
-- Kann ich das Problem auf der passenden Abstraktionsebene einordnen?
-- Kann ich erklären, warum diese Abwägung jetzt wichtig ist und nicht nur theoretisch?
-- Kann ich skeptische Kolleginnen und Kollegen mit dieser Antwort überzeugen?
-- Klingt das nach Wirkung oder nur nach Ausführung?
+- Habe ich das Problem auf der richtigen Ebene beschrieben, nicht zu tief und nicht zu hoch?
+- Habe ich erklärt, warum diese Abwägung jetzt zählt und nicht nur in der Theorie?
+- Würde diese Antwort eine skeptische Kollegin überzeugen?
+- Klingt es so, als hätte ich verändert, wie andere arbeiten, oder nur, dass ich meinen Teil gut
+  gemacht habe?
 
-Diese Fragen bringen die Übung näher an das tatsächliche Erleben von Staff-Interviews.
+## Was ein nützliches Probeinterview tut
 
-## Was ein gutes Probeinterview leisten sollte
+Für die Staff-Vorbereitung sollte der Interviewer keine lange Liste von Schlagworten belohnen. Er
+sollte nachfragen, bis die Antwort konkret wird:
 
-Bei der Vorbereitung auf Staff-Level sollte die interviewende Person keine Show von
-Vielseitigkeit belohnen. Sie sollte so lange nachfragen, bis die Antwort konkret wird:
+- was sich durch deine Entscheidung verändert hat;
+- welche Grenzen sie bestimmt haben;
+- was du bewusst nicht zuerst verbessert hast und warum;
+- wie du mit Widerspruch umgegangen bist.
 
-- Was hat sich durch deine Entscheidung verändert?
-- Welche Rahmenbedingungen waren dafür ausschlaggebend?
-- Was hast du bewusst nicht zuerst optimiert?
-- Wie bist du mit Meinungsverschiedenheiten umgegangen?
+Solcher Druck zeigt die Lücke früh genug, um sie zu schließen.
 
-Genau dieser Druck macht die Lücke früh genug sichtbar, um sie schließen zu können.
+Das höchste Level in Mentarika ist Senior, ein vollständiges Staff-Interview simuliert es also
+nicht. Aber ein Senior-Interview mit dem Thema System Design ist ein guter Ort, um das
+Schwierigste zu üben: ein Design zu verteidigen, während jemand immer wieder „warum" fragt.
+[Kostenlos ausprobieren](https://app.mentarika.app).

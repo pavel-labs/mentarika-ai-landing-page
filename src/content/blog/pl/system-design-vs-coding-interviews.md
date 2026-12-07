@@ -1,47 +1,50 @@
 ---
-title: 'Rozmowy z projektowania systemów a rozmowy programistyczne: dlaczego przygotowania powinny się różnić'
+title: 'Rozmowa z system designu a rozmowa z kodowania: dlaczego przygotowywać się inaczej'
 date: 2026-05-19
-summary: 'Kandydaci często przygotowują się do obu rodzajów rozmów w ten sam sposób. Zwykle przez to zaniedbują jeden z nich.'
 locale: pl
+summary: 'Wiele osób przygotowuje się do obu tak samo. Zwykle przez to jedna z nich zostaje niedoćwiczona.'
 ---
 
-Rozmowy programistyczne i rozmowy z projektowania systemów dotyczą techniki, ale ujawniają zupełnie inne słabości.
+Rozmowa z kodowania i rozmowa z system designu są obie techniczne, ale wyłapują różne słabości.
 
-Rozmowy programistyczne zwykle obnażają braki w implementacji, słabe rozpoznawanie wzorców i niedbałe podejście do przypadków brzegowych. Rozmowy z projektowania systemów ujawniają niejasne myślenie, nieprecyzyjne wymagania i powierzchowne rozumowanie o kompromisach.
+Rozmowa z kodowania wyłapuje błędy w kodzie, wolne rozpoznawanie typowych schematów i zapomniane
+przypadki brzegowe. Rozmowa z system designu wyłapuje mgliste myślenie, niejasne wymagania i
+płytkie rozważania o kompromisach.
 
-Jeśli do obu stosujesz ten sam sposób przygotowań, zwykle zaniedbujesz jedną z tych umiejętności.
+Jeśli przygotowujesz się do obu tak samo, jedna zwykle na tym traci.
 
-## Rozmowy programistyczne premiują
+## Co się liczy na rozmowie z kodowania
 
-- szybkość,
-- poprawność,
-- uwzględnianie przypadków brzegowych,
-- oraz jasne rozumowanie w krótkiej pętli pracy.
+- Szybkość.
+- Poprawny kod.
+- Sprawdzanie przypadków brzegowych za każdym razem.
+- Jasne tłumaczenie w trakcie pisania.
 
-Najlepiej pomaga duża liczba prób i ich analiza.
+Co pomaga najbardziej: dużo krótkich sesji, a po każdej przegląd błędów.
 
-## Rozmowy z projektowania systemów premiują
+## Co się liczy na rozmowie z system designu
 
-- kontrolowanie zakresu,
-- jawne formułowanie założeń,
-- ustalanie priorytetów,
-- oraz uzasadnianie kompromisów w rozmowie.
+- Utrzymanie zadania w rozsądnym rozmiarze.
+- Mówienie swoich założeń na głos.
+- Decydowanie, co jest ważne najpierw.
+- Bronienie swoich wyborów w rozmowie.
 
-Najlepiej pomaga symulacja i presja pytań uzupełniających.
+Co pomaga najbardziej: dłuższe sesje z kimś, kto ciągle dopytuje.
 
 ## Dlaczego to ważne
 
-Kandydat może być mocny w jednym trybie, a niepewny w drugim.
+Możesz być mocny w jednym i słaby w drugim.
 
-Możesz pisać dobry kod, a mimo to słabo wypaść podczas rozmowy z projektowania systemów, jeśli Twoje odpowiedzi zatrzymują się na poziomie modnych haseł. Możesz też dobrze mówić o architekturze, a mieć trudności ze szczegółami implementacji, gdy trzeba napisać kod.
+Możesz pisać dobry kod i oblać rozmowę o projektowaniu, bo twoje odpowiedzi nie wychodzą poza
+modne słowa. Albo dobrze mówić o architekturze i potknąć się, gdy trzeba napisać kod.
 
-Dlatego warto celowo rozdzielić pętle przygotowań.
+## Lepszy plan
 
-## Jak powinien wyglądać lepszy plan przygotowań
+- Kod ćwicz często, w krótkich sesjach.
+- System design ćwicz w dłuższych sesjach z pytaniami.
+- Omawiaj je osobno.
+- Prowadź osobną listę błędów dla każdego.
 
-- Ćwicz programowanie krótko, ale często.
-- Ćwicz projektowanie systemów w dłuższych, bardziej wymagających sesjach.
-- Analizuj te ćwiczenia osobno.
-- Śledź różne typy błędów w każdym z nich.
-
-Mentarika powstała właśnie z myślą o takim podejściu: różne typy rund, różna presja, ten sam cel. Nie chodzi tylko o więcej ćwiczeń, ale o lepiej dobrane ćwiczenia.
+Mentarika celowo to rozdziela. Rozmowa to dialog z pytaniami pogłębiającymi, a system design jest
+jednym z jej tematów. Kod to osobne zadanie: piszesz w edytorze, a sprawdzają go ukryte testy.
+[Wypróbuj oba za darmo](https://app.mentarika.app).

@@ -1,44 +1,47 @@
 ---
-title: 'Entrevistas simuladas por texto vs. por voz: ¿con cuál deberías practicar?'
+title: 'Entrevista simulada por texto o por voz: con cuál practicar'
 date: 2026-05-19
-summary: 'Empezar por texto es más fácil. La voz se parece más a la entrevista real. Una buena preparación suele usar ambas modalidades con objetivos distintos.'
 locale: es
+summary: 'Con texto es más fácil empezar. La voz se parece más a una entrevista real. Una buena preparación suele usar las dos, para cosas distintas.'
 ---
 
-La práctica por texto y por voz no entrena lo mismo.
+Practicar por texto y practicar por voz entrenan cosas diferentes.
 
-El texto te da más control. Puedes hacer una pausa, ordenar mentalmente tus ideas y pulir la respuesta antes de enviarla. Por eso es muy útil para los primeros intentos, sobre todo cuando estás aprendiendo un tema o recuperando la confianza.
+El texto te da más control. Puedes pararte, pensar y arreglar la respuesta antes de enviarla. Eso
+está bien al principio, cuando estás aprendiendo un tema o recuperando la confianza.
 
-La voz es más exigente. Deja al descubierto las vacilaciones, los problemas de estructura y los momentos en que el razonamiento se desmorona antes de terminar la frase. Precisamente por eso importa.
+La voz es más dura. Se oye cada pausa, cada respuesta que empieza por el sitio equivocado, cada
+momento en que la idea se desmorona antes de que acabe la frase. Justo por eso importa.
 
-## Cuándo conviene practicar por texto
+## Cuándo conviene el texto
 
 - Todavía estás aprendiendo el tema.
-- Quieres practicar más con menos estrés.
-- Estás ensayando la estructura de las respuestas.
-- Quieres probar muchos escenarios rápidamente.
+- Quieres practicar mucho con menos estrés.
+- Estás trabajando la estructura de tus respuestas.
+- Quieres probar muchas preguntas distintas rápido.
 
-## Cuándo importa más practicar por voz
+## Cuándo importa más la voz
 
-- Necesitas realismo.
-- Te extiendes demasiado cuando hablas.
-- Te bloqueas ante las preguntas de seguimiento.
-- En voz alta pareces menos sénior que por escrito.
+- Necesitas que se parezca a la entrevista real.
+- Te enrollas al hablar.
+- Te bloqueas con las preguntas de seguimiento.
+- Por escrito suenas senior, en voz alta no.
 
 ## La trampa
 
-Muchos candidatos practican por texto demasiado tiempo porque les parece productivo.
+Mucha gente se queda demasiado tiempo en el texto porque parece productivo. Lo es, hasta cierto
+punto. Si tu entrevista real es hablada, tu práctica también tiene que serlo en algún momento.
+Escribir con claridad no se convierte solo en hablar con claridad.
 
-Lo es, pero solo hasta cierto punto. Si la entrevista real es oral, tarde o temprano la preparación también tiene que serlo. De lo contrario, entrenas la claridad en un medio y esperas que se transfiera automáticamente a otro.
+## Un orden sencillo
 
-## Un ciclo mejor
+Usa el texto para ordenar tus ideas. Usa la voz para comprobar si aguantan la presión.
 
-Usa el texto para ordenar las ideas. Usa la voz para comprobar si esas ideas resisten la presión.
+Mentarika tiene las dos:
 
-Ese es uno de los motivos por los que Mentarika admite ambas modalidades. El producto no intenta obligarte a elegir una sola; busca ofrecerte una progresión:
+- **Entrevista por texto.** Escribes o dictas, corriges el texto y lo envías.
+- **Entrevista por voz.** El entrevistador hace las preguntas en voz alta y tú respondes en voz
+  alta, como en una llamada real. El plan gratuito incluye 3 entrevistas de voz cada 30 días.
 
-- escribe cuando necesites practicar más;
-- habla cuando necesites realismo; y
-- después revisa dónde sigue estando la brecha.
-
-Esa brecha es donde la preparación para entrevistas suele volverse honesta.
+Después de cualquiera de las dos recibes el mismo informe, así puedes comparar dónde está la
+diferencia. [Empieza gratis](https://app.mentarika.app).
