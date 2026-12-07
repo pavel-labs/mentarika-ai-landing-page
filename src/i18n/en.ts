@@ -16,8 +16,8 @@ export const en: Dict = {
   },
 
   meta: {
-    title: "Mentarika – AI practice for developers, QA and business consultants",
-    description: "Practice technical interviews, QA scenarios and financial or business consulting with an AI tutor. Get feedback and reports. Specialized modes depend on pilot availability.",
+    title: 'Mentarika – AI interview practice for developers, QA, DevOps and analysts',
+    description: 'Practice a structured AI interview for your role, stack and level – or for one job posting. Speak or type, solve coding assessments graded by hidden tests, and get a report that shows what to fix next.',
     tagline: 'Practice the interview, not just the questions.',
     launchLabel: 'Open on the web · Free',
   },
@@ -39,11 +39,11 @@ export const en: Dict = {
   },
 
   proof: [
-    'Frontend · Backend · Algorithms',
-    '19 technologies',
+    'Developers · QA · DevOps · Analysts · PM',
+    '24 developer technologies',
     'Junior to Senior',
     '15, 30 or 60 minutes',
-    'Type or speak',
+    'Type, dictate or speak',
     '5 interview languages',
   ],
 
@@ -78,11 +78,11 @@ export const en: Dict = {
     steps: [
       {
         title: 'Choose your role',
-        body: 'Frontend, backend or algorithms, at junior, middle or senior level.',
+        body: 'Frontend, backend, algorithms, QA, DevOps, analytics or product – junior, middle or senior. Or let your résumé or a job posting choose.',
       },
       {
         title: 'Pick your stack',
-        body: 'Up to six technologies – React, TypeScript, Node.js, system design and more.',
+        body: 'Up to six technologies – React, TypeScript, Node.js, Python, Java, Go, system design and more.',
       },
       {
         title: 'Set the interview',
@@ -90,13 +90,26 @@ export const en: Dict = {
       },
       {
         title: 'Answer out loud or in text',
-        body: 'Type, or speak and have your answer transcribed. Up to three hints if you get stuck.',
+        body: 'In a voice interview the interviewer speaks and you answer aloud. In a text interview, type or dictate. Up to three hints if you get stuck.',
       },
       {
         title: 'Get your report',
         body: 'Scores, evidence and a learning path the moment the interview ends.',
       },
     ],
+    tailored: {
+      heading: 'Or practice for one specific job.',
+      items: [
+        {
+          title: 'From your résumé',
+          body: 'Upload a PDF or paste the text. Mentarika picks the track and level from your experience, and builds a custom interview when your role is not one of ours. Contact details are removed before it is read; neither the file nor its text is stored.',
+        },
+        {
+          title: 'From a job posting',
+          body: 'Paste a frontend or backend engineering posting. The interview follows its stack, its level and what it emphasizes. The posting is read once and never stored.',
+        },
+      ],
+    },
     honesty:
       'It is an AI interviewer, not a person. It is built to run a consistent, structured technical interview – and your last sessions shape what it asks next.',
     mock: {
@@ -111,6 +124,39 @@ export const en: Dict = {
       hints: 'Hints 2 of 3 left',
       voice: 'Tap to answer',
     },
+  },
+
+  roles: {
+    eyebrow: 'Roles',
+    heading: 'One interview format, six roles.',
+    lede: 'Every role gets the same structured interview, the same follow-ups and the same evidence-based report, from junior to senior.',
+    items: [
+      {
+        title: 'Software engineer',
+        body: 'Frontend, backend and algorithms across 24 technologies, from React and Node.js to Go, Java and system design.',
+      },
+      {
+        title: 'QA engineer',
+        body: 'Test design, API testing, bug investigation, test automation and quality strategy.',
+      },
+      {
+        title: 'DevOps engineer',
+        body: 'CI/CD, containers, Kubernetes, infrastructure as code, cloud platforms, observability, incident response, networking and secrets.',
+      },
+      {
+        title: 'Business analyst',
+        body: 'Requirements elicitation, user stories and acceptance criteria, process modelling, UML, stakeholder management, SQL and the business case.',
+      },
+      {
+        title: 'Data analyst',
+        body: 'SQL, statistics, A/B testing, metrics and KPIs, data visualization, data quality, Python and pandas.',
+      },
+      {
+        title: 'Product manager',
+        body: 'Product discovery, prioritization, metrics, roadmapping, A/B testing, stakeholder management and go-to-market.',
+      },
+    ],
+    guide: 'Read the practice guide',
   },
 
   assessment: {
@@ -178,6 +224,14 @@ export const en: Dict = {
       {
         title: 'A learning path',
         body: 'Prioritised topics with a time estimate. Your next interview picks up your weak areas.',
+      },
+      {
+        title: 'Answer review',
+        body: 'Each question set against the bar for your level, with what a strong answer would add. Answer it again and get the new answer checked.',
+      },
+      {
+        title: 'An AI coach',
+        body: 'Talk the report through with a coach that has read your interview, and ask what to practice first.',
       },
     ],
     mock: {
@@ -249,6 +303,7 @@ export const en: Dict = {
           'Full report after every interview',
           'All roles, levels and technologies',
           '3 coding assessments every 30 days',
+          '1 AI coach session every 30 days',
           'Daily challenges and achievements',
         ],
         featured: false,
@@ -328,7 +383,11 @@ export const en: Dict = {
       },
       {
         q: 'Can I answer out loud?',
-        a: 'Yes. Tap the mic, speak, and your answer is transcribed. You get 3 voice interviews every 30 days.',
+        a: 'Yes. In a voice interview the interviewer asks out loud and you answer out loud – you get 3 every 30 days. In a text interview you can type or dictate your answer.',
+      },
+      {
+        q: 'Can I practice for a specific job?',
+        a: 'Yes. Paste a frontend or backend engineering job posting and the interview follows its stack and level, or upload your résumé and Mentarika picks the track and level for you. Contact details are removed from a résumé before it is read, and neither a résumé nor a posting is stored.',
       },
       {
         q: 'When can I use it?',

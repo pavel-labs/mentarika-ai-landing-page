@@ -93,6 +93,8 @@ export interface Dict {
     heading: string;
     lede: string;
     steps: FlowStep[];
+    /** Interviews built from the user's résumé or a job posting. */
+    tailored: { heading: string; items: Point[] };
     honesty: string;
     mock: {
       label: string;
@@ -106,6 +108,15 @@ export interface Dict {
       hints: string;
       voice: string;
     };
+  };
+
+  /** Interview tracks beyond software engineering. */
+  roles: {
+    eyebrow: string;
+    heading: string;
+    lede: string;
+    items: Point[];
+    guide: string;
   };
 
   assessment: {

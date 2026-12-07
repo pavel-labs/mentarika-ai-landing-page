@@ -8,7 +8,7 @@ self-canonical, Open Graph/Twitter image alt text, language alternates and JSON-
 descriptions are editorial inputs, not keyword-stuffing templates. The favicon and generated PNG
 icon set use the same Mentarika mark and colors as the main app. Icon URLs use a content hash
 from the source SVG, including icons in the generated web manifest, so a changed icon
-automatically gets fresh cache keys at build time. The new visible practice-modes section
+automatically gets fresh cache keys at build time. The visible roles section
 supports the broader topic.
 
 Keyword framework (intent hypotheses, not measured search-volume claims):

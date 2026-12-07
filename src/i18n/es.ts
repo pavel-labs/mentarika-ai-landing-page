@@ -16,8 +16,8 @@ export const es: Dict = {
   },
 
   meta: {
-    title: "Mentarika – práctica con IA para desarrollo, QA y consultoría",
-    description: "Practica entrevistas técnicas, escenarios de QA y consultoría financiera y empresarial con feedback de IA. Los modos especializados dependen del piloto.",
+    title: 'Mentarika – entrevistas con IA para desarrollo, QA, DevOps y análisis',
+    description: 'Practica una entrevista estructurada con IA para tu rol, tu stack y tu nivel, o para una oferta concreta. Habla o escribe, resuelve pruebas de código evaluadas con tests ocultos y recibe un informe que muestra qué mejorar.',
     tagline: 'Practica la entrevista, no solo las preguntas.',
     launchLabel: 'Abierto en la web · Gratis',
   },
@@ -39,11 +39,11 @@ export const es: Dict = {
   },
 
   proof: [
-    'Frontend · Backend · Algoritmos',
-    '19 tecnologías',
+    'Desarrollo · QA · DevOps · Análisis · PM',
+    '24 tecnologías de desarrollo',
     'De junior a senior',
     '15, 30 o 60 minutos',
-    'Escribe o habla',
+    'Escribe, dicta o habla',
     '5 idiomas de entrevista',
   ],
 
@@ -78,11 +78,11 @@ export const es: Dict = {
     steps: [
       {
         title: 'Elige tu rol',
-        body: 'Frontend, backend o algoritmos, en nivel junior, middle o senior.',
+        body: 'Frontend, backend, algoritmos, QA, DevOps, análisis o producto, en nivel junior, middle o senior. O deja que lo elija tu currículum o una oferta de empleo.',
       },
       {
         title: 'Elige tu stack',
-        body: 'Hasta seis tecnologías: React, TypeScript, Node.js, system design y más.',
+        body: 'Hasta seis tecnologías: React, TypeScript, Node.js, Python, Java, Go, system design y más.',
       },
       {
         title: 'Configura la entrevista',
@@ -90,13 +90,26 @@ export const es: Dict = {
       },
       {
         title: 'Responde en voz alta o por escrito',
-        body: 'Escribe, o habla y tu respuesta se transcribe. Hasta tres pistas si te atascas.',
+        body: 'En una entrevista de voz el entrevistador habla y tú respondes en voz alta. En una de texto, escribe o dicta. Hasta tres pistas si te atascas.',
       },
       {
         title: 'Recibe tu informe',
         body: 'Puntuaciones, evidencia y una ruta de aprendizaje en cuanto termina la entrevista.',
       },
     ],
+    tailored: {
+      heading: 'O prepárate para un empleo concreto.',
+      items: [
+        {
+          title: 'Desde tu currículum',
+          body: 'Sube un PDF o pega el texto. Mentarika elige la especialidad y el nivel según tu experiencia, y prepara una entrevista a medida cuando tu rol no está entre los nuestros. Los datos de contacto se eliminan antes de leerlo; no se guarda ni el archivo ni su texto.',
+        },
+        {
+          title: 'Desde una oferta de empleo',
+          body: 'Pega una oferta de desarrollo frontend o backend. La entrevista sigue su stack, su nivel y lo que prioriza. La oferta se lee una vez y nunca se guarda.',
+        },
+      ],
+    },
     honesty:
       'Es un entrevistador de IA, no una persona. Está hecho para llevar una entrevista técnica consistente y estructurada – y tus últimas sesiones influyen en lo que pregunta después.',
     mock: {
@@ -111,6 +124,39 @@ export const es: Dict = {
       hints: 'Quedan 2 de 3 pistas',
       voice: 'Toca para responder',
     },
+  },
+
+  roles: {
+    eyebrow: 'Roles',
+    heading: 'Un formato de entrevista, seis roles.',
+    lede: 'Cada rol tiene la misma entrevista estructurada, las mismas preguntas de seguimiento y el mismo informe basado en evidencia, de junior a senior.',
+    items: [
+      {
+        title: 'Desarrollo de software',
+        body: 'Frontend, backend y algoritmos con 24 tecnologías, de React y Node.js a Go, Java y system design.',
+      },
+      {
+        title: 'Ingeniería QA',
+        body: 'Diseño de pruebas, pruebas de API, análisis de bugs, automatización de pruebas y estrategia de calidad.',
+      },
+      {
+        title: 'Ingeniería DevOps',
+        body: 'CI/CD, contenedores, Kubernetes, infraestructura como código, plataformas cloud, observabilidad, respuesta a incidentes, redes y secretos.',
+      },
+      {
+        title: 'Análisis de negocio',
+        body: 'Obtención de requisitos, historias de usuario y criterios de aceptación, modelado de procesos, UML, gestión de stakeholders, SQL y caso de negocio.',
+      },
+      {
+        title: 'Análisis de datos',
+        body: 'SQL, estadística, tests A/B, métricas y KPI, visualización de datos, calidad de datos, Python y pandas.',
+      },
+      {
+        title: 'Product management',
+        body: 'Product discovery, priorización, métricas, roadmap, tests A/B, gestión de stakeholders y go-to-market.',
+      },
+    ],
+    guide: 'Leer la guía de práctica',
   },
 
   assessment: {
@@ -178,6 +224,14 @@ export const es: Dict = {
       {
         title: 'Una ruta de aprendizaje',
         body: 'Temas priorizados con una estimación de tiempo. Tu próxima entrevista retoma tus puntos débiles.',
+      },
+      {
+        title: 'Revisión de respuestas',
+        body: 'Cada pregunta frente al listón de tu nivel, con lo que añadiría una respuesta sólida. Vuelve a responder y recibe la nueva respuesta revisada.',
+      },
+      {
+        title: 'Un coach de IA',
+        body: 'Comenta el informe con un coach que ha leído tu entrevista y pregúntale qué practicar primero.',
       },
     ],
     mock: {
@@ -249,6 +303,7 @@ export const es: Dict = {
           'Informe completo tras cada entrevista',
           'Todos los roles, niveles y tecnologías',
           '3 evaluaciones de código cada 30 días',
+          '1 sesión con el coach de IA cada 30 días',
           'Retos diarios y logros',
         ],
         featured: false,
@@ -328,7 +383,11 @@ export const es: Dict = {
       },
       {
         q: '¿Puedo responder en voz alta?',
-        a: 'Sí. Toca el micrófono, habla y tu respuesta se transcribe. Tienes 3 entrevistas de voz cada 30 días.',
+        a: 'Sí. En una entrevista de voz el entrevistador pregunta en voz alta y tú respondes en voz alta; tienes 3 cada 30 días. En una entrevista de texto puedes escribir o dictar tu respuesta.',
+      },
+      {
+        q: '¿Puedo prepararme para un empleo concreto?',
+        a: 'Sí. Pega una oferta de desarrollo frontend o backend y la entrevista sigue su stack y su nivel, o sube tu currículum y Mentarika elige la especialidad y el nivel por ti. Los datos de contacto se eliminan del currículum antes de leerlo, y no se guarda ni el currículum ni la oferta.',
       },
       {
         q: '¿Cuándo puedo usarlo?',

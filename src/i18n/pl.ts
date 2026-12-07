@@ -16,8 +16,8 @@ export const pl: Dict = {
   },
 
   meta: {
-    title: "Mentarika – praktyka AI dla programistów, QA i konsultantów",
-    description: "Ćwicz rozmowy techniczne, scenariusze QA oraz doradztwo finansowe i biznesowe z AI. Otrzymuj raporty. Tryby specjalistyczne zależą od dostępności pilotażu.",
+    title: 'Mentarika – rozmowy z AI dla programistów, QA, DevOps i analityków',
+    description: 'Ćwicz ustrukturyzowaną rozmowę z AI pod swoją rolę, stack i poziom – albo pod konkretną ofertę pracy. Mów lub pisz, rozwiązuj zadania programistyczne oceniane ukrytymi testami i odbierz raport, który pokazuje, co poprawić.',
     tagline: 'Ćwicz rozmowę, nie tylko pytania.',
     launchLabel: 'Dostępne w przeglądarce · Za darmo',
   },
@@ -39,11 +39,11 @@ export const pl: Dict = {
   },
 
   proof: [
-    'Frontend · Backend · Algorytmy',
-    '19 technologii',
+    'Programiści · QA · DevOps · Analitycy · PM',
+    '24 technologie dla programistów',
     'Od juniora do seniora',
     '15, 30 lub 60 minut',
-    'Pisz albo mów',
+    'Pisz, dyktuj albo mów',
     '5 języków rozmowy',
   ],
 
@@ -78,11 +78,11 @@ export const pl: Dict = {
     steps: [
       {
         title: 'Wybierz rolę',
-        body: 'Frontend, backend lub algorytmy, na poziomie junior, middle lub senior.',
+        body: 'Frontend, backend, algorytmy, QA, DevOps, analityka lub produkt – junior, middle lub senior. Albo pozwól, by wybrało ją twoje CV lub oferta pracy.',
       },
       {
         title: 'Wybierz stack',
-        body: 'Do sześciu technologii – React, TypeScript, Node.js, system design i więcej.',
+        body: 'Do sześciu technologii – React, TypeScript, Node.js, Python, Java, Go, system design i więcej.',
       },
       {
         title: 'Ustaw rozmowę',
@@ -90,13 +90,26 @@ export const pl: Dict = {
       },
       {
         title: 'Odpowiadaj na głos lub pisemnie',
-        body: 'Pisz albo mów, a odpowiedź zostanie przepisana. Do trzech podpowiedzi, gdy utkniesz.',
+        body: 'W rozmowie głosowej rekruter mówi, a ty odpowiadasz na głos. W rozmowie pisemnej pisz albo dyktuj. Do trzech podpowiedzi, gdy utkniesz.',
       },
       {
         title: 'Odbierz raport',
         body: 'Oceny, dowody i ścieżka nauki zaraz po zakończeniu rozmowy.',
       },
     ],
+    tailored: {
+      heading: 'Albo przygotuj się do konkretnej pracy.',
+      items: [
+        {
+          title: 'Z twojego CV',
+          body: 'Wgraj PDF albo wklej tekst. Mentarika dobierze ścieżkę i poziom na podstawie twojego doświadczenia, a gdy twojej roli nie ma wśród naszych – przygotuje osobną rozmowę. Dane kontaktowe są usuwane przed odczytem; ani plik, ani jego tekst nie są zapisywane.',
+        },
+        {
+          title: 'Z oferty pracy',
+          body: 'Wklej ofertę dla programisty frontend lub backend. Rozmowa podąży za jej stackiem, poziomem i akcentami. Oferta jest czytana raz i nigdy nie jest zapisywana.',
+        },
+      ],
+    },
     honesty:
       'To rekruter AI, nie człowiek. Został zbudowany, by prowadzić spójną, ustrukturyzowaną rozmowę techniczną – a twoje ostatnie sesje wpływają na to, o co zapyta dalej.',
     mock: {
@@ -111,6 +124,39 @@ export const pl: Dict = {
       hints: 'Zostały 2 z 3 podpowiedzi',
       voice: 'Dotknij, by odpowiedzieć',
     },
+  },
+
+  roles: {
+    eyebrow: 'Role',
+    heading: 'Jeden format rozmowy, sześć ról.',
+    lede: 'Każda rola dostaje tę samą ustrukturyzowaną rozmowę, te same pytania pogłębiające i ten sam raport oparty na dowodach – od juniora do seniora.',
+    items: [
+      {
+        title: 'Programista',
+        body: 'Frontend, backend i algorytmy – 24 technologie, od Reacta i Node.js po Go, Javę i system design.',
+      },
+      {
+        title: 'Inżynier QA',
+        body: 'Projektowanie testów, testowanie API, analiza błędów, automatyzacja testów i strategia jakości.',
+      },
+      {
+        title: 'Inżynier DevOps',
+        body: 'CI/CD, kontenery, Kubernetes, infrastruktura jako kod, chmura, obserwowalność, obsługa incydentów, sieci i sekrety.',
+      },
+      {
+        title: 'Analityk biznesowy',
+        body: 'Zbieranie wymagań, user stories i kryteria akceptacji, modelowanie procesów, UML, praca z interesariuszami, SQL i business case.',
+      },
+      {
+        title: 'Analityk danych',
+        body: 'SQL, statystyka, testy A/B, metryki i KPI, wizualizacja danych, jakość danych, Python i pandas.',
+      },
+      {
+        title: 'Product manager',
+        body: 'Product discovery, priorytetyzacja, metryki, roadmapa, testy A/B, praca z interesariuszami i go-to-market.',
+      },
+    ],
+    guide: 'Przeczytaj poradnik',
   },
 
   assessment: {
@@ -178,6 +224,14 @@ export const pl: Dict = {
       {
         title: 'Ścieżka nauki',
         body: 'Tematy według priorytetu z szacowanym czasem. Kolejna rozmowa wraca do twoich słabych stron.',
+      },
+      {
+        title: 'Przegląd odpowiedzi',
+        body: 'Każde pytanie zestawione z poprzeczką dla twojego poziomu, z tym, co dodałaby mocna odpowiedź. Odpowiedz jeszcze raz i sprawdź nową odpowiedź.',
+      },
+      {
+        title: 'Coach AI',
+        body: 'Omów raport z coachem, który przeczytał twoją rozmowę, i zapytaj, od czego zacząć.',
       },
     ],
     mock: {
@@ -249,6 +303,7 @@ export const pl: Dict = {
           'Pełny raport po każdej rozmowie',
           'Wszystkie role, poziomy i technologie',
           '3 zadania programistyczne co 30 dni',
+          '1 sesja z coachem AI co 30 dni',
           'Codzienne wyzwania i osiągnięcia',
         ],
         featured: false,
@@ -328,7 +383,11 @@ export const pl: Dict = {
       },
       {
         q: 'Czy mogę odpowiadać na głos?',
-        a: 'Tak. Dotknij mikrofonu, mów, a odpowiedź zostanie przepisana. Masz 3 rozmowy głosowe co 30 dni.',
+        a: 'Tak. W rozmowie głosowej rekruter zadaje pytania na głos, a ty odpowiadasz na głos – masz 3 takie rozmowy co 30 dni. W rozmowie pisemnej możesz napisać albo podyktować odpowiedź.',
+      },
+      {
+        q: 'Czy mogę przygotować się do konkretnej oferty pracy?',
+        a: 'Tak. Wklej ofertę dla programisty frontend lub backend, a rozmowa podąży za jej stackiem i poziomem. Albo wgraj CV, a Mentarika sama dobierze ścieżkę i poziom. Dane kontaktowe są usuwane z CV przed odczytem, a ani CV, ani oferta nie są zapisywane.',
       },
       {
         q: 'Kiedy mogę z tego korzystać?',

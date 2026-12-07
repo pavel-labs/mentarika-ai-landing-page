@@ -16,8 +16,8 @@ export const de: Dict = {
   },
 
   meta: {
-    title: "Mentarika – KI-Praxis für Entwicklung, QA und Unternehmensberatung",
-    description: "Üben Sie technische Interviews, QA-Szenarien und Finanz- und Unternehmensberatung mit KI-Feedback. Spezialisierte Modi sind je nach Pilottest verfügbar.",
+    title: 'Mentarika – KI-Interviewtraining für Entwicklung, QA, DevOps und Analyse',
+    description: 'Übe ein strukturiertes KI-Interview für deine Rolle, deinen Stack und dein Level – oder für eine konkrete Stellenanzeige. Sprich oder tippe, löse Coding-Aufgaben mit versteckten Tests und erhalte einen Bericht, der zeigt, was du verbessern solltest.',
     tagline: 'Übe das Interview, nicht nur die Fragen.',
     launchLabel: 'Im Web verfügbar · Kostenlos',
   },
@@ -39,11 +39,11 @@ export const de: Dict = {
   },
 
   proof: [
-    'Frontend · Backend · Algorithmen',
-    '19 Technologien',
+    'Entwicklung · QA · DevOps · Analyse · PM',
+    '24 Entwickler-Technologien',
     'Junior bis Senior',
     '15, 30 oder 60 Minuten',
-    'Tippen oder sprechen',
+    'Tippen, diktieren oder sprechen',
     '5 Interview-Sprachen',
   ],
 
@@ -78,11 +78,11 @@ export const de: Dict = {
     steps: [
       {
         title: 'Wähle deine Rolle',
-        body: 'Frontend, Backend oder Algorithmen, auf Junior-, Middle- oder Senior-Level.',
+        body: 'Frontend, Backend, Algorithmen, QA, DevOps, Analyse oder Produkt – Junior, Middle oder Senior. Oder lass deinen Lebenslauf oder eine Stellenanzeige wählen.',
       },
       {
         title: 'Wähle deinen Stack',
-        body: 'Bis zu sechs Technologien – React, TypeScript, Node.js, System Design und mehr.',
+        body: 'Bis zu sechs Technologien – React, TypeScript, Node.js, Python, Java, Go, System Design und mehr.',
       },
       {
         title: 'Stell das Interview ein',
@@ -90,13 +90,26 @@ export const de: Dict = {
       },
       {
         title: 'Antworte laut oder schriftlich',
-        body: 'Tippe, oder sprich und lass deine Antwort transkribieren. Bis zu drei Hinweise, wenn du feststeckst.',
+        body: 'Im Voice-Interview spricht der Interviewer und du antwortest laut. Im Text-Interview tippst oder diktierst du. Bis zu drei Hinweise, wenn du feststeckst.',
       },
       {
         title: 'Hol dir deinen Bericht',
         body: 'Bewertungen, Belege und ein Lernpfad, sobald das Interview endet.',
       },
     ],
+    tailored: {
+      heading: 'Oder übe für einen konkreten Job.',
+      items: [
+        {
+          title: 'Aus deinem Lebenslauf',
+          body: 'Lade ein PDF hoch oder füge den Text ein. Mentarika wählt Richtung und Level anhand deiner Erfahrung und baut ein eigenes Interview, wenn deine Rolle nicht zu unseren gehört. Kontaktdaten werden vor dem Lesen entfernt; weder die Datei noch ihr Text wird gespeichert.',
+        },
+        {
+          title: 'Aus einer Stellenanzeige',
+          body: 'Füge eine Anzeige für Frontend- oder Backend-Entwicklung ein. Das Interview folgt ihrem Stack, ihrem Level und ihren Schwerpunkten. Die Anzeige wird einmal gelesen und nie gespeichert.',
+        },
+      ],
+    },
     honesty:
       'Es ist ein KI-Interviewer, kein Mensch. Er ist dafür gebaut, ein konsistentes, strukturiertes technisches Interview zu führen – und deine letzten Sessions bestimmen, was er als Nächstes fragt.',
     mock: {
@@ -111,6 +124,39 @@ export const de: Dict = {
       hints: 'Noch 2 von 3 Hinweisen',
       voice: 'Tippen zum Antworten',
     },
+  },
+
+  roles: {
+    eyebrow: 'Rollen',
+    heading: 'Ein Interviewformat, sechs Rollen.',
+    lede: 'Jede Rolle bekommt dasselbe strukturierte Interview, dieselben Nachfragen und denselben belegbasierten Bericht – von Junior bis Senior.',
+    items: [
+      {
+        title: 'Softwareentwicklung',
+        body: 'Frontend, Backend und Algorithmen mit 24 Technologien, von React und Node.js bis Go, Java und System Design.',
+      },
+      {
+        title: 'QA Engineer',
+        body: 'Testdesign, API-Tests, Fehleranalyse, Testautomatisierung und Qualitätsstrategie.',
+      },
+      {
+        title: 'DevOps Engineer',
+        body: 'CI/CD, Container, Kubernetes, Infrastructure as Code, Cloud-Plattformen, Observability, Incident Response, Netzwerke und Secrets.',
+      },
+      {
+        title: 'Business Analyst',
+        body: 'Anforderungserhebung, User Stories und Akzeptanzkriterien, Prozessmodellierung, UML, Stakeholder-Management, SQL und Business Case.',
+      },
+      {
+        title: 'Data Analyst',
+        body: 'SQL, Statistik, A/B-Tests, Metriken und KPIs, Datenvisualisierung, Datenqualität, Python und pandas.',
+      },
+      {
+        title: 'Product Manager',
+        body: 'Product Discovery, Priorisierung, Metriken, Roadmapping, A/B-Tests, Stakeholder-Management und Go-to-Market.',
+      },
+    ],
+    guide: 'Praxisleitfaden lesen',
   },
 
   assessment: {
@@ -178,6 +224,14 @@ export const de: Dict = {
       {
         title: 'Ein Lernpfad',
         body: 'Priorisierte Themen mit Zeitschätzung. Dein nächstes Interview greift deine Schwächen auf.',
+      },
+      {
+        title: 'Antwort-Review',
+        body: 'Jede Frage gemessen an der Messlatte deines Levels, mit dem, was eine starke Antwort ergänzen würde. Antworte noch einmal und lass die neue Antwort prüfen.',
+      },
+      {
+        title: 'Ein KI-Coach',
+        body: 'Sprich den Bericht mit einem Coach durch, der dein Interview gelesen hat, und frag, was du zuerst üben solltest.',
       },
     ],
     mock: {
@@ -249,6 +303,7 @@ export const de: Dict = {
           'Vollständiger Bericht nach jedem Interview',
           'Alle Rollen, Level und Technologien',
           '3 Coding-Assessments alle 30 Tage',
+          '1 KI-Coach-Sitzung alle 30 Tage',
           'Tägliche Challenges und Achievements',
         ],
         featured: false,
@@ -328,7 +383,11 @@ export const de: Dict = {
       },
       {
         q: 'Kann ich laut antworten?',
-        a: 'Ja. Tippe aufs Mikrofon, sprich, und deine Antwort wird transkribiert. Du hast alle 30 Tage 3 Voice-Interviews.',
+        a: 'Ja. Im Voice-Interview stellt der Interviewer die Fragen laut und du antwortest laut – davon hast du 3 alle 30 Tage. Im Text-Interview kannst du deine Antwort tippen oder diktieren.',
+      },
+      {
+        q: 'Kann ich für einen konkreten Job üben?',
+        a: 'Ja. Füge eine Stellenanzeige für Frontend- oder Backend-Entwicklung ein, und das Interview folgt ihrem Stack und Level. Oder lade deinen Lebenslauf hoch, und Mentarika wählt Richtung und Level für dich. Kontaktdaten werden vor dem Lesen aus dem Lebenslauf entfernt, und weder Lebenslauf noch Anzeige werden gespeichert.',
       },
       {
         q: 'Wann kann ich es nutzen?',

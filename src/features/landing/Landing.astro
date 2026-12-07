@@ -1,5 +1,4 @@
 ---
-import PracticeModes from './PracticeModes.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import type { Locale } from '../../i18n/index';
 import Nav from '../../components/shared/Nav.astro';
@@ -7,6 +6,7 @@ import Hero from './Hero.astro';
 import Proof from './Proof.astro';
 import WhyPractice from './WhyPractice.astro';
 import InterviewSection from './InterviewSection.astro';
+import RolesSection from './RolesSection.astro';
 import AssessmentSection from './AssessmentSection.astro';
 import ReportSection from './ReportSection.astro';
 import ProgressSection from './ProgressSection.astro';
@@ -38,11 +38,15 @@ const enabledFaq = content?.faq.filter((item) => item.enabled);
 >
   <Nav locale={locale} />
   <main id="main">
-    {content ? <ManagedLanding content={content} /> : <>
+    {content ? <>
+    <ManagedLanding content={content} />
+    <RolesSection locale={locale} />
+    </> : <>
     <Hero locale={locale} />
     <Proof locale={locale} />
     <WhyPractice locale={locale} />
     <InterviewSection locale={locale} />
+    <RolesSection locale={locale} />
     <AssessmentSection locale={locale} />
     <ReportSection locale={locale} />
     <ProgressSection locale={locale} />
@@ -51,7 +55,6 @@ const enabledFaq = content?.faq.filter((item) => item.enabled);
     <FAQ locale={locale} />
     <CTA locale={locale} />
     </>}
-    <PracticeModes locale={locale} />
     <BlogTeaser locale={locale} />
   </main>
   <Footer locale={locale} />

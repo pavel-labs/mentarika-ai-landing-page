@@ -1,0 +1,46 @@
+---
+import { getDict, localePath, type Locale } from '../../i18n/index';
+import SectionHead from '../../components/shared/SectionHead.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const r = getDict(locale).roles;
+const guideHref = localePath(locale, '/blog/ai-skills-practice-for-developers-qa-and-consultants');
+---
+
+<section id="roles">
+  <div class="container">
+    <SectionHead eyebrow={r.eyebrow} heading={r.heading} />
+    <p class="lede roles__lede">{r.lede}</p>
+    <ul class="points roles__grid">
+      {r.items.map((item) => (
+        <li>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </li>
+      ))}
+    </ul>
+    <a class="link-arrow roles__guide" href={guideHref}>
+      {r.guide} →
+    </a>
+  </div>
+</section>
+
+<style>
+  .roles__lede {
+    max-width: 65ch;
+    margin-top: -1rem;
+    margin-bottom: 3rem;
+  }
+  @media (min-width: 60rem) {
+    .roles__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .roles__guide {
+    display: inline-block;
+    margin-top: 2rem;
+  }
+</style>
