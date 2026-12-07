@@ -3,6 +3,7 @@ import type { BlogClusterId } from '../i18n/types';
 export interface BlogClusterDefinition {
   id: BlogClusterId;
   cta: {
+    /** A site route, or 'app' for the web app itself. */
     primaryHref: string;
     secondaryHref: string;
   };
@@ -13,7 +14,7 @@ export const BLOG_CLUSTERS: BlogClusterDefinition[] = [
   {
     id: 'compare',
     cta: {
-      primaryHref: '/#waitlist',
+      primaryHref: 'app',
       secondaryHref: '/compare',
     },
     slugs: [
@@ -28,7 +29,7 @@ export const BLOG_CLUSTERS: BlogClusterDefinition[] = [
   {
     id: 'system-design',
     cta: {
-      primaryHref: '/#waitlist',
+      primaryHref: 'app',
       secondaryHref: '/resources',
     },
     slugs: [
@@ -36,12 +37,14 @@ export const BLOG_CLUSTERS: BlogClusterDefinition[] = [
       'thinking-out-loud-in-coding-interviews',
       'system-design-vs-coding-interviews',
       'inside-an-ai-interview-simulator',
+      'qa-interview-practice-plan',
+      'ai-skills-practice-for-developers-qa-and-consultants',
     ],
   },
   {
     id: 'behavioral',
     cta: {
-      primaryHref: '/#waitlist',
+      primaryHref: 'app',
       secondaryHref: '/resources',
     },
     slugs: [
@@ -53,7 +56,7 @@ export const BLOG_CLUSTERS: BlogClusterDefinition[] = [
   {
     id: 'senior',
     cta: {
-      primaryHref: '/#waitlist',
+      primaryHref: 'app',
       secondaryHref: '/resources',
     },
     slugs: ['senior-software-engineer-interview-prep', 'staff-engineer-interview-preparation'],
@@ -65,7 +68,6 @@ export const BLOG_CLUSTERS: BlogClusterDefinition[] = [
       secondaryHref: '/enterprise',
     },
     slugs: [
-      'qa-interview-practice-plan',
       'ai-interview-practice-for-engineering-teams',
       'peer-mock-interviews-vs-ai',
       'inside-an-ai-interview-simulator',
