@@ -1,98 +1,95 @@
 ---
-title: "QA interview practice: a realistic 30-minute plan"
+title: 'QA interview practice: a 30-minute plan'
 date: 2026-10-27
 locale: en
-summary: "Practice test design, API investigation, defect reporting and automation judgment with one concrete scenario and an evidence-based review."
+summary: 'One realistic bug, six short steps: clarify the risk, design a few tests, investigate, report the defect, pick what to automate and review yourself.'
 ---
 
-A useful QA interview rehearsal gives you a system to investigate, a constraint to work within,
-and a reason to explain your decisions. Listing testing terms is a starting point. The next step
-is showing what you would test first, what evidence you need, and what you would tell the team.
+QA interviews rarely ask you to recite definitions. They give you a broken feature and watch what
+you do with it: what you ask, what you test first, how you look for the cause and how you explain
+it to the team.
 
-You can run the following 30-minute practice with a peer or by recording your own answers.
-Use one scenario throughout: a shop has introduced discount codes, and customers sometimes see a
-successful payment while their order remains pending. These are fictional practice conditions;
-fill in the missing details explicitly instead of quietly assuming them.
+Here is a 30-minute plan you can run alone, with a friend or in Mentarika. Use one made-up bug the
+whole time:
 
-## Minutes 0–4: clarify the product and the risk
+> A shop added discount codes. Sometimes the customer sees "payment successful", but the order
+> stays "pending".
 
-Start with questions that change your testing plan. Can codes be combined? When is stock
-reserved? Does the payment provider retry notifications? What does “pending” mean to the
-customer, the support team and the fulfillment service?
+## Minutes 0–4: ask questions first
 
-State two or three assumptions after asking your questions. For example, assume that a discount
-must never reduce the total below zero and that a paid order must not be charged again after a
-retry. Explain which failures could cause financial loss or block a customer from receiving an
-order. This gives your later priorities a visible basis.
+Ask only questions that change what you would test. Can two codes be combined? When is stock
+reserved? Can the payment provider send its confirmation twice? What does "pending" mean to the
+customer, to support and to the warehouse?
 
-## Minutes 4–11: build a small test design
+Then say two or three assumptions out loud. For example: a discount never makes the total
+negative, and a paid order is never charged twice. Say which failures cost money or leave a
+customer without their order. Those are the ones you test first.
 
-Choose a few cases that separate different kinds of failure:
+## Minutes 4–11: write a few test cases
 
-- A valid code applies to an eligible basket and the receipt shows the same total.
-- An expired code fails without changing the basket or the amount charged.
-- Two requests try to redeem the final use of a limited code at the same time.
-- The payment succeeds, but the confirmation arrives late or twice.
+Pick cases that catch different kinds of failure:
 
-For each case, give the starting state, the action and an observable result. “Test the API” is
-not yet a case. “Repeat the payment notification and verify that only one order transition
-occurs” describes a behavior someone can check.
+- a valid code on an eligible basket: the receipt shows the same total;
+- an expired code: it fails and the basket and amount stay the same;
+- two people use the last redemption of a limited code at the same moment;
+- the payment succeeds, but the confirmation comes late or twice.
 
-Then make a choice: if you had ten minutes before release, which case would you run first,
-and why? Include a happy path, but defend your risk priorities rather than trying to name every
-possible input.
+Each case needs a starting state, an action and a result you can see. "Test the API" is not a
+case. "Send the same payment confirmation twice and check the order changes state only once" is.
 
-## Minutes 11–18: investigate the pending order
+Then choose: if you had ten minutes before release, which case would you run first, and why?
 
-Treat “payment successful, order pending” as a symptom. Separate your hypotheses: the provider
-has accepted the payment; the notification has not arrived; a signature check rejects it; the
-order update fails; or the customer view has stale data.
+## Minutes 11–18: find the cause
 
-Describe what you would inspect in sequence. Compare the provider status, the notification
-response, the order state and the customer-facing response. Use a fictional correlation value
-in your rehearsal. Never paste real customer details, access tokens or payment data into a
-practice session.
+"Paid but pending" is a symptom. List what could cause it:
 
-Explain what would rule out each hypothesis. A good investigation answer names the next
-observation and how it changes your next action. It also distinguishes what you know from what
-you still need to verify.
+- the provider accepted the payment, but its confirmation never arrived;
+- the confirmation arrived, but the signature check rejected it;
+- the order update failed;
+- the customer's screen shows old data.
 
-## Minutes 18–23: communicate the defect
+Say what you would check, in order: the status at the provider, the response to its
+confirmation, the order state, what the customer sees. For each check, say what result would rule
+a cause out. Keep "what I know" and "what I still need to check" apart.
 
-Give a short defect report aloud: affected behavior, environment, preconditions, minimal steps,
-expected result, actual result and evidence. Describe severity through customer impact and
-priority through the release context. They may differ.
+Use made-up data. Never paste real customer details, tokens or payment data into practice.
 
-End with a clear handoff. Say whether the issue is reproducible, whether you have found a
-workaround, and which question remains open. Avoid assigning a root cause before the evidence
-supports it. The same habit makes [thinking aloud in technical interviews](/blog/thinking-out-loud-in-coding-interviews)
-easier to follow: expose the reasoning that another person needs to assess.
+## Minutes 18–23: report the bug
+
+Give a short bug report out loud: what is broken, where, the preconditions, the shortest steps,
+expected and actual result, and your evidence. Severity is how badly it hurts customers; priority
+is how soon it must be fixed. They can differ.
+
+End with a handoff: can you reproduce it, is there a workaround, what is still unknown. Don't name
+a root cause before the evidence supports it.
 
 ## Minutes 23–27: decide what to automate
 
-Choose one stable regression check from the scenario and place it at a suitable layer. You might
-check duplicate payment notifications through an API or integration test, then keep a small UI
-check for the customer-visible result. State the test data, the oracle and how the test cleans
-up after itself.
+Pick one check worth keeping and say where it belongs. The duplicate confirmation fits an API or
+integration test. A small UI test can check what the customer sees. Say what test data it uses,
+how it knows it passed and how it cleans up.
 
-If a UI test is flaky, investigate its dependencies before increasing retries. Discuss timing,
-shared state and the reliability of selectors. Explain what belongs in a lower-level check
-and what still needs human exploration.
+If a UI test is flaky, look for the reason before adding retries: timing, shared data, fragile
+selectors.
 
-## Minutes 27–30: review evidence, then repeat
+## Minutes 27–30: review and repeat
 
-Score the rehearsal against five questions: Did I clarify uncertainty? Did I prioritize risk?
-Were my expected results observable? Did I investigate with evidence? Could another person act
-on my defect report?
+Ask yourself five questions:
 
-For junior practice, concentrate on clear cases and reproducible reports. At middle level,
-connect service boundaries, test layers and investigation steps. At senior level, defend release
-trade-offs, residual risk and how the team will monitor the result. These are practice targets,
-not a universal hiring rubric.
+1. Did I clear up what was unclear?
+2. Did I test the riskiest things first?
+3. Could someone see whether each test passed?
+4. Did I look for the cause with evidence, not guesses?
+5. Could a developer act on my bug report?
 
-Pick one weak answer and repeat it with one improvement. A [mock interview](/blog/inside-an-ai-interview-simulator)
-is most useful when the review changes your next attempt.
+Then redo your weakest answer once, with one improvement.
 
-Mentarika’s QA interview mode is a controlled pilot; availability is shown in the app. The pilot
-focuses on interviews and reports. You can use this plan independently or
-[check the available practice modes](/#waitlist).
+What changes with level: a junior shows clear cases and reproducible reports. A middle engineer
+also connects services, test layers and investigation. A senior defends release trade-offs, the
+risk that remains and how the team will watch it.
+
+## Practice it with an interviewer
+
+QA engineer is one of the roles in Mentarika. The interview covers test design, API testing, bug
+investigation, automation and quality strategy, asks follow-ups on your answers and ends with a
+report. [Start free](https://app.mentarika.app).

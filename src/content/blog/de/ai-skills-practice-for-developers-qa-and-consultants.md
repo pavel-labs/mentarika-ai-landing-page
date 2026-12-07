@@ -1,117 +1,80 @@
 ---
-title: 'KI-gestütztes Kompetenztraining für Entwickler, QA-Fachkräfte und Unternehmensberater'
+title: 'Interviewtraining nicht nur fürs Programmieren: QA, DevOps, Analysten und Produktmanager'
 date: 2026-10-28
 locale: de
-summary: 'Entwickle mit realistischen Software-, Test- und Geschäftsszenarien, klaren Bewertungskriterien und evidenzbasierter Reflexion eine wiederholbare Übungsroutine mit einem KI-Tutor.'
+summary: 'Was sechs verschiedene Rollen im Interview gefragt werden, je ein Übungsszenario pro Rolle und eine 20-Minuten-Routine, die für alle passt.'
 ---
 
-Ein Thema zu kennen und eine Entscheidung unter Druck zu erklären, sind unterschiedliche
-Fähigkeiten. Ein KI-Tutor kann dir einen Ort bieten, an dem du die zweite Fähigkeit übst:
-ein Problem klären, eine Entscheidung begründen und reagieren, wenn sich die
-Rahmenbedingungen ändern. Am nützlichsten ist eine Übung, wenn sie mit einer realistischen
-Aufgabe beginnt und mit einer konkreten Änderung für den nächsten Versuch endet.
+Die meisten Interviewtipps sind für Softwareentwickler geschrieben. Aber QA-Engineers,
+DevOps-Engineers, Analysten und Produktmanager durchlaufen dieselbe Art Interview: eine Frage,
+dann eine Nachfrage zu deiner Antwort, dann noch eine, wenn die Antwort vage wird.
 
-Dieser Leitfaden beschreibt eine wiederverwendbare Routine für Softwareentwickler,
-QA-Fachkräfte sowie Finanz- und Unternehmensberater. Verwende fiktive Angaben und betrachte
-generiertes Feedback als Ausgangspunkt für eine Überprüfung, nicht als berufliche
-Qualifikation oder Einstellungsurteil.
+Hier findest du ein Übungsszenario pro Rolle und eine kurze Routine, die für jede davon
+funktioniert. Nutze erfundene Daten. Füge nie echte Firmen- oder Kundendaten ins Training ein.
 
-## Was sollte eine KI-Kompetenzbewertung messen?
+## Die Routine: 20 Minuten
 
-Eine Übungsbewertung ist nur dann nützlich, wenn du erklären kannst, wodurch sie zustande
-kam. Wähle vor dem Start drei Kriterien: Richtigkeit, Überlegungen und Kommunikation. Bitte
-den Tutor, jeden Kommentar mit etwas zu verknüpfen, das du tatsächlich gesagt hast,
-fehlende Belege von falschen Überlegungen zu unterscheiden und eine Maßnahme für die nächste
-Übung zu nennen.
+1. **2 Minuten:** Wähle ein Szenario und sag, was eine gute Antwort enthalten muss.
+2. **10 Minuten:** Antworte laut. Nenne deine Annahmen. Lass jemanden, Mensch oder
+   KI-Interviewer, nachfragen.
+3. **5 Minuten:** Vergleiche das Feedback mit dem, was du wirklich gesagt hast.
+4. **3 Minuten:** Schreib eine schwache Antwort neu und wähle das nächste Szenario.
 
-Halte die Aufgabe eng genug, um sie abzuschließen. „Bewerte mein Geschäftswissen“ ist zu
-allgemein. „Bitte mich zu erklären, warum einem profitablen Unternehmen trotzdem das Geld
-ausgehen kann“ führt zu einem konkreten Gespräch. Bei technischen Interviews hilft
-[lautes Denken](/blog/thinking-out-loud-in-coding-interviews), Annahmen und Abwägungen für
-die bewertende Person sichtbar zu machen.
+Mach dasselbe Szenario zweimal und ändere beim zweiten Mal eine Bedingung. So musst du neu
+nachdenken, statt dich zu wiederholen.
 
-## Wähle ein Szenario für deinen Beruf
+## Softwareentwickler: ein Design, das sich unter dir ändert
 
-### Entwickler: Ein Design bei veränderten Rahmenbedingungen erklären
+Eine Bestell-API bekommt doppelte Anfragen, wenn das Netz neu sendet. Wie verhinderst du doppelte
+Bestellungen? Wo speicherst du den Idempotenzschlüssel? Was passiert, wenn der Server zwischen
+Speichern und Antworten abstürzt?
 
-Stell dir vor, eine Order-API erhält bei einem Netzwerk-Retry doppelte Anfragen. Erkläre,
-wie du doppelte Bestellungen verhindern würdest, wo du einen Idempotency Key speichern
-würdest und was passiert, wenn ein Prozess zwischen einem Datenbankeintrag und seiner
-Antwort abstürzt.
+Erhöhe dann die Last oder füge eine Anforderung hinzu und prüfe, ob deine Antwort noch hält. Mehr:
+[System Design allein üben](/de/blog/how-to-practice-system-design-alone).
 
-Bitte den Tutor, jeweils eine Annahme zu hinterfragen. Ändere dann die Anforderungen an
-Auslastung oder Verfügbarkeit und überprüfe deine Entscheidung erneut. Werte Korrektheit,
-Fehlerbehandlung und die Gründe für deine Abwägungen aus. Wenn Architektur deine größte
-Lücke ist, nutze den ergänzenden Leitfaden zum
-[Systemdesign-Üben allein](/blog/how-to-practice-system-design-alone).
+## QA-Engineer: vom Symptom zu Tests
 
-### QA-Fachkraft: Ein Symptom in überprüfbare Hypothesen verwandeln
+Die Zahlung klappt, aber die Bestellung bleibt „in Bearbeitung". Nenne die riskantesten Fälle,
+welche Belege du sammelst, und einen kurzen Bugreport. Sag, welche Prüfung du vor dem Release
+zuerst ausführst. Das ganze Szenario steht im [30-Minuten-Plan für QA](/de/blog/qa-interview-practice-plan).
 
-Nutze einen Checkout-Ablauf, bei dem die Zahlung erfolgreich ist, die Bestellung aber
-ausstehend bleibt. Beschreibe die risikoreichsten Fälle, welche Belege du sammeln würdest
-und einen minimal reproduzierbaren Fehlerbericht. Unterscheide Schweregrad und Priorität und
-erkläre, welche Prüfung du vor der Veröffentlichung zuerst durchführen würdest.
+## DevOps-Engineer: ein Release, das die Produktion kaputt gemacht hat
 
-Eine gute Antwort macht erwartete Ergebnisse beobachtbar. Sag nicht nur „Retries testen“,
-sondern etwa: „Dieselbe Zahlungsbenachrichtigung zweimal senden und prüfen, dass dadurch nur
-ein Statuswechsel der Bestellung entsteht.“ Werte Testabdeckung, Qualität der Untersuchung
-und Kommunikation aus. Der
-[30-Minuten-Übungsplan für QA](/blog/qa-interview-practice-plan) führt dieses Szenario weiter.
+Nach einem Release verdoppelt sich die Fehlerrate, und die vorige Version liegt drei Deploys
+zurück. Was prüfst du zuerst: das Deploy-Log, die Metriken, den Konfig-Diff? Wann rollst du
+zurück, wann reparierst du nach vorn? Was änderst du in der Pipeline, damit es nicht wieder
+passiert?
 
-### Finanz- und Unternehmensberater: Gewinn, Liquidität und Annahmen trennen
+Eine gute Antwort trennt das Stoppen des Schadens von der Suche nach der Ursache.
 
-Ein fiktives Dienstleistungsunternehmen berichtet von steigenden Umsätzen, hat aber
-Schwierigkeiten, Lieferanten zu bezahlen. Frage, welche Fakten du vor einem Lösungsvorschlag
-brauchst: Verzögerungen beim Zahlungseingang, Zahlungsbedingungen, Fixkosten, Saisonalität
-und Liquiditätsreserven. Erkläre, wie eine geänderte Annahme deine Empfehlung beeinflusst.
+## Business Analyst: eine vage Anfrage
 
-Übe in einer zweiten Runde den operativen Bereich: Wähle eine Kennzahl für einen Prozess zur
-Rechnungsfreigabe, definiere Zähler und Nenner und erkläre, welches Verhalten die Kennzahl
-ungewollt fördern könnte. Bewerte die Klarheit deiner Annahmen, deine Berechnungen, dein
-unternehmerisches Urteilsvermögen und deinen Umsetzungsplan. Diese Lernübungen verwenden
-erfundene Daten und sind keine Beratung für eine reale Finanzentscheidung.
+Eine Führungskraft will „einen Bericht über überfällige Rechnungen". Welche Fragen stellst du,
+bevor du etwas schreibst? Wer nutzt den Bericht, was gilt als „überfällig", welche Entscheidung
+soll er stützen? Schreib dann eine User Story mit Akzeptanzkriterien, die man testen kann.
 
-### Fachübersetzer: Erst die Bedeutung erhalten, dann die Sprache verfeinern
+## Datenanalyst: eine Kennzahl hat sich bewegt
 
-Erstelle eine kurze fiktive Zahlungsklausel mit Betrag, Frist und bedingter Verpflichtung.
-Übersetze sie in deine Zielsprache und erkläre anschließend deine Terminologie. Bitte den
-Tutor, Ausgangstext und Übersetzung auf ausgelassene Bedingungen, geänderte Beträge oder
-mehrdeutige Daten zu vergleichen.
+Die wöchentlichen Anmeldungen sind um 15 % gefallen. Bevor du erklärst warum, prüfe, ob der
+Rückgang echt ist: Hat sich das Tracking geändert, betrifft es eine Plattform oder alle, ist die
+Woche vergleichbar? Sag dann, nach welchen Merkmalen du die Daten aufteilst und welche SQL-Abfrage
+du zuerst schreibst.
 
-Führe über mehrere Versuche hinweg ein kleines Glossar. Wenn eine Formulierung mehrere
-plausible Bedeutungen hat, benenne die Mehrdeutigkeit und die Rückfrage, die du stellen
-würdest. Ein flüssiger Satz allein belegt nicht, dass Vertrag oder Finanzbericht dieselbe
-Bedeutung behalten haben.
+## Produktmanager: entscheiden, was gebaut wird
 
-## Eine 20-minütige Übungsschleife durchführen
+Du hast drei Wünsche: ein Feature für den größten Kunden, einen Bugfix, der viele nervt, und eine
+Idee, die Anmeldungen steigern könnte. Wähle eins und verteidige es. Sag, an welcher Kennzahl du
+erkennst, dass es funktioniert hat, und was du bewusst nicht baust.
 
-1. Nimm dir zwei Minuten, um ein Szenario und drei Bewertungskriterien auszuwählen.
-2. Beantworte zehn Minuten lang Fragen und Rückfragen. Nenne deine Annahmen ausdrücklich.
-3. Prüfe fünf Minuten lang das Feedback anhand deiner tatsächlichen Antworten. Bitte um konkrete Belege.
-4. Formuliere in drei Minuten eine schwache Antwort neu und wähle die nächste Übungsaufgabe.
+## Prüfe das Feedback, nicht nur die Note
 
-Wiederhole dasselbe Szenario einmal, bevor du zum nächsten wechselst. Ändere beim zweiten
-Versuch eine Rahmenbedingung, damit die Verbesserung echtes Schlussfolgern statt bloßes
-Auswendiglernen erfordert. Halte konkrete Veränderungen fest – etwa eine fehlende Annahme
-erkannt oder einen reproduzierbaren Testfall erstellt zu haben – statt Bewertungen aus nicht
-vergleichbaren Szenarien gegenüberzustellen.
+Eine Note ohne Belege bringt dir nichts bei. Gutes Feedback zeigt auf einen konkreten Satz von dir
+und erklärt, was gefehlt hat. KI-Feedback kann auch falsch sein: Prüfe Fakten und Zahlen selbst und
+lass ab und zu eine Kollegin einen Versuch anhören.
 
-## Menschliche Prüfung einbeziehen
+## Üben in Mentarika
 
-KI-Feedback kann eine gültige Alternative übersehen oder eine falsche Berechnung akzeptieren.
-Überprüfe wichtige Aussagen anhand von Quellen, rechne Zahlen nach und bitte gelegentlich
-eine sachkundige Kollegin oder einen sachkundigen Kollegen, einen Versuch zu beurteilen.
-Füge niemals Kundendaten, privaten Code oder vertrauliche Verträge in eine Übungsanfrage ein.
-Synthetische Beispiele reichen aus, um die Überlegungen zu trainieren.
-
-## Mit einer gezielten Übungssitzung beginnen
-
-[Mentarika ausprobieren](/#waitlist) und einen verfügbaren Übungsmodus auswählen. Die
-Entwicklerübungen umfassen technische Interviews und separate Coding-Bewertungen. QA- und
-Finanz-/Unternehmensberatungsmodi bieten Interview- und Berichtübungen, sofern sie für dein
-Pilotprojekt freigeschaltet sind; sie machen aus den Coding-Übungen für Entwickler keine
-Kurse für Business oder QA.
-
-Beginne mit einem Szenario aus diesem Leitfaden. Erkläre deine Entscheidung, prüfe das
-Feedback und wiederhole eine Antwort mit besseren Belegen. Diese kleine Schleife gibt deiner
-nächsten Übungssitzung ein klares Ziel.
+Mentarika führt Interviews für alle sechs Rollen: Softwareentwickler (Frontend, Backend,
+Algorithmen), QA, DevOps, Business Analyst, Datenanalyst und Produktmanager, auf Junior-, Middle-
+oder Senior-Level. Der Interviewer fragt zu deinen Antworten nach, und der Bericht zitiert sie.
+[Kostenlos starten](https://app.mentarika.app).

@@ -1,110 +1,97 @@
 ---
-title: 'QA-Interview üben: ein realistischer Plan für 30 Minuten'
+title: 'Interviewtraining für QA: ein Plan für 30 Minuten'
 date: 2026-10-27
 locale: de
-summary: 'Übe Testdesign, API-Analyse, Fehlerberichte und Automatisierungsentscheidungen anhand eines konkreten Szenarios und einer evidenzbasierten Auswertung.'
+summary: 'Ein realistischer Bug, sechs kurze Schritte: Risiken klären, ein paar Tests entwerfen, die Ursache suchen, den Fehler melden, entscheiden, was automatisiert wird, und sich selbst auswerten.'
 ---
 
-Eine nützliche Probe für ein QA-Interview gibt dir ein System, das du untersuchen kannst,
-eine Rahmenbedingung, die du beachten musst, und einen Grund, deine Entscheidungen zu
-erklären. Testbegriffe aufzuzählen ist ein Anfang. Als Nächstes musst du zeigen, was du
-zuerst testen würdest, welche Belege du benötigst und was du dem Team mitteilen würdest.
+In QA-Interviews sollst du selten Definitionen aufsagen. Meist bekommst du eine kaputte Funktion,
+und man schaut, was du damit machst: was du fragst, was du zuerst testest, wie du die Ursache
+suchst und wie du sie dem Team erklärst.
 
-Du kannst die folgende 30-minütige Übung mit einer anderen Person durchführen oder deine
-Antworten selbst aufnehmen. Verwende durchgehend ein Szenario: Ein Shop hat Rabattcodes
-eingeführt, und Kundinnen und Kunden sehen manchmal eine erfolgreiche Zahlung, während ihre
-Bestellung weiterhin aussteht. Diese Bedingungen sind fiktiv; sprich fehlende Details
-ausdrücklich an, statt stillschweigend Annahmen zu treffen.
+Hier ist ein Plan für 30 Minuten, allein, mit einer Freundin oder in Mentarika. Nutze die ganze
+Zeit einen erfundenen Bug:
 
-## Minuten 0–4: Produkt und Risiko klären
+> Ein Shop hat Rabattcodes eingeführt. Manchmal sieht die Kundin „Zahlung erfolgreich", aber die
+> Bestellung bleibt „in Bearbeitung".
 
-Beginne mit Fragen, die deinen Testplan verändern. Können Codes kombiniert werden? Wann wird
-der Warenbestand reserviert? Wiederholt der Zahlungsanbieter Benachrichtigungen? Was bedeutet
-„ausstehend“ für Kundschaft, Support-Team und Fulfillment-Service?
+## Minute 0–4: zuerst fragen
 
-Nenne nach deinen Fragen zwei oder drei Annahmen. Nimm zum Beispiel an, dass ein Rabatt den
-Gesamtbetrag niemals unter null senken darf und eine bezahlte Bestellung nach einer
-Wiederholung nicht erneut belastet werden darf. Erkläre, welche Fehler finanzielle Verluste
-verursachen oder die Zustellung einer Bestellung verhindern könnten. So wird sichtbar,
-woran sich deine späteren Prioritäten orientieren.
+Stell nur Fragen, die deinen Testplan ändern. Lassen sich zwei Codes kombinieren? Wann wird Ware
+reserviert? Kann der Zahlungsanbieter seine Bestätigung zweimal schicken? Was bedeutet „in
+Bearbeitung" für die Kundin, den Support und das Lager?
 
-## Minuten 4–11: Einen kleinen Testplan erstellen
+Nenne dann zwei, drei Annahmen laut. Zum Beispiel: Ein Rabatt macht den Betrag nie negativ, und
+eine bezahlte Bestellung wird nie doppelt abgebucht. Sag, welche Fehler Geld kosten oder eine
+Kundin ohne ihre Bestellung lassen. Die testest du zuerst.
 
-Wähle einige Fälle aus, die unterschiedliche Fehlerarten abdecken:
+## Minute 4–11: ein paar Testfälle
 
-- Ein gültiger Code wird auf einen berechtigten Warenkorb angewendet, und auf dem Beleg steht derselbe Gesamtbetrag.
-- Ein abgelaufener Code wird abgelehnt, ohne den Warenkorb oder den belasteten Betrag zu ändern.
-- Zwei Anfragen versuchen gleichzeitig, die letzte verfügbare Einlösung eines begrenzten Codes zu verwenden.
-- Die Zahlung ist erfolgreich, aber die Bestätigung trifft verspätet oder doppelt ein.
+Wähle Fälle, die verschiedene Fehlerarten fangen:
 
-Gib für jeden Fall den Ausgangszustand, die Aktion und ein beobachtbares Ergebnis an. „Die
-API testen“ ist noch kein konkreter Testfall. „Die Zahlungsbenachrichtigung wiederholen und
-prüfen, dass nur ein Zustandsübergang der Bestellung stattfindet“ beschreibt ein Verhalten,
-das jemand überprüfen kann.
+- ein gültiger Code auf einem passenden Warenkorb: der Beleg zeigt denselben Betrag;
+- ein abgelaufener Code: wird abgelehnt, Warenkorb und Betrag bleiben gleich;
+- zwei Personen lösen gleichzeitig die letzte Einlösung eines begrenzten Codes ein;
+- die Zahlung klappt, aber die Bestätigung kommt spät oder doppelt.
 
-Treffe dann eine Entscheidung: Welchen Fall würdest du testen, wenn du zehn Minuten vor der
-Veröffentlichung hättest, und warum? Berücksichtige einen Erfolgsfall, aber begründe deine
-Risikoprioritäten, statt jeden denkbaren Input aufzuzählen.
+Jeder Fall braucht einen Ausgangszustand, eine Aktion und ein sichtbares Ergebnis. „Die API
+testen" ist kein Fall. „Dieselbe Zahlungsbestätigung zweimal senden und prüfen, dass die
+Bestellung nur einmal den Status wechselt" ist einer.
 
-## Minuten 11–18: Die ausstehende Bestellung untersuchen
+Dann entscheide: Wenn du zehn Minuten vor dem Release hättest, welchen Fall würdest du zuerst
+ausführen, und warum?
 
-Betrachte „Zahlung erfolgreich, Bestellung ausstehend“ als Symptom. Trenne deine Hypothesen:
-Der Anbieter hat die Zahlung angenommen; die Benachrichtigung ist nicht eingegangen; eine
-Signaturprüfung weist sie zurück; die Aktualisierung der Bestellung schlägt fehl; oder die
-Kundenansicht zeigt veraltete Daten.
+## Minute 11–18: die Ursache finden
 
-Beschreibe der Reihe nach, was du prüfen würdest. Vergleiche den Status beim Anbieter, die
-Antwort auf die Benachrichtigung, den Bestellstatus und die für Kundinnen und Kunden sichtbare
-Antwort. Nutze in der Übung einen fiktiven Korrelationswert. Füge niemals echte
-Kundendaten, Zugriffstoken oder Zahlungsdaten in eine Übungssitzung ein.
+„Bezahlt, aber in Bearbeitung" ist ein Symptom. Liste mögliche Ursachen auf:
 
-Erkläre, welche Beobachtung jede Hypothese widerlegen würde. Eine gute Antwort zur
-Fehlersuche nennt die nächste Beobachtung und wie sie den nächsten Schritt beeinflusst. Sie
-unterscheidet auch zwischen dem, was du weißt, und dem, was noch überprüft werden muss.
+- der Anbieter hat die Zahlung angenommen, aber seine Bestätigung kam nie an;
+- die Bestätigung kam an, aber die Signaturprüfung hat sie abgelehnt;
+- das Update der Bestellung ist fehlgeschlagen;
+- die Kundin sieht veraltete Daten.
 
-## Minuten 18–23: Den Fehler kommunizieren
+Sag, was du in welcher Reihenfolge prüfst: den Status beim Anbieter, die Antwort auf seine
+Bestätigung, den Zustand der Bestellung, was die Kundin sieht. Sag für jede Prüfung, welches
+Ergebnis eine Ursache ausschließt. Trenne „was ich weiß" von „was ich noch prüfen muss".
 
-Formuliere laut einen kurzen Fehlerbericht: betroffenes Verhalten, Umgebung,
-Vorbedingungen, minimale Schritte, erwartetes Ergebnis, tatsächliches Ergebnis und Belege.
-Beschreibe den Schweregrad anhand der Auswirkungen auf Kundinnen und Kunden und die
-Priorität anhand des Veröffentlichungskontexts. Beides kann unterschiedlich ausfallen.
+Nutze erfundene Daten. Füge nie echte Kundendaten, Tokens oder Zahlungsdaten ins Training ein.
 
-Schließe mit einer klaren Übergabe ab. Sage, ob sich das Problem reproduzieren lässt, ob du
-eine Umgehungslösung gefunden hast und welche Frage noch offen ist. Lege die Ursache nicht
-fest, bevor sie durch Belege gestützt wird. Dieselbe Gewohnheit macht auch das
-[laute Denken in technischen Interviews](/blog/thinking-out-loud-in-coding-interviews)
-verständlicher: Lege die Überlegungen offen, die andere beurteilen müssen.
+## Minute 18–23: den Bug melden
 
-## Minuten 23–27: Entscheiden, was automatisiert werden soll
+Gib einen kurzen Bugreport laut ab: was kaputt ist, wo, Vorbedingungen, die kürzesten Schritte,
+erwartetes und tatsächliches Ergebnis, Belege. Schwere heißt, wie sehr es Kunden schadet;
+Priorität heißt, wie schnell es behoben werden muss. Beides kann sich unterscheiden.
 
-Wähle aus dem Szenario eine stabile Regressionprüfung aus und ordne sie einer passenden
-Testebene zu. Du könntest doppelte Zahlungsbenachrichtigungen mit einem API- oder
-Integrationstest prüfen und zusätzlich einen kleinen UI-Test für das kundenseitig sichtbare
-Ergebnis beibehalten. Nenne Testdaten, Prüforakel und wie der Test seine Daten wieder
-aufräumt.
+Schließ mit einer Übergabe: Ist der Bug reproduzierbar, gibt es einen Workaround, was ist noch
+offen? Nenne keine Grundursache, bevor die Belege sie stützen.
 
-Wenn ein UI-Test instabil ist, untersuche seine Abhängigkeiten, bevor du die Zahl der
-Wiederholungen erhöhst. Besprich Timing, gemeinsam genutzten Zustand und die Zuverlässigkeit
-der Selektoren. Erkläre, was in einen Test auf niedrigerer Ebene gehört und was weiterhin
-manuell untersucht werden sollte.
+## Minute 23–27: was automatisieren?
 
-## Minuten 27–30: Belege auswerten und wiederholen
+Wähle eine Prüfung, die sich lohnt, und sag, wo sie hingehört. Die doppelte Bestätigung passt in
+einen API- oder Integrationstest. Ein kleiner UI-Test kann prüfen, was die Kundin sieht. Sag,
+welche Testdaten er nutzt, woran er erkennt, dass er bestanden hat, und wie er aufräumt.
 
-Bewerte die Übung anhand von fünf Fragen: Habe ich Unklarheiten geklärt? Habe ich Risiken
-priorisiert? Waren meine erwarteten Ergebnisse beobachtbar? Habe ich mit Belegen untersucht?
-Kann eine andere Person anhand meines Fehlerberichts handeln?
+Wenn ein UI-Test wackelt, such den Grund, bevor du Wiederholungen einbaust: Timing, geteilte
+Daten, fragile Selektoren.
 
-Bei Übungen auf Junior-Niveau konzentriere dich auf klare Fälle und reproduzierbare Berichte.
-Auf mittlerem Niveau verknüpfst du Servicegrenzen, Testebenen und Untersuchungsschritte. Auf
-Senior-Niveau begründest du Veröffentlichungsabwägungen und verbleibende Risiken sowie, wie
-das Team das Ergebnis überwachen wird. Das sind Übungsziele, keine allgemeingültige
-Einstellungsrubrik.
+## Minute 27–30: auswerten und wiederholen
 
-Wähle eine schwache Antwort aus und wiederhole sie mit einer konkreten Verbesserung. Ein
-[Probeinterview](/blog/inside-an-ai-interview-simulator) ist am nützlichsten, wenn die
-Auswertung deinen nächsten Versuch verändert.
+Stell dir fünf Fragen:
 
-Mentarikas QA-Interviewmodus befindet sich in einem kontrollierten Pilotprojekt; die
-Verfügbarkeit wird in der App angezeigt. Der Pilot konzentriert sich auf Interviews und
-Berichte. Du kannst diesen Plan unabhängig davon verwenden oder
-[die verfügbaren Übungsmodi ansehen](/#waitlist).
+1. Habe ich Unklares geklärt?
+2. Habe ich zuerst das Riskanteste getestet?
+3. Sieht man bei jedem Test, ob er bestanden hat?
+4. Habe ich die Ursache mit Belegen gesucht, nicht geraten?
+5. Kann ein Entwickler mit meinem Bugreport arbeiten?
+
+Wiederhole dann deine schwächste Antwort einmal, mit einer Verbesserung.
+
+Was sich mit dem Level ändert: Junior zeigt klare Fälle und reproduzierbare Reports. Middle
+verbindet zusätzlich Services, Testebenen und Fehlersuche. Senior verteidigt Abwägungen beim
+Release, das verbleibende Risiko und wie das Team es beobachtet.
+
+## Übe es mit einem Interviewer
+
+QA-Engineer ist eine der Rollen in Mentarika. Das Interview deckt Testdesign, API-Tests,
+Fehlersuche, Automatisierung und Qualitätsstrategie ab, stellt Nachfragen zu deinen Antworten und
+endet mit einem Bericht. [Kostenlos starten](https://app.mentarika.app).

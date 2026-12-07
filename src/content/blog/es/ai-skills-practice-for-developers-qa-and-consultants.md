@@ -1,61 +1,79 @@
 ---
-title: "Práctica de habilidades con IA para desarrolladores, profesionales de QA y consultores de negocios"
+title: 'Práctica de entrevistas más allá del código: QA, DevOps, analistas y product managers'
 date: 2026-10-28
-summary: "Crea una rutina de práctica repetible con un tutor de IA mediante escenarios realistas de software, pruebas y negocios, criterios de evaluación claros y una reflexión basada en evidencia."
 locale: es
+summary: 'Qué se pregunta en las entrevistas de seis roles distintos, un escenario de práctica para cada uno y una rutina de 20 minutos que sirve para todos.'
 ---
 
-Conocer un tema y explicar una decisión bajo presión son habilidades distintas. Un tutor de IA puede ofrecerte un espacio para ensayar esta segunda habilidad: aclarar un problema, defender una opción y responder cuando cambian las restricciones. La práctica más útil comienza con una tarea realista y termina con un cambio concreto para tu próximo intento.
+Casi todos los consejos sobre entrevistas están escritos para programadores. Pero QA, DevOps,
+analistas y product managers pasan por el mismo tipo de entrevista: una pregunta, luego una
+repregunta sobre lo que dijiste y otra más cuando la respuesta se vuelve vaga.
 
-Esta guía describe una rutina reutilizable para desarrolladores de software, profesionales de QA y consultores financieros o de negocios. Usa datos ficticios y considera los comentarios generados como punto de partida para revisarlos, no como una acreditación profesional ni como un veredicto de contratación.
+Esta guía te da un escenario de práctica por rol y una rutina corta que sirve para cualquiera.
+Usa datos inventados. Nunca pegues información real de tu empresa o de clientes en una práctica.
 
-## ¿Qué debería medir una evaluación de habilidades con IA?
+## La rutina: 20 minutos
 
-Una puntuación de práctica solo sirve si puedes explicar qué la produjo. Antes de empezar, elige tres criterios: precisión, razonamiento y comunicación. Pide al tutor que vincule cada comentario con algo que realmente dijiste, distinga entre falta de evidencia y razonamiento incorrecto, e identifique una acción que puedas practicar a continuación.
+1. **2 minutos:** elige un escenario y di qué debe incluir una buena respuesta.
+2. **10 minutos:** responde en voz alta. Di tus suposiciones. Deja que alguien, una persona o un
+   entrevistador de IA, repregunte.
+3. **5 minutos:** compara el feedback con lo que dijiste de verdad.
+4. **3 minutos:** reescribe una respuesta floja y elige el siguiente escenario.
 
-Procura que la tarea sea lo bastante acotada para poder terminarla. «Evalúa mis conocimientos de negocios» es demasiado amplio. «Pídeme que explique por qué una empresa rentable puede quedarse sin efectivo» abre una conversación concreta. En las entrevistas técnicas, [pensar en voz alta](/blog/thinking-out-loud-in-coding-interviews) ayuda a que el evaluador vea tus supuestos y compensaciones.
+Haz el mismo escenario dos veces y cambia una condición la segunda vez, para tener que pensar de
+nuevo en vez de repetirte.
 
-## Elige un escenario para tu profesión
+## Desarrollo de software: un diseño que cambia sobre la marcha
 
-### Desarrollador: explica un diseño ante cambios de restricciones
+Una API de pedidos recibe peticiones duplicadas cuando la red reintenta. ¿Cómo evitas pedidos
+duplicados? ¿Dónde guardas la clave de idempotencia? ¿Qué pasa si el servidor cae entre guardar
+el pedido y responder?
 
-Imagina que una API de pedidos recibe solicitudes duplicadas debido a un reintento de red. Explica cómo evitarías pedidos duplicados, dónde guardarías una clave de idempotencia y qué ocurriría si un proceso fallara entre una escritura en la base de datos y su respuesta.
+Luego sube la carga o añade un requisito y comprueba si tu respuesta aguanta. Más:
+[cómo practicar diseño de sistemas por tu cuenta](/es/blog/how-to-practice-system-design-alone).
 
-Pide al tutor que cuestione un supuesto a la vez. Después, cambia el requisito de carga o disponibilidad y vuelve a evaluar tu decisión. Revisa la corrección, el manejo de fallos y los motivos de tus compensaciones. Si tu principal brecha es la arquitectura, consulta la guía complementaria sobre [cómo practicar diseño de sistemas por tu cuenta](/blog/how-to-practice-system-design-alone).
+## QA: del síntoma a las pruebas
 
-### Profesional de QA: convierte un síntoma en hipótesis comprobables
+El pago se completa, pero el pedido sigue «pendiente». Nombra los casos más arriesgados, qué
+pruebas reunirías y un reporte de bug corto. Di qué comprobación harías primero antes del
+lanzamiento. El escenario completo está en el [plan de 30 minutos para QA](/es/blog/qa-interview-practice-plan).
 
-Usa un flujo de compra en el que el pago se completa, pero el pedido sigue pendiente. Describe los casos de mayor riesgo, la evidencia que recopilarías y un informe de error mínimo y reproducible. Separa la gravedad de la prioridad y explica qué comprobación ejecutarías primero antes del lanzamiento.
+## DevOps: un despliegue que rompió producción
 
-Una buena respuesta hace que los resultados esperados sean observables. En vez de decir «probar los reintentos», di «enviar dos veces la misma notificación de pago y comprobar que solo se produzca una transición del pedido». Revisa la cobertura de pruebas, la calidad de la investigación y la comunicación. El [plan de práctica de QA de 30 minutos](/blog/qa-interview-practice-plan) desarrolla más este escenario.
+Tras un despliegue, la tasa de errores se duplica y la versión anterior está tres despliegues
+atrás. ¿Qué miras primero: el log del despliegue, las métricas, la diferencia de configuración?
+¿Cuándo vuelves atrás y cuándo corriges hacia delante? ¿Qué cambias en el pipeline para que no
+vuelva a pasar?
 
-### Consultor financiero o de negocios: distingue entre beneficio, efectivo y supuestos
+Una buena respuesta separa frenar el daño de encontrar la causa.
 
-Una empresa de servicios ficticia informa que sus ingresos aumentan, pero tiene problemas para pagar a sus proveedores. Pregunta qué datos necesitas antes de proponer una solución: demoras en los cobros, condiciones de pago, costos fijos, estacionalidad y reservas de efectivo. Explica cómo afecta a tu recomendación el cambio de un supuesto.
+## Analista de negocio: una petición vaga
 
-En una segunda ronda, practica operaciones: elige un KPI para un proceso de aprobación de facturas, define su numerador y denominador, y explica qué comportamiento podría fomentar accidentalmente esa métrica. Evalúa la claridad de tus supuestos, tus cálculos, tu criterio de negocio y tu plan de implementación. Son ejercicios de aprendizaje con datos inventados, no consejos para tomar decisiones financieras reales.
+Una responsable pide «un informe de facturas atrasadas». ¿Qué preguntas haces antes de escribir
+nada? ¿Quién usa el informe, qué cuenta como «atrasada», qué decisión debe apoyar? Después escribe
+una historia de usuario con criterios de aceptación que se puedan probar.
 
-### Traductor de negocios: conserva el significado antes de pulir el lenguaje
+## Analista de datos: una métrica que se movió
 
-Redacta una cláusula ficticia de pago que incluya un importe, una fecha límite y una obligación condicional. Tradúcela a tu idioma de destino y después explica la terminología elegida. Pide al tutor que compare el original y la traducción para detectar condiciones omitidas, importes modificados o fechas ambiguas.
+Los registros semanales cayeron un 15 %. Antes de explicar por qué, comprueba que la caída es
+real: ¿cambió el seguimiento?, ¿es una plataforma o todas?, ¿la semana es comparable? Luego di por
+qué dimensiones cortarías los datos y qué consulta SQL escribirías primero.
 
-Mantén un glosario breve entre intentos. Cuando una frase admita varias interpretaciones plausibles, señala la ambigüedad y qué aclaración pedirías. Una frase fluida, por sí sola, no demuestra que un contrato o informe financiero haya conservado su significado original.
+## Product manager: elegir qué construir
 
-## Sigue un ciclo de práctica de 20 minutos
+Tienes tres peticiones: una función que quiere el mayor cliente, un arreglo para un bug que molesta
+a mucha gente y una idea que podría aumentar los registros. Elige una y defiéndela. Di qué métrica
+te diría que funcionó y qué no construirías a propósito.
 
-1. Dedica dos minutos a elegir un escenario y tres criterios de evaluación.
-2. Dedica diez minutos a responder preguntas y atender seguimientos. Explicita tus supuestos.
-3. Dedica cinco minutos a revisar los comentarios comparándolos con tus respuestas reales. Pide ejemplos que los respalden.
-4. Dedica tres minutos a reescribir una respuesta débil y elegir la siguiente tarea de práctica.
+## Revisa el feedback, no solo la nota
 
-Repite el mismo escenario una vez antes de pasar a otro. En el segundo intento, cambia una restricción para que mejorar requiera razonar y no memorizar una respuesta. Registra cambios concretos, como identificar un supuesto ausente o crear un caso de prueba reproducible, en vez de comparar puntuaciones de escenarios distintos.
+Una nota sin pruebas no te enseña nada. Un buen feedback señala una frase concreta que dijiste y
+explica qué faltó. El feedback de una IA también puede equivocarse: comprueba tú los datos y las
+cifras, y de vez en cuando pide a un compañero que escuche un intento.
 
-## Mantén la revisión humana en el proceso
+## Practica en Mentarika
 
-La IA puede pasar por alto una alternativa válida o aceptar un cálculo incorrecto. Verifica las afirmaciones importantes con fuentes, vuelve a calcular las cifras y pide a algún colega con conocimientos que revise de vez en cuando uno de tus intentos. No pegues registros de clientes, código privado ni contratos confidenciales en una instrucción de práctica. Los ejemplos sintéticos bastan para ensayar el razonamiento.
-
-## Prueba una sesión de práctica específica
-
-[Prueba Mentarika](/#waitlist) y elige una modalidad de práctica disponible. La práctica para desarrolladores incluye entrevistas técnicas y evaluaciones de programación independientes. Las modalidades de QA y consultoría financiera o de negocios ofrecen práctica de entrevistas e informes cuando están habilitadas para tu piloto; no convierten los ejercicios de programación para desarrolladores en cursos de negocios o QA.
-
-Empieza con un escenario de esta guía. Explica tu decisión, examina los comentarios y repite una respuesta con mejores pruebas. Ese pequeño ciclo le da un propósito claro a tu próxima sesión de práctica.
+Mentarika hace entrevistas para los seis roles: desarrollo de software (frontend, backend,
+algoritmos), QA, DevOps, análisis de negocio, análisis de datos y product management, en nivel
+junior, middle o senior. El entrevistador repregunta sobre tus respuestas y el informe las cita.
+[Empieza gratis](https://app.mentarika.app).
