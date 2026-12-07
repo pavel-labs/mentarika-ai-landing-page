@@ -491,7 +491,9 @@
           },
           "required": ["currency", "proMonthly", "proAnnual", "interviewPack"],
           "additionalProperties": false
-        }
+        },
+        "billingEnabled": { "type": "boolean" },
+        "enterpriseEnabled": { "type": "boolean" }
       },
       "required": ["limits", "fairUse", "comparison", "fairUseFootnote", "packs", "displayPrices"],
       "additionalProperties": false
