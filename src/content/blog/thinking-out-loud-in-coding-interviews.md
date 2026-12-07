@@ -2,78 +2,77 @@
 title: 'Thinking out loud in coding interviews without talking yourself into a corner'
 date: 2026-09-02
 locale: en
-summary: 'Interviewers score the reasoning they can hear. Here is how to narrate a solution so it helps you instead of burying you.'
+summary: 'The interviewer can only judge the reasoning they can hear. Here is what to say while you solve a problem, so it helps you instead of confusing everyone.'
 ---
 
 Every interview guide tells you to think out loud. Almost none of them tell you what to say.
 
-So people default to one of two failure modes. Either they go silent for eight minutes and
-resurface with a half-written solution nobody can follow, or they narrate every keystroke
-until the interviewer has no idea which idea is the real one.
+So people end up doing one of two things. They go quiet for eight minutes and come back with
+half-written code nobody can follow. Or they describe every keystroke until the interviewer no
+longer knows which idea is the real one.
 
-Both cost you the same thing: the interviewer cannot tell whether you actually knew what you
-were doing.
+Both cost you the same thing: the interviewer cannot tell whether you knew what you were doing.
 
-## What the interviewer is really tracking
+## What the interviewer is really checking
 
-Behind the rubric, most technical interviewers are answering three questions:
+Most technical interviewers are answering three questions:
 
 - Did this person understand the problem before writing code?
-- When they picked an approach, did they know why they picked it?
-- When something broke, did they debug it or guess at it?
+- When they chose an approach, did they know why?
+- When something broke, did they find the bug or guess?
 
-None of those are visible from the final code. They only exist in what you said while you
-worked. That is the whole reason narration is scored at all.
+You cannot see any of that in the final code. It only exists in what you said while you worked.
+That is why talking out loud matters at all.
 
-## A structure that survives pressure
+## Four steps to say out loud
 
-You do not need a script. You need four checkpoints, said out loud, in order.
+You do not need a script. You need four checkpoints, in this order.
 
-1. **Restate and constrain.** One or two sentences on what the input is, what the output is,
-   and what you are assuming. "Sorted input, integers can repeat, return indices not values."
-   This is where most wrong solutions get caught for free.
-2. **Name the candidates, then commit.** Say the two approaches you see and the reason you are
-   choosing one. "Brute force is quadratic; a hash map trades memory for one pass. Going with
-   the map." Ten seconds, and it demonstrates the trade-off reasoning the rubric is looking for.
-3. **Narrate intent, not syntax.** "Now I walk the array and check whether the complement is in
-   the map" is signal. "Now I write a for loop, i equals zero" is noise.
-4. **Verify on a real example.** Walk one small input through the code by hand, out loud,
-   including an edge case you named in step one.
+1. **Repeat the task and the limits.** One or two sentences: what comes in, what goes out, what
+   you assume. "The array is sorted, numbers can repeat, I return indices, not values." Many
+   wrong solutions get caught right here.
+2. **Name the options, then choose.** Say the two approaches you see and why you pick one.
+   "Brute force is quadratic. A hash map uses more memory but needs one pass. I'll use the map."
+   Ten seconds, and the interviewer hears you weigh options.
+3. **Say what you are doing, not what you are typing.** "Now I go through the array and check if
+   the matching number is already in the map" is useful. "Now I write a for loop, i equals zero"
+   is noise.
+4. **Check it on a real example.** Run one small input through the code by hand, out loud,
+   including the edge case you named in step 1.
 
-The pattern is simple: talk in decisions, not in keystrokes.
+The rule is simple: talk about decisions, not keystrokes.
 
-## When you get stuck, say so precisely
+## When you are stuck, say exactly where
 
-Silence under pressure reads as panic. But so does vague flailing. The useful move is to be
-specific about where the wall is.
+Silence looks like panic. So does vague muttering. What helps is saying precisely where the
+problem is.
 
-Compare "hmm, I'm not sure this works" with "my off-by-one is in the shrink step — the window
-is losing the last valid element and I want to check whether the condition should be inclusive."
+Compare "hmm, I'm not sure this works" with "I think the bug is where the window shrinks: it
+drops the last valid element, so I want to check whether the condition should include the
+edge".
 
-The second one is still being stuck. It also tells the interviewer you can localize a bug, and
-it makes a hint cheap for them to give. Stuck-and-specific is a much better position than
-stuck-and-quiet.
+In both cases you are stuck. But the second shows you can find where a bug lives, and it makes
+it easy for the interviewer to give you a hint. Stuck and specific is much better than stuck and
+silent.
 
 ## The trap: talking yourself out of a correct answer
 
-There is a real failure mode on the other side. Some candidates narrate so anxiously that they
-abandon a working approach the moment the interviewer's face does not react.
+There is also the opposite problem. Some people talk so nervously that they drop a working
+approach the moment the interviewer's face does not react.
 
-Two guardrails help:
+Two rules help:
 
-- Once you commit in step two, finish the approach before switching. If you want to change,
-  say why out loud first: "this is getting complicated because of the duplicate case, so I want
-  to reconsider." A stated pivot is judged very differently from a silent one.
-- Treat interviewer silence as neutral. It usually means they are taking notes.
+- Once you choose an approach in step 2, finish it before switching. If you want to change, say
+  why first: "this is getting complicated because of duplicates, so I want to reconsider." A
+  change you explain is judged very differently from one you make in silence.
+- Treat the interviewer's silence as neutral. Usually they are just taking notes.
 
-## How to practice it
+## How to practice
 
-You cannot rehearse narration by reading solutions. You have to say it while someone is
-listening and interrupting, because the hard part is holding the structure while you are being
-questioned.
+You cannot practice this by reading solutions. You have to say it while someone listens and
+interrupts, because the hard part is keeping the structure while you are being asked questions.
 
-That is the loop we are building Mentarika around: an interviewer that keeps asking the next
-question, notices when you skipped step one, and tells you afterward where your explanation
-stopped being convincing.
-
-See the [launch details](/#waitlist) for availability.
+That is what Mentarika is for: an interviewer that keeps asking the next question, notices when
+you skipped step 1 and tells you afterwards where your explanation stopped making sense. For the
+code itself there are separate coding assessments with hidden tests.
+[Try it free](https://app.mentarika.app).

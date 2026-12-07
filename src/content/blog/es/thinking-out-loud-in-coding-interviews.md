@@ -1,58 +1,74 @@
 ---
-title: 'Cómo pensar en voz alta en entrevistas de programación sin enredarte'
+title: 'Pensar en voz alta en entrevistas de código sin liarte tú solo'
 date: 2026-09-02
-summary: 'Los entrevistadores evalúan el razonamiento que pueden oír. Aquí tienes una forma de explicar una solución que te ayude en vez de abrumarte.'
 locale: es
+summary: 'El entrevistador solo puede valorar el razonamiento que oye. Qué decir mientras resuelves un problema para que te ayude en vez de confundir a todos.'
 ---
 
-Todas las guías de entrevistas dicen que hay que pensar en voz alta. Casi ninguna te explica qué decir.
+Todas las guías de entrevistas dicen que pienses en voz alta. Casi ninguna dice qué decir.
 
-Así que la gente suele caer en uno de dos errores. Se queda en silencio durante ocho minutos y reaparece con una solución a medio escribir que nadie puede seguir, o narra cada pulsación hasta que el entrevistador ya no sabe cuál es la idea importante.
+Así que la gente hace una de dos cosas. O se queda callada ocho minutos y reaparece con código a
+medias que nadie entiende, o narra cada tecla hasta que el entrevistador ya no sabe cuál es la
+idea de verdad.
 
-Ambos tienen el mismo costo: el entrevistador no puede saber si realmente entendías lo que hacías.
+Las dos te cuestan lo mismo: el entrevistador no puede saber si sabías lo que hacías.
 
-## Qué sigue realmente el entrevistador
+## Qué comprueba de verdad el entrevistador
 
-Tras la rúbrica, la mayoría de los entrevistadores técnicos intenta responder tres preguntas:
+La mayoría de entrevistadores técnicos responden a tres preguntas:
 
-- ¿Entendió esta persona el problema antes de escribir código?
-- Al elegir un enfoque, ¿sabía por qué lo eligió?
-- Cuando algo falló, ¿lo depuró o se limitó a adivinar?
+- ¿Entendió el problema antes de escribir código?
+- Cuando eligió un enfoque, ¿sabía por qué?
+- Cuando algo falló, ¿encontró el error o adivinó?
 
-Nada de eso se ve en el código final. Solo se manifiesta en lo que dices mientras trabajas. Por eso se evalúa la narración.
+Nada de eso se ve en el código final. Solo existe en lo que dijiste mientras trabajabas. Por eso
+importa pensar en voz alta.
 
-## Una estructura que resiste la presión
+## Cuatro pasos para decir en voz alta
 
-No necesitas un guion. Necesitas cuatro puntos de control, que debes verbalizar en orden.
+No necesitas un guion. Necesitas cuatro puntos de control, en este orden.
 
-1. **Reformula y acota.** Explica en una o dos frases cuál es la entrada, cuál es la salida y qué estás suponiendo. «La entrada está ordenada, puede haber enteros repetidos y hay que devolver índices, no valores». Así se detectan sin esfuerzo muchas soluciones equivocadas.
-2. **Menciona las opciones y luego decide.** Di qué dos enfoques consideras y por qué eliges uno. «La fuerza bruta es cuadrática; una tabla hash intercambia memoria por una sola pasada. Elijo la tabla». En diez segundos demuestras el razonamiento sobre compensaciones que busca la rúbrica.
-3. **Explica la intención, no la sintaxis.** «Ahora recorro el array y compruebo si el complemento está en la tabla» aporta información. «Ahora escribo un bucle for, i es igual a cero» es ruido.
-4. **Verifica con un ejemplo real.** Recorre a mano una entrada pequeña y explícalo en voz alta, incluido un caso límite que hayas mencionado en el primer paso.
+1. **Repite la tarea y los límites.** Una o dos frases: qué entra, qué sale y qué das por
+   supuesto. «El array está ordenado, los números se pueden repetir, devuelvo índices, no
+   valores.» Aquí se detectan muchas soluciones equivocadas.
+2. **Nombra las opciones y elige.** Di qué dos enfoques ves y por qué eliges uno. «La fuerza
+   bruta es cuadrática. Un hash map usa más memoria pero basta una pasada. Voy con el map.» Diez
+   segundos, y el entrevistador oye que comparas opciones.
+3. **Di lo que haces, no lo que tecleas.** «Ahora recorro el array y miro si el número que falta
+   ya está en el map» es útil. «Ahora escribo un for, i igual a cero» es ruido.
+4. **Compruébalo con un ejemplo real.** Pasa a mano y en voz alta una entrada pequeña por el
+   código, incluido el caso límite del paso 1.
 
-La idea es sencilla: habla de decisiones, no de cada pulsación.
+La regla es sencilla: habla de decisiones, no de teclas.
 
-## Si te atascas, dilo con precisión
+## Si te atascas, di exactamente dónde
 
-Quedarse en silencio bajo presión parece pánico. Pero divagar sin concretar también. Lo útil es especificar en qué punto te atascaste.
+El silencio parece pánico. Murmurar vaguedades, también. Lo que ayuda es decir con precisión dónde
+está el problema.
 
-Compara «Mmm, no estoy seguro de que esto funcione» con «El error de uno en el límite está en el paso de reducción: la ventana pierde el último elemento válido y quiero comprobar si la condición debe ser inclusiva».
+Compara «mmm, no sé si esto funciona» con «creo que el fallo está donde la ventana se encoge:
+pierde el último elemento válido, quiero comprobar si la condición debería incluir el borde».
 
-La segunda opción también expresa que estás atascado. Además, muestra al entrevistador que sabes acotar un error y le facilita ofrecerte una pista. Estar atascado y ser específico es mucho mejor que estar atascado y callado.
+En los dos casos estás atascado. Pero el segundo muestra que sabes localizar un fallo y le pone
+fácil al entrevistador darte una pista. Atascado y concreto es mucho mejor que atascado y callado.
 
 ## La trampa: convencerte de abandonar una respuesta correcta
 
-También existe un problema en el extremo opuesto. Algunos candidatos narran con tanta ansiedad que abandonan un enfoque funcional en cuanto el entrevistador no reacciona.
+También existe el problema contrario. Hay quien habla tan nervioso que abandona un enfoque que
+funciona en cuanto el entrevistador no reacciona.
 
-Ayudan dos pautas:
+Dos reglas ayudan:
 
-- Una vez que te comprometas en el segundo paso, termina el enfoque antes de cambiarlo. Si quieres modificarlo, explica primero el motivo: «Esto se está complicando por el caso de duplicados, así que quiero reconsiderarlo». Un cambio anunciado se evalúa de forma muy distinta a un cambio silencioso.
-- Interpreta el silencio del entrevistador como neutral. Normalmente está tomando notas.
+- Si eliges un enfoque en el paso 2, termínalo antes de cambiar. Si quieres cambiar, di primero
+  por qué: «esto se complica por los duplicados, quiero replanteármelo». Un cambio explicado se
+  valora muy distinto que uno en silencio.
+- Toma el silencio del entrevistador como algo neutral. Normalmente solo está tomando notas.
 
-## Cómo practicar
+## Cómo practicarlo
 
-No puedes ensayar esta narración leyendo soluciones. Tienes que expresarla mientras alguien te escucha e interrumpe, porque la parte difícil es mantener la estructura mientras te hacen preguntas.
+No se aprende leyendo soluciones. Tienes que decirlo mientras alguien escucha e interrumpe, porque
+lo difícil es mantener la estructura mientras te hacen preguntas.
 
-Ese es el ciclo en torno al cual estamos construyendo Mentarika: un entrevistador que sigue planteando la siguiente pregunta, nota si te saltaste el primer paso y después te indica en qué momento tu explicación dejó de convencer.
-
-Consulta los [detalles del lanzamiento](/#waitlist) para conocer la disponibilidad.
+Para eso está Mentarika: un entrevistador que hace la siguiente pregunta, nota cuando te saltaste
+el paso 1 y después te dice dónde tu explicación dejó de convencer. Para el código hay pruebas
+aparte con tests ocultos. [Pruébalo gratis](https://app.mentarika.app).

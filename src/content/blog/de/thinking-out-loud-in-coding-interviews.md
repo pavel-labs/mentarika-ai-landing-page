@@ -1,75 +1,78 @@
 ---
-title: 'Beim Coding-Interview laut denken, ohne sich in die Ecke zu reden'
+title: 'Laut denken im Coding-Interview, ohne sich in eine Ecke zu reden'
 date: 2026-09-02
 locale: de
-summary: 'Interviewende bewerten die Überlegungen, die sie hören können. So erklärst du deinen Lösungsweg, ohne dich in Details zu verlieren.'
+summary: 'Der Interviewer kann nur die Überlegungen bewerten, die er hört. Was du beim Lösen einer Aufgabe sagen solltest, damit es dir hilft statt alle zu verwirren.'
 ---
 
-In jedem Interviewratgeber steht, man solle laut denken. Fast keiner erklärt, was man sagen
-soll.
+Jeder Interview-Ratgeber sagt dir, du sollst laut denken. Fast keiner sagt dir, was du sagen
+sollst.
 
-Deshalb greifen viele auf einen von zwei Fehlermodi zurück: Entweder schweigen sie acht
-Minuten lang und tauchen mit einer halbfertigen Lösung wieder auf, der niemand folgen kann,
-oder sie kommentieren jeden Tastendruck, bis die interviewende Person nicht mehr weiß,
-welche Idee eigentlich zählt.
+Also machen die Leute eins von zwei Dingen. Sie schweigen acht Minuten und tauchen mit halb
+geschriebenem Code wieder auf, dem niemand folgen kann. Oder sie kommentieren jeden Tastendruck,
+bis der Interviewer nicht mehr weiß, welche Idee die echte ist.
 
-Beides kostet dasselbe: Die interviewende Person kann nicht erkennen, ob du tatsächlich
-wusstest, was du tust.
+Beides kostet dich dasselbe: Der Interviewer kann nicht erkennen, ob du wusstest, was du tust.
 
-## Worauf die interviewende Person wirklich achtet
+## Was der Interviewer wirklich prüft
 
-Hinter dem Bewertungsraster beantworten die meisten technischen Interviewenden drei Fragen:
+Die meisten technischen Interviewer beantworten drei Fragen:
 
-- Hat diese Person das Problem verstanden, bevor sie Code geschrieben hat?
-- Wusste sie, warum sie sich für diesen Ansatz entschieden hat?
-- Hat sie bei einem Fehler gezielt debuggt oder nur geraten?
+- Hat die Person die Aufgabe verstanden, bevor sie Code geschrieben hat?
+- Wusste sie bei der Wahl des Ansatzes, warum?
+- Hat sie den Fehler gefunden, als etwas kaputtging, oder geraten?
 
-Nichts davon ist am fertigen Code zu erkennen. Sichtbar wird es nur durch das, was du während
-der Arbeit sagst. Genau deshalb wird das Erklären überhaupt bewertet.
+Im fertigen Code sieht man nichts davon. Es steckt nur in dem, was du beim Arbeiten gesagt hast.
+Deshalb zählt lautes Denken überhaupt.
 
-## Eine Struktur, die auch unter Druck funktioniert
+## Vier Schritte, die du laut sagst
 
-Du brauchst kein Skript. Du brauchst vier Stationen, die du der Reihe nach laut ansprichst.
+Du brauchst kein Skript, sondern vier Kontrollpunkte in dieser Reihenfolge.
 
-1. **Wiederholen und eingrenzen.** Sage in ein oder zwei Sätzen, was Eingabe und Ausgabe sind und welche Annahmen du triffst. „Die Eingabe ist sortiert, Ganzzahlen können mehrfach vorkommen, gib Indizes statt Werte zurück.“ So lassen sich viele falsche Lösungen früh erkennen.
-2. **Mögliche Ansätze nennen und dich dann festlegen.** Nenne zwei Ansätze und den Grund für deine Wahl. „Brute Force ist quadratisch; eine Hash-Map kostet Speicher, braucht aber nur einen Durchlauf. Ich nehme die Map.“ Das dauert zehn Sekunden und zeigt die im Bewertungsraster geforderte Abwägung.
-3. **Absicht statt Syntax erklären.** „Jetzt durchlaufe ich das Array und prüfe, ob das Komplement in der Map steht“ ist hilfreich. „Jetzt schreibe ich eine for-Schleife, i ist gleich null“ ist nur Rauschen.
-4. **An einem echten Beispiel prüfen.** Gehe ein kleines Beispiel Schritt für Schritt von Hand durch und sprich dabei laut, einschließlich eines Randfalls aus Schritt eins.
+1. **Aufgabe und Grenzen wiederholen.** Ein, zwei Sätze: was reinkommt, was rausgeht, was du
+   annimmst. „Das Array ist sortiert, Zahlen können sich wiederholen, ich gebe Indizes zurück,
+   keine Werte." Viele falsche Lösungen fallen genau hier auf.
+2. **Optionen nennen, dann wählen.** Sag, welche zwei Ansätze du siehst und warum du einen
+   nimmst. „Brute Force ist quadratisch. Eine Hash-Map braucht mehr Speicher, aber nur einen
+   Durchlauf. Ich nehme die Map." Zehn Sekunden, und der Interviewer hört, dass du abwägst.
+3. **Sag, was du tust, nicht was du tippst.** „Jetzt gehe ich das Array durch und prüfe, ob die
+   passende Zahl schon in der Map ist" hilft. „Jetzt schreibe ich eine for-Schleife, i gleich
+   null" ist Rauschen.
+4. **An einem echten Beispiel prüfen.** Spiel eine kleine Eingabe von Hand und laut durch den
+   Code, inklusive des Randfalls aus Schritt 1.
 
-Das Muster ist einfach: Sprich über Entscheidungen, nicht über Tastendrücke.
+Die Regel ist einfach: Sprich über Entscheidungen, nicht über Tastendrücke.
 
-## Wenn du feststeckst, benenne genau, woran
+## Wenn du feststeckst, sag genau wo
 
-Schweigen unter Druck wirkt panisch. Vages Herumprobieren aber auch. Hilfreich ist, präzise
-zu sagen, wo du nicht weiterkommst.
+Schweigen wirkt wie Panik. Vages Murmeln auch. Hilfreich ist, genau zu sagen, wo das Problem ist.
 
-Vergleiche „Hm, ich bin mir nicht sicher, ob das funktioniert“ mit „Mein Off-by-one-Fehler
-liegt beim Verkleinern des Fensters – dabei geht das letzte gültige Element verloren. Ich
-möchte prüfen, ob die Bedingung inklusiv sein sollte.“
+Vergleiche „hm, ich weiß nicht, ob das klappt" mit „ich glaube, der Fehler sitzt da, wo das
+Fenster kleiner wird: Es verliert das letzte gültige Element, ich will prüfen, ob die Bedingung
+die Grenze einschließen muss".
 
-Auch die zweite Antwort beschreibt, dass du feststeckst. Zugleich zeigt sie, dass du einen
-Fehler eingrenzen kannst, und erleichtert der interviewenden Person einen gezielten Hinweis.
-Genau zu wissen, woran du hängst, ist viel besser, als still festzustecken.
+In beiden Fällen steckst du fest. Aber im zweiten zeigst du, dass du einen Fehler eingrenzen
+kannst, und der Interviewer kann leicht einen Hinweis geben. Festhängen und konkret sein ist viel
+besser als festhängen und schweigen.
 
-## Die Falle: Dich aus einer richtigen Antwort herausreden
+## Die Falle: sich eine richtige Antwort ausreden
 
-Es gibt auch den gegenteiligen Fehlermodus. Manche Kandidaten kommentieren ihre Überlegungen
-so nervös, dass sie einen funktionierenden Ansatz aufgeben, sobald die interviewende Person
-nicht reagiert.
+Es gibt auch das umgekehrte Problem. Manche reden so nervös, dass sie einen funktionierenden
+Ansatz aufgeben, sobald der Interviewer keine Miene verzieht.
 
 Zwei Regeln helfen:
 
-- Wenn du dich in Schritt zwei festgelegt hast, bring den Ansatz zu Ende, bevor du wechselst. Wenn du umdenken willst, erkläre zuerst warum: „Wegen des Falls mit Duplikaten wird es kompliziert, deshalb möchte ich den Ansatz noch einmal überdenken.“ Ein angekündigter Wechsel wird ganz anders bewertet als ein stiller.
-- Betrachte Schweigen der interviewenden Person als neutral. Meistens macht sie sich Notizen.
+- Hast du in Schritt 2 einen Ansatz gewählt, führ ihn zu Ende, bevor du wechselst. Willst du
+  wechseln, sag zuerst warum: „Das wird wegen der Duplikate kompliziert, ich will es mir noch
+  einmal überlegen." Ein erklärter Wechsel wird ganz anders bewertet als ein stiller.
+- Werte das Schweigen des Interviewers als neutral. Meist macht er sich nur Notizen.
 
-## So kannst du es üben
+## So übst du
 
-Das Erklären lässt sich nicht durch das Lesen von Lösungen einüben. Du musst sprechen,
-während dir jemand zuhört und dich unterbricht, denn schwierig ist, die Struktur
-beizubehalten, während dir Fragen gestellt werden.
+Das lernst du nicht, indem du Lösungen liest. Du musst es sagen, während jemand zuhört und
+unterbricht, denn das Schwierige ist, die Struktur zu halten, während man dir Fragen stellt.
 
-Genau dafür entwickeln wir Mentarika: als Interviewer, der immer die nächste Frage stellt,
-bemerkt, wenn du Schritt eins übersprungen hast, und dir anschließend zeigt, wo deine
-Erklärung nicht mehr überzeugend war.
-
-Unter [Details zum Start](/#waitlist) erfährst du mehr zur Verfügbarkeit.
+Genau dafür ist Mentarika da: ein Interviewer, der die nächste Frage stellt, merkt, wenn du
+Schritt 1 übersprungen hast, und dir hinterher sagt, wo deine Erklärung nicht mehr überzeugt hat.
+Für den Code selbst gibt es eigene Coding-Aufgaben mit versteckten Tests.
+[Kostenlos ausprobieren](https://app.mentarika.app).

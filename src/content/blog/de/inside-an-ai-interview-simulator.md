@@ -1,75 +1,74 @@
 ---
-title: 'Ein Blick in die Architektur eines KI-Interview-Simulators'
+title: 'So funktioniert der Interviewer von Mentarika'
 date: 2026-05-19
 locale: de
-summary: 'Was nötig ist, damit sich ein KI-Interviewer fordernd und schlüssig anfühlt, ohne das Produkt in eine Sammlung unverbundener Modellaufrufe zu verwandeln.'
+summary: 'Was während eines KI-Interviews in Mentarika passiert, Schritt für Schritt: wie der Interviewer Fragen auswählt, wann er nachfragt und woher der Bericht kommt.'
 ---
 
-Von außen klingt ein KI-Interviewprodukt einfach: Die nutzende Person spricht, das Modell
-antwortet, eine Bewertung erscheint und später wird ein Bericht angezeigt.
+Von außen wirkt ein KI-Interview einfach: Du antwortest, die KI antwortet dir, am Ende kommt ein
+Bericht. Nützlich wird es durch alles, was dazwischen passiert. So läuft ein Interview in
+Mentarika ab, ohne Fachjargon.
 
-In der Praxis hängt die Produktqualität davon ab, ob sich diese Schritte wie ein
-zusammenhängendes System oder wie ein Haufen unabhängiger API-Aufrufe verhalten.
+## Vor dem Start
 
-Wir achten darauf, wie viele Details zur Implementierung wir öffentlich teilen. Die grobe
-Architektur ist aber wichtig, weil sie die Produktphilosophie erklärt.
+Du wählst:
 
-## Das System muss mehr als „Chat“ leisten
+- eine Rolle: Softwareentwicklung (Frontend, Backend oder Algorithmen), QA, DevOps, Business
+  Analyst, Data Analyst oder Product Manager;
+- ein Level: Junior, Middle oder Senior;
+- bis zu sechs Technologien oder Themen;
+- die Dauer: 15, 30 oder 60 Minuten;
+- einen von drei Interviewern, strenges oder unterstützendes Feedback und eine von fünf Sprachen;
+- Text oder Sprache.
 
-Damit sich das System wie eine interviewende Person und nicht wie ein allgemeiner Assistent
-anfühlt, muss es während der gesamten Sitzung einige Grundsätze einhalten:
+Oder du überspringst das meiste und lädst deinen Lebenslauf hoch oder fügst eine Stellenanzeige
+ein. Dann kommen Rolle, Level und Themen von dort.
 
-- Die Rolle der interviewenden Person bleibt konsistent.
-- Der Schwierigkeitsgrad der Fragen reagiert auf die Kandidatin oder den Kandidaten.
-- Hinweise dürfen die Herausforderung nicht sofort zunichtemachen.
-- Die Bewertung darf das laufende Gespräch nicht blockieren.
-- Und der Abschlussbericht muss die tatsächlich geführte Sitzung widerspiegeln, nicht eine
-  andere.
+## Während des Interviews
 
-Das spricht für spezialisierte Komponenten statt eines einzigen riesigen Prompts.
+Das Interview hat vier Teile: Aufwärmen, technische Fragen, Vertiefung und Abschluss. Die Zeit ist
+echt: Ein 30-Minuten-Interview endet nach 30 Minuten.
 
-## Die Produktstruktur, die uns wichtig ist
+Der Interviewer liest keine Fragen von einer Liste ab. Nach jeder Antwort entscheidet er, was er
+als Nächstes fragt:
 
-Auf hoher Ebene denken wir in Schichten:
+- war deine Antwort vage, bittet er um Konkretes;
+- hast du etwas Wichtiges übersehen, fragt er genau danach;
+- war deine Antwort stark, geht er tiefer oder macht die Frage schwieriger;
+- hängst du fest, macht er die Frage enger.
 
-- eine Live-Interview-Schleife für das Gespräch in Echtzeit,
-- separate Bewertungsdurchläufe, die die Kandidatin oder den Kandidaten nicht unterbrechen,
-- und ein Schritt zum Sitzungsabschluss, der das gesamte Gesprächsprotokoll in konkrete
-  Handlungsmöglichkeiten übersetzt.
+Wenn du ganz festhängst, kannst du um einen Hinweis bitten. Es gibt drei pro Interview, und ein
+Hinweis schubst dich in die richtige Richtung, statt die Antwort zu verraten.
 
-Das klingt offensichtlich, verändert aber viele technische Entscheidungen. In einer Schicht
-ist Latenz wichtig, in einer anderen Konsistenz. Kostenkontrolle spielt überall eine Rolle.
+## Während du sprichst
 
-## Warum wir keine „magische Blackbox“ wollen
+Während das Gespräch läuft, hält Mentarika fest, was jede Antwort zeigt: was du gut erklärt hast,
+was gefehlt hat, zu welchen Themen du nie gekommen bist. Das läuft im Hintergrund und bremst den
+Interviewer nicht.
 
-KI-Produkte als undurchsichtige Maschinen zu bauen, ist verlockend: ohne sichtbare Struktur,
-klare Erwartungen oder Erklärung dafür, warum sich eine Bewertung geändert hat oder eine
-Rückfrage gestellt wurde.
+Deshalb kann der Bericht deine eigenen Worte zitieren. Jede Bewertung hängt an etwas, das du
+wirklich gesagt hast.
 
-Wir halten das für die falsche Richtung bei einem Produkt, das Menschen für die Vorbereitung
-auf wichtige Interviews verwenden.
+## Nach dem Interview
 
-Kandidatinnen und Kandidaten sollten das Gefühl haben, dass das Erlebnis:
+Der Bericht kommt direkt nach dem Ende. Er enthält:
 
-- anspruchsvoll ist,
-- berechenbar genug ist, um Vertrauen zu schaffen,
-- und konkret genug ist, um daraus zu lernen.
+- eine Gesamtbewertung und Bewertungen für technische Tiefe, Kommunikation, Randfälle und
+  Problemlösung;
+- ein Ergebnis für jede Fähigkeit, die das Interview berührt hat: stark, solide, in Entwicklung
+  oder ausbaufähig – oder „nicht bewertet", wenn es nicht genug Belege gab;
+- Stärken und Schwächen mit Zitaten aus deinen Antworten;
+- einen Lernplan mit Themen nach Priorität;
+- ein Review jeder Antwort an der Messlatte deines Levels, mit dem, was eine starke Antwort
+  ergänzen würde. Du kannst eine Frage noch einmal beantworten und die neue Antwort prüfen
+  lassen.
 
-Die Architektur muss deshalb nachvollziehbares Verhalten unterstützen und darf nicht nur
-clevere Antworten erzeugen.
+Dein nächstes Interview berücksichtigt deine Schwächen.
 
-## Was das für die nutzende Person bedeutet
+## Warum wir es so gebaut haben
 
-Du solltest dich nicht darum kümmern müssen, welche interne Komponente welchen Teil der
-Sitzung bearbeitet hat. Was du bemerken solltest:
+Ein Übungswerkzeug sollte fordernd sein, berechenbar genug, um ihm zu vertrauen, und konkret
+genug, um daraus zu lernen. Eine Bewertung, die man nicht erklären kann, lehrt nichts. Ein Bericht
+mit Zitaten aus deinen Antworten zeigt dir, wo du anfangen sollst.
 
-- Die interviewende Person behält den Gesprächsfaden.
-- Der Druck wirkt bewusst gesetzt.
-- Der Bericht passt zum tatsächlichen Gespräch.
-- Und jede Übungssitzung schlägt einen nächsten Schritt vor.
-
-Auf dieser Ebene wird Architektur zum Produkt.
-
-Wir werden weiter über die Entwicklung berichten. Wichtiger ist uns jedoch, dass sich das
-System präzise anfühlt, statt ein Diagramm zum Selbstzweck zu veröffentlichen. Wenn dich
-dieser Ansatz anspricht, findest du hier die [Details zum Start von Mentarika](/#waitlist).
+Mentarika ist im Web kostenlos: [Interview ausprobieren](https://app.mentarika.app).

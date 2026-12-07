@@ -1,61 +1,71 @@
 ---
-title: 'W środku symulatora rozmów kwalifikacyjnych AI: ogólny zarys architektury'
+title: 'Jak działa rekruter Mentariki'
 date: 2026-05-19
-summary: 'Co jest potrzebne, by osoba prowadząca rozmowę z AI była wymagająca i konsekwentna, zamiast zamieniać produkt w zbiór niezależnych wywołań modelu.'
 locale: pl
+summary: 'Co dzieje się podczas rozmowy z AI w Mentarice, krok po kroku: jak rekruter wybiera pytania, kiedy dopytuje i skąd bierze się raport.'
 ---
 
-Z zewnątrz produkt do rozmów kwalifikacyjnych z AI wydaje się prosty: użytkownik mówi, model odpowiada, pojawia się ocena, a później raport.
+Z zewnątrz rozmowa z AI wygląda prosto: odpowiadasz, AI ci odpisuje, na końcu pojawia się raport.
+Wartość ma wszystko, co dzieje się pomiędzy. Oto jak przebiega rozmowa w Mentarice – bez
+technicznego żargonu.
 
-W praktyce jakość produktu zależy od tego, czy te etapy tworzą jeden spójny system, czy tylko zbiór niezależnych wywołań API.
+## Przed startem
 
-Ostrożnie dzielimy się publicznie szczegółami implementacji, ale ogólny zarys architektury jest istotny, bo wyjaśnia założenia stojące za produktem.
+Wybierasz:
 
-## System musi robić więcej niż „czatować”
+- rolę: programista (frontend, backend albo algorytmy), QA, DevOps, analityk biznesowy, analityk
+  danych albo product manager;
+- poziom: junior, middle albo senior;
+- do sześciu technologii lub tematów;
+- długość: 15, 30 albo 60 minut;
+- jednego z trzech rekruterów, surowy albo wspierający feedback i jeden z pięciu języków;
+- tekst albo głos.
 
-Aby system sprawiał wrażenie osoby prowadzącej rozmowę, a nie ogólnego asystenta, musi zachować kilka niezmiennych zasad w trakcie całej sesji:
+Możesz też pominąć większość z tego i wgrać CV albo wkleić ofertę pracy. Wtedy rola, poziom i
+tematy biorą się stamtąd.
 
-- osoba prowadząca rozmowę musi zachować spójną rolę,
-- trudność pytań musi zależeć od kandydata,
-- podpowiedzi nie mogą natychmiast odbierać ćwiczeniu trudności,
-- ocenianie nie może blokować głównej rozmowy,
-- a końcowy raport musi opisywać rzeczywistą sesję, a nie inną.
+## W trakcie rozmowy
 
-To przemawia za wyspecjalizowanymi komponentami zamiast jednego ogromnego promptu.
+Rozmowa ma cztery części: rozgrzewkę, pytania techniczne, pogłębienie i zakończenie. Czas jest
+prawdziwy: rozmowa na 30 minut kończy się po 30 minutach.
 
-## Na jakim kształcie produktu nam zależy
+Rekruter nie czyta pytań z listy. Po każdej odpowiedzi decyduje, o co zapytać dalej:
 
-Ogólnie myślimy o kilku warstwach:
+- jeśli odpowiedź była mglista – prosi o konkrety;
+- jeśli pominąłeś coś ważnego – pyta właśnie o to;
+- jeśli odpowiedź była mocna – wchodzi głębiej albo utrudnia pytanie;
+- jeśli utknąłeś – zawęża pytanie.
 
-- pętli rozmowy na żywo, która obsługuje dialog w czasie rzeczywistym,
-- osobnych etapach oceny, które nie przerywają kandydatowi,
-- oraz finalizacji sesji, która zamienia całą transkrypcję w praktyczne wnioski.
+Jeśli utknąłeś całkiem, możesz poprosić o podpowiedź. Są trzy na rozmowę, a podpowiedź popycha
+cię we właściwą stronę, zamiast zdradzać odpowiedź.
 
-Brzmi to oczywiście, ale wpływa na wiele decyzji inżynierskich. W jednej warstwie liczą się opóźnienia, w innej spójność, a kontrola kosztów jest ważna wszędzie.
+## Kiedy mówisz
 
-## Dlaczego nie chcemy „magicznej czarnej skrzynki”
+W trakcie rozmowy Mentarika notuje, co pokazuje każda odpowiedź: co dobrze wyjaśniłeś, co
+pominąłeś, do jakich tematów nie doszedłeś. Dzieje się to w tle i nie spowalnia rekrutera.
 
-Produkty AI łatwo zamienić w tajemnicze maszyny: bez widocznej struktury, jasnych oczekiwań i wyjaśnienia, dlaczego zmieniła się ocena albo pojawiło się pytanie uzupełniające.
+Dlatego raport może cytować twoje własne słowa. Każda ocena jest powiązana z czymś, co naprawdę
+powiedziałeś.
 
-Uważamy, że to niewłaściwy kierunek w przypadku produktu, który ma przygotowywać do rozmów o wysokiej stawce.
+## Po rozmowie
 
-Kandydat powinien odbierać doświadczenie jako:
+Raport pojawia się zaraz po zakończeniu. Zawiera:
 
-- wymagające,
-- wystarczająco przewidywalne, by mu zaufać,
-- i na tyle konkretne, by móc robić postępy.
+- ocenę ogólną i oceny za głębię techniczną, komunikację, przypadki brzegowe i rozwiązywanie
+  problemów;
+- wynik dla każdej umiejętności, której dotyczyła rozmowa: mocna, solidna, rozwijająca się albo
+  wymagająca pracy – lub „nieoceniona", jeśli zabrakło danych;
+- mocne i słabe strony z cytatami z twoich odpowiedzi;
+- plan nauki z tematami według priorytetu;
+- przegląd każdej odpowiedzi względem poprzeczki twojego poziomu, z tym, co dodałaby mocna
+  odpowiedź. Na pytanie możesz odpowiedzieć jeszcze raz i dostać ocenę nowej odpowiedzi.
 
-Architektura musi więc umożliwiać śledzenie działania, a nie tylko tworzenie błyskotliwych odpowiedzi.
+Kolejna rozmowa bierze pod uwagę twoje słabe punkty.
 
-## Co to oznacza dla użytkownika
+## Dlaczego zrobiliśmy to w ten sposób
 
-Nie musisz wiedzieć, który wewnętrzny komponent obsługiwał poszczególne elementy sesji. Powinieneś natomiast zauważyć, że:
+Narzędzie do ćwiczeń powinno być wymagające, na tyle przewidywalne, żeby mu ufać, i na tyle
+konkretne, żeby się na nim uczyć. Ocena, której nie da się wyjaśnić, niczego nie uczy. Raport z
+cytatami z twoich odpowiedzi pokazuje, od czego zacząć.
 
-- osoba prowadząca rozmowę nie gubi wątku,
-- presja jest celowa,
-- raport odpowiada przebiegowi sesji,
-- a każda próba podpowiada, co zrobić dalej.
-
-Na tym poziomie architektura staje się częścią produktu.
-
-Nadal będziemy dzielić się informacjami o budowie systemu, ale bardziej zależy nam na tym, by działał sprawnie, niż na publikacji efektownego diagramu. Jeśli ten kierunek Ci odpowiada, zobacz [szczegóły uruchomienia Mentariki](/#waitlist).
+Mentarika jest darmowa w przeglądarce: [wypróbuj rozmowę](https://app.mentarika.app).
