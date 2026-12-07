@@ -16,17 +16,16 @@ export const es: Dict = {
   },
 
   meta: {
-    title: "Mentarika – práctica con IA para desarrollo, QA y consultoría",
-    description: "Practica entrevistas técnicas, escenarios de QA y consultoría financiera y empresarial con feedback de IA. Los modos especializados dependen del piloto.",
+    title: 'Mentarika – entrevistas con IA para desarrollo, QA, DevOps y análisis',
+    description: 'Practica una entrevista estructurada con IA para tu rol, tu stack y tu nivel, o para una oferta concreta. Habla o escribe, resuelve pruebas de código evaluadas con tests ocultos y recibe un informe que muestra qué mejorar.',
     tagline: 'Practica la entrevista, no solo las preguntas.',
-    launchLabel: 'En pruebas · Lanzamiento en enero de 2027',
+    launchLabel: 'Abierto en la web · Gratis',
   },
 
   nav: [
     { label: 'Entrevistas', href: '#interview' },
     { label: 'Evaluaciones', href: '#assessments' },
     { label: 'Precios', href: '#pricing' },
-    { label: 'Equipos', href: '/enterprise' },
     { label: 'Blog', href: '/blog' },
   ],
 
@@ -35,16 +34,16 @@ export const es: Dict = {
     titleLead: 'Practica la entrevista técnica,',
     titleAccent: 'no solo las preguntas.',
     lede: 'Mentarika hace una entrevista estructurada para tu rol y tu stack, repregunta sobre lo que realmente dijiste, califica tu código con tests ocultos y te da un informe que señala tus puntos débiles – para que la siguiente sesión vaya a por ellos.',
-    availability: 'En pruebas · Lanzamiento en enero de 2027 en Web, iOS y Android',
+    availability: 'Abierto en la web · Gratis · iOS y Android más adelante',
     teamsLink: 'Para equipos de ingeniería',
   },
 
   proof: [
-    'Frontend · Backend · Algoritmos',
-    '19 tecnologías',
+    'Desarrollo · QA · DevOps · Análisis · PM',
+    '24 tecnologías de desarrollo',
     'De junior a senior',
     '15, 30 o 60 minutos',
-    'Escribe o habla',
+    'Escribe, dicta o habla',
     '5 idiomas de entrevista',
   ],
 
@@ -79,11 +78,11 @@ export const es: Dict = {
     steps: [
       {
         title: 'Elige tu rol',
-        body: 'Frontend, backend o algoritmos, en nivel junior, middle o senior.',
+        body: 'Frontend, backend, algoritmos, QA, DevOps, análisis o producto, en nivel junior, middle o senior. O deja que lo elija tu currículum o una oferta de empleo.',
       },
       {
         title: 'Elige tu stack',
-        body: 'Hasta seis tecnologías: React, TypeScript, Node.js, system design y más.',
+        body: 'Hasta seis tecnologías: React, TypeScript, Node.js, Python, Java, Go, system design y más.',
       },
       {
         title: 'Configura la entrevista',
@@ -91,13 +90,26 @@ export const es: Dict = {
       },
       {
         title: 'Responde en voz alta o por escrito',
-        body: 'Escribe, o habla y tu respuesta se transcribe. Hasta tres pistas si te atascas.',
+        body: 'En una entrevista de voz el entrevistador habla y tú respondes en voz alta. En una de texto, escribe o dicta. Hasta tres pistas si te atascas.',
       },
       {
         title: 'Recibe tu informe',
         body: 'Puntuaciones, evidencia y una ruta de aprendizaje en cuanto termina la entrevista.',
       },
     ],
+    tailored: {
+      heading: 'O prepárate para un empleo concreto.',
+      items: [
+        {
+          title: 'Desde tu currículum',
+          body: 'Sube un PDF o pega el texto. Mentarika elige la especialidad y el nivel según tu experiencia, y prepara una entrevista a medida cuando tu rol no está entre los nuestros. Los datos de contacto se eliminan antes de leerlo; no se guarda ni el archivo ni su texto.',
+        },
+        {
+          title: 'Desde una oferta de empleo',
+          body: 'Pega una oferta de desarrollo frontend o backend. La entrevista sigue su stack, su nivel y lo que prioriza. La oferta se lee una vez y nunca se guarda.',
+        },
+      ],
+    },
     honesty:
       'Es un entrevistador de IA, no una persona. Está hecho para llevar una entrevista técnica consistente y estructurada – y tus últimas sesiones influyen en lo que pregunta después.',
     mock: {
@@ -112,6 +124,39 @@ export const es: Dict = {
       hints: 'Quedan 2 de 3 pistas',
       voice: 'Toca para responder',
     },
+  },
+
+  roles: {
+    eyebrow: 'Roles',
+    heading: 'Un formato de entrevista, seis roles.',
+    lede: 'Cada rol tiene la misma entrevista estructurada, las mismas preguntas de seguimiento y el mismo informe basado en evidencia, de junior a senior.',
+    items: [
+      {
+        title: 'Desarrollo de software',
+        body: 'Frontend, backend y algoritmos con 24 tecnologías, de React y Node.js a Go, Java y system design.',
+      },
+      {
+        title: 'Ingeniería QA',
+        body: 'Diseño de pruebas, pruebas de API, análisis de bugs, automatización de pruebas y estrategia de calidad.',
+      },
+      {
+        title: 'Ingeniería DevOps',
+        body: 'CI/CD, contenedores, Kubernetes, infraestructura como código, plataformas cloud, observabilidad, respuesta a incidentes, redes y secretos.',
+      },
+      {
+        title: 'Análisis de negocio',
+        body: 'Obtención de requisitos, historias de usuario y criterios de aceptación, modelado de procesos, UML, gestión de stakeholders, SQL y caso de negocio.',
+      },
+      {
+        title: 'Análisis de datos',
+        body: 'SQL, estadística, tests A/B, métricas y KPI, visualización de datos, calidad de datos, Python y pandas.',
+      },
+      {
+        title: 'Product management',
+        body: 'Product discovery, priorización, métricas, roadmap, tests A/B, gestión de stakeholders y go-to-market.',
+      },
+    ],
+    guide: 'Leer la guía de práctica',
   },
 
   assessment: {
@@ -180,6 +225,14 @@ export const es: Dict = {
         title: 'Una ruta de aprendizaje',
         body: 'Temas priorizados con una estimación de tiempo. Tu próxima entrevista retoma tus puntos débiles.',
       },
+      {
+        title: 'Revisión de respuestas',
+        body: 'Cada pregunta frente al listón de tu nivel, con lo que añadiría una respuesta sólida. Vuelve a responder y recibe la nueva respuesta revisada.',
+      },
+      {
+        title: 'Un coach de IA',
+        body: 'Comenta el informe con un coach que ha leído tu entrevista y pregúntale qué practicar primero.',
+      },
     ],
     mock: {
       label: 'Tu informe',
@@ -235,9 +288,9 @@ export const es: Dict = {
 
   pricing: {
     eyebrow: 'Precios',
-    heading: 'Empieza gratis. Mejora cuando estés buscando trabajo en serio.',
+    heading: 'Gratis. Sin tarjeta y sin periodo de prueba.',
     flag: 'Para búsquedas activas',
-    foot: 'El precio de Pro todavía no está definido.',
+    foot: 'Los límites se renuevan cada 30 días.',
     tiers: [
       {
         tier: 'Free',
@@ -249,11 +302,12 @@ export const es: Dict = {
           '3 entrevistas de voz cada 30 días',
           'Informe completo tras cada entrevista',
           'Todos los roles, niveles y tecnologías',
-          'Evaluaciones de código',
+          '3 evaluaciones de código cada 30 días',
+          '1 sesión con el coach de IA cada 30 días',
           'Retos diarios y logros',
         ],
         featured: false,
-        cta: 'Sobre el lanzamiento',
+        cta: 'Empezar gratis',
         href: '#waitlist',
       },
       {
@@ -329,27 +383,32 @@ export const es: Dict = {
       },
       {
         q: '¿Puedo responder en voz alta?',
-        a: 'Sí. Toca el micrófono, habla y tu respuesta se transcribe. El plan Free incluye 3 entrevistas de voz cada 30 días; Pro no tiene límite.',
+        a: 'Sí. En una entrevista de voz el entrevistador pregunta en voz alta y tú respondes en voz alta; tienes 3 cada 30 días. En una entrevista de texto puedes escribir o dictar tu respuesta.',
       },
       {
-        q: '¿Qué ve mi empresa si usa Mentarika?',
-        a: 'Solo tu fecha de alta, cuántas entrevistas hiciste en los últimos 30 días y cuándo estuviste activo por última vez. Las medias de habilidad del equipo aparecen solo cuando han contribuido al menos cinco personas. Ningún rol de una organización puede leer tus transcripciones ni tus informes individuales.',
+        q: '¿Puedo prepararme para un empleo concreto?',
+        a: 'Sí. Pega una oferta de desarrollo frontend o backend y la entrevista sigue su stack y su nivel, o sube tu currículum y Mentarika elige la especialidad y el nivel por ti. Los datos de contacto se eliminan del currículum antes de leerlo, y no se guarda ni el currículum ni la oferta.',
       },
       {
         q: '¿Cuándo puedo usarlo?',
-        a: 'Mentarika está ahora en pruebas limitadas y se lanza en la web, iOS y Android en enero de 2027.',
+        a: 'Ahora. Mentarika está abierto en la web y es gratis. Las apps para iOS y Android llegarán más adelante.',
       },
     ],
   },
 
   cta: {
-    eyebrow: 'Lanzamiento en enero de 2027',
+    eyebrow: 'Abierto en la web',
     titleLead: 'Tu próxima entrevista se acerca.',
     titleAccent: 'Practica antes de que llegue.',
-    lede: 'Mentarika abre en la web, iOS y Android en enero de 2027.',
+    lede: 'Mentarika es gratis en la web. Regístrate y haz tu primera entrevista hoy.',
   },
 
   enterprise: {
+    status: {
+      label: "En desarrollo",
+      body: "Mentarika para equipos está en pruebas activas y todavía no está disponible. Llegará más adelante, junto con los planes de pago.",
+      contact: "¿Quieres saber cuándo se abre o hablar de un piloto? Escríbenos:",
+    },
     metaTitle: 'Mentarika para equipos – práctica de entrevistas técnicas y cribado de candidatos',
     metaDescription:
       'Práctica de entrevistas con IA y evaluaciones de código para equipos de ingeniería: entrevistas de empresa con vuestro stack, invitaciones a candidatos con consentimiento y un informe de equipo que nunca expone transcripciones individuales.',
@@ -575,13 +634,10 @@ export const es: Dict = {
   },
 
   badges: {
-    ariaGroup: 'Apps – próximamente',
     comingSoon: 'Próximamente en',
     ios: 'App Store',
     android: 'Google Play',
     web: 'la Web',
-    earlyAccessNote:
-      'Acceso anticipado: la app está en pruebas limitadas y, por ahora, solo accesible desde IPs autorizadas.',
   },
 
   footer: {
@@ -596,8 +652,7 @@ export const es: Dict = {
   legal: {
     privacyTitle: 'Política de privacidad',
     termsTitle: 'Términos del servicio',
-    draftNotice:
-      'Borrador – no es asesoramiento legal. Se revisará con asesoría jurídica antes del lanzamiento; la versión en inglés es la auténtica.',
+    notice: 'Esta es una traducción. En caso de discrepancia prevalece la versión en inglés.',
     updated: 'Última actualización',
     back: 'Volver al inicio',
   },

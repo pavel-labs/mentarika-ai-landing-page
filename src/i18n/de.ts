@@ -16,17 +16,16 @@ export const de: Dict = {
   },
 
   meta: {
-    title: "Mentarika – KI-Praxis für Entwicklung, QA und Unternehmensberatung",
-    description: "Üben Sie technische Interviews, QA-Szenarien und Finanz- und Unternehmensberatung mit KI-Feedback. Spezialisierte Modi sind je nach Pilottest verfügbar.",
+    title: 'Mentarika – KI-Interviewtraining für Entwicklung, QA, DevOps und Analyse',
+    description: 'Übe ein strukturiertes KI-Interview für deine Rolle, deinen Stack und dein Level – oder für eine konkrete Stellenanzeige. Sprich oder tippe, löse Coding-Aufgaben mit versteckten Tests und erhalte einen Bericht, der zeigt, was du verbessern solltest.',
     tagline: 'Übe das Interview, nicht nur die Fragen.',
-    launchLabel: 'Im Test · Start Januar 2027',
+    launchLabel: 'Im Web verfügbar · Kostenlos',
   },
 
   nav: [
     { label: 'Interviews', href: '#interview' },
     { label: 'Assessments', href: '#assessments' },
     { label: 'Preise', href: '#pricing' },
-    { label: 'Teams', href: '/enterprise' },
     { label: 'Blog', href: '/blog' },
   ],
 
@@ -35,16 +34,16 @@ export const de: Dict = {
     titleLead: 'Übe das technische Interview,',
     titleAccent: 'nicht nur die Fragen.',
     lede: 'Mentarika führt ein strukturiertes Interview für deine Rolle und deinen Stack, hakt bei dem nach, was du wirklich gesagt hast, prüft deinen Code mit versteckten Tests und gibt dir einen Bericht, der auf deine Schwächen zeigt – damit die nächste Session genau dort ansetzt.',
-    availability: 'Im Test · Start Januar 2027 auf Web, iOS & Android',
+    availability: 'Im Web verfügbar · Kostenlos · iOS und Android folgen',
     teamsLink: 'Für Engineering-Teams',
   },
 
   proof: [
-    'Frontend · Backend · Algorithmen',
-    '19 Technologien',
+    'Entwicklung · QA · DevOps · Analyse · PM',
+    '24 Entwickler-Technologien',
     'Junior bis Senior',
     '15, 30 oder 60 Minuten',
-    'Tippen oder sprechen',
+    'Tippen, diktieren oder sprechen',
     '5 Interview-Sprachen',
   ],
 
@@ -79,11 +78,11 @@ export const de: Dict = {
     steps: [
       {
         title: 'Wähle deine Rolle',
-        body: 'Frontend, Backend oder Algorithmen, auf Junior-, Middle- oder Senior-Level.',
+        body: 'Frontend, Backend, Algorithmen, QA, DevOps, Analyse oder Produkt – Junior, Middle oder Senior. Oder lass deinen Lebenslauf oder eine Stellenanzeige wählen.',
       },
       {
         title: 'Wähle deinen Stack',
-        body: 'Bis zu sechs Technologien – React, TypeScript, Node.js, System Design und mehr.',
+        body: 'Bis zu sechs Technologien – React, TypeScript, Node.js, Python, Java, Go, System Design und mehr.',
       },
       {
         title: 'Stell das Interview ein',
@@ -91,13 +90,26 @@ export const de: Dict = {
       },
       {
         title: 'Antworte laut oder schriftlich',
-        body: 'Tippe, oder sprich und lass deine Antwort transkribieren. Bis zu drei Hinweise, wenn du feststeckst.',
+        body: 'Im Voice-Interview spricht der Interviewer und du antwortest laut. Im Text-Interview tippst oder diktierst du. Bis zu drei Hinweise, wenn du feststeckst.',
       },
       {
         title: 'Hol dir deinen Bericht',
         body: 'Bewertungen, Belege und ein Lernpfad, sobald das Interview endet.',
       },
     ],
+    tailored: {
+      heading: 'Oder übe für einen konkreten Job.',
+      items: [
+        {
+          title: 'Aus deinem Lebenslauf',
+          body: 'Lade ein PDF hoch oder füge den Text ein. Mentarika wählt Richtung und Level anhand deiner Erfahrung und baut ein eigenes Interview, wenn deine Rolle nicht zu unseren gehört. Kontaktdaten werden vor dem Lesen entfernt; weder die Datei noch ihr Text wird gespeichert.',
+        },
+        {
+          title: 'Aus einer Stellenanzeige',
+          body: 'Füge eine Anzeige für Frontend- oder Backend-Entwicklung ein. Das Interview folgt ihrem Stack, ihrem Level und ihren Schwerpunkten. Die Anzeige wird einmal gelesen und nie gespeichert.',
+        },
+      ],
+    },
     honesty:
       'Es ist ein KI-Interviewer, kein Mensch. Er ist dafür gebaut, ein konsistentes, strukturiertes technisches Interview zu führen – und deine letzten Sessions bestimmen, was er als Nächstes fragt.',
     mock: {
@@ -112,6 +124,39 @@ export const de: Dict = {
       hints: 'Noch 2 von 3 Hinweisen',
       voice: 'Tippen zum Antworten',
     },
+  },
+
+  roles: {
+    eyebrow: 'Rollen',
+    heading: 'Ein Interviewformat, sechs Rollen.',
+    lede: 'Jede Rolle bekommt dasselbe strukturierte Interview, dieselben Nachfragen und denselben belegbasierten Bericht – von Junior bis Senior.',
+    items: [
+      {
+        title: 'Softwareentwicklung',
+        body: 'Frontend, Backend und Algorithmen mit 24 Technologien, von React und Node.js bis Go, Java und System Design.',
+      },
+      {
+        title: 'QA Engineer',
+        body: 'Testdesign, API-Tests, Fehleranalyse, Testautomatisierung und Qualitätsstrategie.',
+      },
+      {
+        title: 'DevOps Engineer',
+        body: 'CI/CD, Container, Kubernetes, Infrastructure as Code, Cloud-Plattformen, Observability, Incident Response, Netzwerke und Secrets.',
+      },
+      {
+        title: 'Business Analyst',
+        body: 'Anforderungserhebung, User Stories und Akzeptanzkriterien, Prozessmodellierung, UML, Stakeholder-Management, SQL und Business Case.',
+      },
+      {
+        title: 'Data Analyst',
+        body: 'SQL, Statistik, A/B-Tests, Metriken und KPIs, Datenvisualisierung, Datenqualität, Python und pandas.',
+      },
+      {
+        title: 'Product Manager',
+        body: 'Product Discovery, Priorisierung, Metriken, Roadmapping, A/B-Tests, Stakeholder-Management und Go-to-Market.',
+      },
+    ],
+    guide: 'Praxisleitfaden lesen',
   },
 
   assessment: {
@@ -180,6 +225,14 @@ export const de: Dict = {
         title: 'Ein Lernpfad',
         body: 'Priorisierte Themen mit Zeitschätzung. Dein nächstes Interview greift deine Schwächen auf.',
       },
+      {
+        title: 'Antwort-Review',
+        body: 'Jede Frage gemessen an der Messlatte deines Levels, mit dem, was eine starke Antwort ergänzen würde. Antworte noch einmal und lass die neue Antwort prüfen.',
+      },
+      {
+        title: 'Ein KI-Coach',
+        body: 'Sprich den Bericht mit einem Coach durch, der dein Interview gelesen hat, und frag, was du zuerst üben solltest.',
+      },
     ],
     mock: {
       label: 'Dein Bericht',
@@ -235,9 +288,9 @@ export const de: Dict = {
 
   pricing: {
     eyebrow: 'Preise',
-    heading: 'Kostenlos starten. Upgraden, wenn du aktiv auf Jobsuche bist.',
+    heading: 'Kostenlos. Ohne Karte, ohne Testphase.',
     flag: 'Für die aktive Jobsuche',
-    foot: 'Der Pro-Preis steht noch nicht fest.',
+    foot: 'Die Limits erneuern sich alle 30 Tage.',
     tiers: [
       {
         tier: 'Free',
@@ -249,11 +302,12 @@ export const de: Dict = {
           '3 Voice-Interviews alle 30 Tage',
           'Vollständiger Bericht nach jedem Interview',
           'Alle Rollen, Level und Technologien',
-          'Coding-Assessments',
+          '3 Coding-Assessments alle 30 Tage',
+          '1 KI-Coach-Sitzung alle 30 Tage',
           'Tägliche Challenges und Achievements',
         ],
         featured: false,
-        cta: 'Zum Start',
+        cta: 'Kostenlos starten',
         href: '#waitlist',
       },
       {
@@ -329,27 +383,32 @@ export const de: Dict = {
       },
       {
         q: 'Kann ich laut antworten?',
-        a: 'Ja. Tippe aufs Mikrofon, sprich, und deine Antwort wird transkribiert. Der Free-Plan enthält 3 Voice-Interviews alle 30 Tage; Pro hat kein Limit.',
+        a: 'Ja. Im Voice-Interview stellt der Interviewer die Fragen laut und du antwortest laut – davon hast du 3 alle 30 Tage. Im Text-Interview kannst du deine Antwort tippen oder diktieren.',
       },
       {
-        q: 'Was sieht mein Arbeitgeber, wenn meine Firma Mentarika nutzt?',
-        a: 'Nur dein Beitrittsdatum, wie viele Interviews du in den letzten 30 Tagen gemacht hast und wann du zuletzt aktiv warst. Team-Skill-Durchschnitte erscheinen erst, wenn mindestens fünf Personen beigetragen haben. Keine Rolle in einer Organisation kann deine Transkripte oder deine persönlichen Berichte lesen.',
+        q: 'Kann ich für einen konkreten Job üben?',
+        a: 'Ja. Füge eine Stellenanzeige für Frontend- oder Backend-Entwicklung ein, und das Interview folgt ihrem Stack und Level. Oder lade deinen Lebenslauf hoch, und Mentarika wählt Richtung und Level für dich. Kontaktdaten werden vor dem Lesen aus dem Lebenslauf entfernt, und weder Lebenslauf noch Anzeige werden gespeichert.',
       },
       {
         q: 'Wann kann ich es nutzen?',
-        a: 'Mentarika befindet sich derzeit in einem begrenzten Testbetrieb und startet im Januar 2027 im Web, auf iOS und Android.',
+        a: 'Jetzt. Mentarika ist im Web verfügbar und kostenlos. Apps für iOS und Android folgen später.',
       },
     ],
   },
 
   cta: {
-    eyebrow: 'Start Januar 2027',
+    eyebrow: 'Im Web verfügbar',
     titleLead: 'Dein nächstes Interview kommt.',
     titleAccent: 'Übe, bevor es so weit ist.',
-    lede: 'Mentarika startet im Januar 2027 im Web, auf iOS und Android.',
+    lede: 'Mentarika ist im Web kostenlos. Registriere dich und mach noch heute dein erstes Interview.',
   },
 
   enterprise: {
+    status: {
+      label: "In Entwicklung",
+      body: "Mentarika für Teams wird derzeit aktiv getestet und ist noch nicht verfügbar. Es wird später zusammen mit den kostenpflichtigen Tarifen freigeschaltet.",
+      contact: "Du möchtest erfahren, wann es losgeht, oder über einen Piloten sprechen? Schreib uns:",
+    },
     metaTitle: 'Mentarika für Teams – technisches Interview-Training und Kandidaten-Screening',
     metaDescription:
       'Strukturiertes KI-Interview-Training und Coding-Assessments für Engineering-Teams: Firmen-Interviews auf eurem Stack, Kandidaten-Einladungen mit Einwilligung und ein Team-Bericht, der nie einzelne Transkripte offenlegt.',
@@ -574,13 +633,10 @@ export const de: Dict = {
   },
 
   badges: {
-    ariaGroup: 'Apps – bald verfügbar',
     comingSoon: 'Bald verfügbar:',
     ios: 'App Store',
     android: 'Google Play',
     web: 'Web',
-    earlyAccessNote:
-      'Early Access: Die App befindet sich im eingeschränkten Test und ist derzeit nur für freigegebene IP-Adressen zugänglich.',
   },
 
   footer: {
@@ -594,8 +650,7 @@ export const de: Dict = {
   legal: {
     privacyTitle: 'Datenschutzerklärung',
     termsTitle: 'Nutzungsbedingungen',
-    draftNotice:
-      'Entwurf – keine Rechtsberatung. Vor dem Start mit Anwält:innen zu prüfen; die englische Fassung ist maßgeblich.',
+    notice: 'Dies ist eine Übersetzung. Bei Abweichungen gilt die englische Fassung.',
     updated: 'Zuletzt aktualisiert',
     back: 'Zurück zur Startseite',
   },

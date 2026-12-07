@@ -16,17 +16,16 @@ export const en: Dict = {
   },
 
   meta: {
-    title: "Mentarika – AI practice for developers, QA and business consultants",
-    description: "Practice technical interviews, QA scenarios and financial or business consulting with an AI tutor. Get feedback and reports. Specialized modes depend on pilot availability.",
+    title: 'Mentarika – AI interview practice for developers, QA, DevOps and analysts',
+    description: 'Practice a structured AI interview for your role, stack and level – or for one job posting. Speak or type, solve coding assessments graded by hidden tests, and get a report that shows what to fix next.',
     tagline: 'Practice the interview, not just the questions.',
-    launchLabel: 'In testing · Launching January 2027',
+    launchLabel: 'Open on the web · Free',
   },
 
   nav: [
     { label: 'Interviews', href: '#interview' },
     { label: 'Assessments', href: '#assessments' },
     { label: 'Pricing', href: '#pricing' },
-    { label: 'Teams', href: '/enterprise' },
     { label: 'Blog', href: '/blog' },
   ],
 
@@ -35,16 +34,16 @@ export const en: Dict = {
     titleLead: 'Practice the technical interview,',
     titleAccent: 'not just the questions.',
     lede: 'Mentarika runs a structured interview for your role and stack, follows up on what you actually said, grades your code against hidden tests, and gives you a report that points to your weak areas – so the next session targets them.',
-    availability: 'In testing · Launching January 2027 on Web, iOS & Android',
+    availability: 'Open on the web · Free · iOS and Android later',
     teamsLink: 'For engineering teams',
   },
 
   proof: [
-    'Frontend · Backend · Algorithms',
-    '19 technologies',
+    'Developers · QA · DevOps · Analysts · PM',
+    '24 developer technologies',
     'Junior to Senior',
     '15, 30 or 60 minutes',
-    'Type or speak',
+    'Type, dictate or speak',
     '5 interview languages',
   ],
 
@@ -79,11 +78,11 @@ export const en: Dict = {
     steps: [
       {
         title: 'Choose your role',
-        body: 'Frontend, backend or algorithms, at junior, middle or senior level.',
+        body: 'Frontend, backend, algorithms, QA, DevOps, analytics or product – junior, middle or senior. Or let your résumé or a job posting choose.',
       },
       {
         title: 'Pick your stack',
-        body: 'Up to six technologies – React, TypeScript, Node.js, system design and more.',
+        body: 'Up to six technologies – React, TypeScript, Node.js, Python, Java, Go, system design and more.',
       },
       {
         title: 'Set the interview',
@@ -91,13 +90,26 @@ export const en: Dict = {
       },
       {
         title: 'Answer out loud or in text',
-        body: 'Type, or speak and have your answer transcribed. Up to three hints if you get stuck.',
+        body: 'In a voice interview the interviewer speaks and you answer aloud. In a text interview, type or dictate. Up to three hints if you get stuck.',
       },
       {
         title: 'Get your report',
         body: 'Scores, evidence and a learning path the moment the interview ends.',
       },
     ],
+    tailored: {
+      heading: 'Or practice for one specific job.',
+      items: [
+        {
+          title: 'From your résumé',
+          body: 'Upload a PDF or paste the text. Mentarika picks the track and level from your experience, and builds a custom interview when your role is not one of ours. Contact details are removed before it is read; neither the file nor its text is stored.',
+        },
+        {
+          title: 'From a job posting',
+          body: 'Paste a frontend or backend engineering posting. The interview follows its stack, its level and what it emphasizes. The posting is read once and never stored.',
+        },
+      ],
+    },
     honesty:
       'It is an AI interviewer, not a person. It is built to run a consistent, structured technical interview – and your last sessions shape what it asks next.',
     mock: {
@@ -112,6 +124,39 @@ export const en: Dict = {
       hints: 'Hints 2 of 3 left',
       voice: 'Tap to answer',
     },
+  },
+
+  roles: {
+    eyebrow: 'Roles',
+    heading: 'One interview format, six roles.',
+    lede: 'Every role gets the same structured interview, the same follow-ups and the same evidence-based report, from junior to senior.',
+    items: [
+      {
+        title: 'Software engineer',
+        body: 'Frontend, backend and algorithms across 24 technologies, from React and Node.js to Go, Java and system design.',
+      },
+      {
+        title: 'QA engineer',
+        body: 'Test design, API testing, bug investigation, test automation and quality strategy.',
+      },
+      {
+        title: 'DevOps engineer',
+        body: 'CI/CD, containers, Kubernetes, infrastructure as code, cloud platforms, observability, incident response, networking and secrets.',
+      },
+      {
+        title: 'Business analyst',
+        body: 'Requirements elicitation, user stories and acceptance criteria, process modelling, UML, stakeholder management, SQL and the business case.',
+      },
+      {
+        title: 'Data analyst',
+        body: 'SQL, statistics, A/B testing, metrics and KPIs, data visualization, data quality, Python and pandas.',
+      },
+      {
+        title: 'Product manager',
+        body: 'Product discovery, prioritization, metrics, roadmapping, A/B testing, stakeholder management and go-to-market.',
+      },
+    ],
+    guide: 'Read the practice guide',
   },
 
   assessment: {
@@ -180,6 +225,14 @@ export const en: Dict = {
         title: 'A learning path',
         body: 'Prioritised topics with a time estimate. Your next interview picks up your weak areas.',
       },
+      {
+        title: 'Answer review',
+        body: 'Each question set against the bar for your level, with what a strong answer would add. Answer it again and get the new answer checked.',
+      },
+      {
+        title: 'An AI coach',
+        body: 'Talk the report through with a coach that has read your interview, and ask what to practice first.',
+      },
     ],
     mock: {
       label: 'Your report',
@@ -235,9 +288,9 @@ export const en: Dict = {
 
   pricing: {
     eyebrow: 'Pricing',
-    heading: 'Start free. Upgrade when you are in an active job search.',
+    heading: 'Free to use. No card, no trial.',
     flag: 'For active job searches',
-    foot: 'The Pro price has not been set yet.',
+    foot: 'Limits renew every 30 days.',
     tiers: [
       {
         tier: 'Free',
@@ -249,11 +302,12 @@ export const en: Dict = {
           '3 voice interviews every 30 days',
           'Full report after every interview',
           'All roles, levels and technologies',
-          'Coding assessments',
+          '3 coding assessments every 30 days',
+          '1 AI coach session every 30 days',
           'Daily challenges and achievements',
         ],
         featured: false,
-        cta: 'Launch details',
+        cta: 'Start free',
         href: '#waitlist',
       },
       {
@@ -329,27 +383,32 @@ export const en: Dict = {
       },
       {
         q: 'Can I answer out loud?',
-        a: 'Yes. Tap the mic, speak, and your answer is transcribed. The Free plan includes 3 voice interviews every 30 days; Pro has no limit.',
+        a: 'Yes. In a voice interview the interviewer asks out loud and you answer out loud – you get 3 every 30 days. In a text interview you can type or dictate your answer.',
       },
       {
-        q: 'What does my employer see if my company uses Mentarika?',
-        a: 'Only your join date, how many interviews you did in the last 30 days, and when you were last active. Team skill averages appear only when at least five people contributed. No role in an organization can read your transcripts or your individual reports.',
+        q: 'Can I practice for a specific job?',
+        a: 'Yes. Paste a frontend or backend engineering job posting and the interview follows its stack and level, or upload your résumé and Mentarika picks the track and level for you. Contact details are removed from a résumé before it is read, and neither a résumé nor a posting is stored.',
       },
       {
         q: 'When can I use it?',
-        a: 'Mentarika is in limited testing now and launches on the web, iOS and Android in January 2027.',
+        a: 'Now. Mentarika is open on the web and free to use. iOS and Android apps come later.',
       },
     ],
   },
 
   cta: {
-    eyebrow: 'Launching January 2027',
+    eyebrow: 'Open on the web',
     titleLead: 'Your next interview is coming.',
     titleAccent: 'Practice before it does.',
-    lede: 'Mentarika opens on the web, iOS and Android in January 2027.',
+    lede: 'Mentarika is free on the web. Sign up and run your first interview today.',
   },
 
   enterprise: {
+    status: {
+      label: "In development",
+      body: "Mentarika for teams is in active testing and is not open yet. It will become available later, together with paid plans.",
+      contact: "Want to hear when it opens, or to talk about a pilot? Write to us:",
+    },
     metaTitle: 'Mentarika for teams – technical interview practice and candidate screening',
     metaDescription:
       'Structured AI interview practice and coding assessments for engineering teams: company interviews on your stack, candidate assignments with consent, and a team report that never exposes individual transcripts.',
@@ -574,13 +633,10 @@ export const en: Dict = {
   },
 
   badges: {
-    ariaGroup: 'Apps – coming soon',
     comingSoon: 'Coming soon to',
     ios: 'App Store',
     android: 'Google Play',
     web: 'the Web',
-    earlyAccessNote:
-      'Early access: the app is in limited testing and currently restricted to allow-listed IPs.',
   },
 
   footer: {
@@ -594,8 +650,7 @@ export const en: Dict = {
   legal: {
     privacyTitle: 'Privacy Policy',
     termsTitle: 'Terms of Service',
-    draftNotice:
-      'Draft – not legal advice. To be reviewed with counsel before launch; the English version is authoritative.',
+    notice: 'The English version of this page is the authoritative one.',
     updated: 'Last updated',
     back: 'Back to home',
   },
