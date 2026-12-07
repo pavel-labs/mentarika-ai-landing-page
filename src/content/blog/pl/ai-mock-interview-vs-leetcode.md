@@ -1,46 +1,57 @@
 ---
-title: 'Rozmowa próbna z AI a LeetCode: co naprawdę ćwiczy każde z tych narzędzi'
+title: 'Próbna rozmowa z AI czy LeetCode: czego naprawdę uczy każde z nich'
 date: 2026-05-19
-summary: 'LeetCode rozwija sprawność implementacji. Rozmowa próbna ćwiczy strukturę wypowiedzi, kompromisy i działanie pod presją. Poważne przygotowania zwykle wymagają obu metod.'
 locale: pl
+summary: 'LeetCode uczy szybciej pisać kod. Próbna rozmowa uczy tłumaczyć, co myślisz, kiedy ktoś zadaje pytania. Przy prawdziwym szukaniu pracy zwykle potrzebujesz obu.'
 ---
 
-LeetCode dobrze sprawdza się w tym, do czego służy: powtarzaniu zadań, rozpoznawaniu wzorców, szybkim implementowaniu i nabieraniu wprawy w pracy z limitem czasu. Jeśli Twoim problemem jest to, że wciąż nie rozpoznajesz typowych schematów związanych z tablicami, grafami czy programowaniem dynamicznym, warto nadal z niego korzystać.
+LeetCode jest dobry w jednym: w ćwiczeniu przez powtarzanie. Rozwiązujesz wiele podobnych zadań,
+zaczynasz rozpoznawać typowe schematy i szybciej piszesz kod pod presją czasu. Jeśli wciąż
+blokujesz się na zwykłych zadaniach z tablic, grafów czy programowania dynamicznego, ćwicz dalej.
 
-Problem w tym, że prawdziwa rozmowa kwalifikacyjna nie odbywa się wyłącznie w edytorze kodu.
+Ale prawdziwa rozmowa to coś więcej niż edytor kodu. Na rozmowie musisz:
 
-Trzeba wyjaśnić podejście, zanim będzie w pełni gotowe. Trzeba uzasadnić kompromisy, reagować na pytania uzupełniające, dostrzegać przypadki brzegowe bez podpowiedzi i zachować spójność, gdy osoba prowadząca rozmowę naciska na słabszy punkt. To inna umiejętność niż samodzielne rozwiązywanie trzech zadań.
+- wytłumaczyć pomysł, zanim jest do końca gotowy;
+- powiedzieć, dlaczego wybrałeś to podejście, a nie inne;
+- odpowiadać na pytania pogłębiające;
+- zauważać przypadki brzegowe bez podpowiedzi;
+- nie zgubić wątku, kiedy rekruter wskazuje słaby punkt.
 
-## Co dobrze ćwiczy LeetCode
+Trzy zadania rozwiązane samotnie i w ciszy niczego z tego nie uczą.
 
-- Szybkie rozpoznawanie typowych kategorii problemów.
-- Zamienianie wstępnego pomysłu w działający kod.
-- Mierzenie szybkości i powtarzalności w wielu próbach.
-- Nabieranie pewności w składni i korzystaniu ze standardowych struktur danych.
+## Do czego przydaje się LeetCode
 
-## Czego LeetCode nie ćwiczy zbyt dobrze
+- Szybko rozpoznawać typowe rodzaje zadań.
+- Zamieniać ogólny pomysł w działający kod.
+- Mierzyć swoją szybkość na wielu próbach.
+- Swobodnie posługiwać się składnią i standardowymi strukturami danych.
 
-- Uporządkowanej wypowiedzi pod presją.
-- Uzgadniania założeń z drugą osobą.
-- Reagowania na zastrzeżenia osoby prowadzącej rozmowę.
-- Dostosowywania poziomu szczegółowości do stażu i oczekiwań wobec roli.
-- Powrotu do równowagi po częściowo poprawnej odpowiedzi.
+## Czego LeetCode nie uczy
 
-## Co powinna zapewnić próbna rozmowa z AI
+- Jasno tłumaczyć tok myślenia, kiedy się stresujesz.
+- Sprawdzać swoje założenia razem z drugą osobą.
+- Radzić sobie z wątpliwościami: „Na pewno? A jeśli danych jest bardzo dużo?"
+- Wyczuć, jak głęboko odpowiadać na twoim poziomie.
+- Wyjść z odpowiedzi, która była dobra tylko w połowie.
 
-Dobra osoba prowadząca rozmowę próbną nie powinna zachowywać się jak chatbot, który bezwarunkowo gratuluje. Powinna pozostać w roli, dopytywać o niejasne odpowiedzi, zadać oczywiste pytanie uzupełniające, którego wolałoby się uniknąć, i skłaniać do pokazania toku rozumowania, a nie tylko końcowego wyniku.
+## Co daje próbna rozmowa
 
-Właśnie na tę lukę odpowiada Mentarika. Nie ma zastąpić celowych ćwiczeń z zadaniami, lecz zmienić samodzielne przygotowania w coś bardziej zbliżonego do prawdziwej rozmowy.
+Dobry rekruter treningowy nie chwali wszystkiego. Trzyma się roli, dopytuje, gdy odpowiedź jest
+mglista, zadaje właśnie to pytanie, którego chciałeś uniknąć, i chce usłyszeć, jak doszedłeś do
+odpowiedzi, a nie tylko samą odpowiedź.
 
-## Praktyczny zestaw metod przygotowania
+Tak działa Mentarika. Nie zastępuje rozwiązywania zadań, tylko dodaje to, czego w nim brakuje:
+rozmowę.
 
-Jeśli poważnie przygotowujesz się do rozmów, zestaw zwykle wygląda tak:
+## Prosta rutyna
 
-1. Rozwiązuj zadania, by utrwalić rozpoznawanie wzorców.
-2. Ćwicz próbne rozmowy, by sprawdzić, gdzie tok myślenia gubi się podczas wypowiadania na głos.
-3. Przejrzyj transkrypcję lub raport, szukając powtarzających się słabych punktów.
-4. Wróć do ćwiczeń ukierunkowanych na te braki zamiast rozwiązywać zadania bez planu.
+1. Rozwiązuj zadania, żeby poznać typowe schematy.
+2. Zrób próbną rozmowę, żeby zobaczyć, gdzie twoje wyjaśnienie rozpada się, gdy mówisz na głos.
+3. Przeczytaj raport i zapisz słabe punkty, które się powtarzają.
+4. Ćwicz właśnie je, zamiast losowych zadań.
 
-Taka pętla jest wolniejsza niż bezustanne przerabianie dużej liczby zadań, ale znacznie lepiej odpowiada temu, jak kandydaci faktycznie robią postępy.
+To wolniejsze niż rozwiązywanie zadania za zadaniem, ale właśnie tak ludzie naprawdę coraz lepiej
+wypadają na rozmowach.
 
-Jeśli chcesz mieć w jednym miejscu presję pytań uzupełniających, ocenę i plan dalszej nauki po sesji, zobacz [szczegóły uruchomienia Mentariki](/#waitlist).
+Mentarika jest darmowa w przeglądarce: [zacznij rozmowę](https://app.mentarika.app). Są tam też
+zadania programistyczne z ukrytymi testami, osobno od rozmowy.

@@ -1,53 +1,51 @@
 ---
-title: 'System design interviews vs. coding interviews: why your prep should look different'
+title: 'System design interviews vs. coding interviews: why you should prepare differently'
 date: 2026-05-19
 locale: en
-summary: 'Candidates often use the same prep style for both interview types. That usually leaves one of them undertrained.'
+summary: 'Many people prepare for both the same way. Usually that leaves one of them undertrained.'
 ---
 
-Coding interviews and system design interviews both feel technical, but they punish very
-different weaknesses.
+Coding interviews and system design interviews are both technical, but they catch different
+weaknesses.
 
-Coding interviews usually punish implementation gaps, weak pattern recognition, and sloppy
-edge-case handling. System design interviews usually punish vague thinking, fuzzy
-requirements, and shallow trade-off reasoning.
+A coding interview catches mistakes in code, slow recognition of common patterns and forgotten
+edge cases. A system design interview catches vague thinking, unclear requirements and shallow
+reasoning about trade-offs.
 
-If you use one prep style for both, you usually undertrain one side.
+If you prepare for both the same way, one of them usually suffers.
 
-## Coding interviews reward
+## What a coding interview rewards
 
-- speed,
-- correctness,
-- edge-case discipline,
-- and clear reasoning under a tight loop.
+- Speed.
+- Correct code.
+- Checking edge cases every time.
+- Clear explanations while you write.
 
-The practice style that helps most is volume plus review.
+What helps most: many short practice sessions, each followed by a look at what went wrong.
 
-## System design interviews reward
+## What a system design interview rewards
 
-- scope control,
-- explicit assumptions,
-- prioritization,
-- and defending trade-offs in conversation.
+- Keeping the task to a size you can handle.
+- Saying your assumptions out loud.
+- Deciding what matters first.
+- Defending your choices in conversation.
 
-The practice style that helps most is simulation plus follow-up pressure.
+What helps most: longer sessions with someone who keeps asking follow-up questions.
 
 ## Why this matters
 
-A candidate can be strong in one mode and shaky in the other.
+You can be strong at one and weak at the other.
 
-You can write solid code and still give a weak design interview because your answers stay at
-the buzzword layer. You can also speak well about architecture and still stumble on
-implementation detail when asked to code.
+You can write good code and still fail a design interview because your answers never go beyond
+buzzwords. You can also talk well about architecture and stumble when asked to write the code.
 
-That is why interview prep should split the loops on purpose.
+## A better plan
 
-## What a better prep plan looks like
-
-- Drill coding with short, frequent reps.
-- Practice system design with longer, more adversarial sessions.
+- Practice coding often, in short sessions.
+- Practice system design in longer sessions with questions.
 - Review them separately.
-- Track different failure patterns for each.
+- Keep a separate list of mistakes for each.
 
-Mentarika is built around that idea: different round types, different pressure, same goal. Not
-just more practice, but better-shaped practice.
+Mentarika keeps these apart on purpose. The interview is a conversation with follow-up
+questions, and system design is one of its topics. Coding is a separate assessment: you write
+code in an editor and hidden tests check it. [Try both free](https://app.mentarika.app).

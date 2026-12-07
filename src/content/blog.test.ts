@@ -68,7 +68,7 @@ describe('editorial archive', () => {
     const posts = await Promise.all(locales.map((locale) => getMarkdownPosts(locale)));
     const englishSlugs = [...posts[0].keys()].sort();
 
-    expect(englishSlugs).toHaveLength(18);
+    expect(englishSlugs).toHaveLength(19);
     for (const [localeIndex, localePosts] of posts.slice(1).entries()) {
       expect([...localePosts.keys()].sort()).toEqual(englishSlugs);
       const locale = locales[localeIndex + 1];

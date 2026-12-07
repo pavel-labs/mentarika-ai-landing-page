@@ -2,61 +2,64 @@
 title: 'Behavioral interview prep for software engineers'
 date: 2026-05-19
 locale: en
-summary: 'Behavioral rounds are not a soft side quest. They are where many strong engineers sound vague, passive, or less senior than they are.'
+summary: 'Behavioral questions are not a formality. This is where strong engineers often sound vague or more junior than they are. Here is how to prepare.'
 ---
 
-Engineers often under-prepare behavioral interviews because they do not feel technical.
+Engineers often skip preparing for behavioral questions because they do not feel technical.
+"Tell me about a conflict." "Tell me about a mistake." It seems easy.
 
-That is a mistake. Behavioral rounds decide whether the panel trusts you with ambiguity,
-ownership, conflict, leadership, and judgment. In senior loops especially, these rounds are
-not filler. They are signal.
+It is not a formality. These questions show whether a company can trust you with unclear
+tasks, disagreements, responsibility and hard decisions. In senior interviews they often
+matter as much as the technical part.
 
-## Why strong engineers still struggle here
+## Why good engineers struggle here
 
-The failure mode is usually not "I have no stories." It is:
+The problem is rarely "I have no stories". Usually it is one of these:
 
-- the story is too long,
-- the role you played is blurry,
-- the trade-off is underexplained,
-- or the ending never shows what changed because of your decision.
+- the story is too long;
+- it is unclear what you did and what the team did;
+- you do not explain why you made the choice you made;
+- the story ends without saying what changed because of you.
 
-In other words, the answer exists, but it does not land.
+The story is there, but the interviewer cannot see you in it.
 
-## What good behavioral prep actually looks like
+## What to prepare
 
-Good prep is less about memorizing speeches and more about building a reusable structure.
+Do not memorize speeches. Prepare five to seven real stories you can tell from different
+angles. Together they should cover:
 
-You want to be able to answer:
+- a conflict with a colleague or a manager;
+- a failure or a mistake;
+- something you owned from start to finish;
+- convincing people who did not report to you;
+- choosing what to do first when everything was urgent;
+- something you learned and now do differently.
 
-- conflict,
-- failure,
-- ownership,
-- influence without authority,
-- prioritization under pressure,
-- and learning from a mistake
+One good story can answer several questions.
 
-without sounding scripted.
+## What the interviewer listens for
 
-## The real skill being tested
+- Can you describe the situation in two or three sentences?
+- Do you know what mattered most at that moment?
+- Can you explain your decision, not just the result?
+- Do you say what went wrong, or only talk about your successes?
 
-Panels are usually listening for a few things:
+## A simple structure
 
-- Can you frame the situation clearly?
-- Do you know what mattered in that moment?
-- Can you explain your own decision-making?
-- Do you show reflection, not just self-promotion?
+Situation → what you did → why → what happened → what you would do differently.
 
-That is why behavioral answers improve through repetition with pushback. You need someone to
-interrupt the vague parts and force the sharper version out of you.
+Keep the situation short. Spend most of the time on what you did and why. Say "I" when you mean
+yourself and "we" when you mean the team.
 
-## A better practice loop
+## How to practice
 
-1. Build a small bank of stories, not twenty.
-2. Practice telling them from different angles.
-3. Cut passive detail and emphasize your decisions.
-4. Pressure-test the weak parts with follow-up questions.
+1. Write each story down in a few lines, not as a full text.
+2. Tell it out loud and time it. Aim for about two minutes.
+3. Cut details that do not help the point.
+4. Ask someone to interrupt you: "Why didn't you just…?", "What did your manager think?"
+   That is where the weak parts show up.
 
-That is the piece candidates miss when they only rehearse alone in their head.
+The last step is the one people skip when they only rehearse in their head.
 
-Mentarika is built mainly around technical mocks, but the larger principle is the same:
-practice becomes useful when something pushes back on the answer you wanted to get away with.
+Mentarika's interviews are mostly technical, but the idea is the same: practice helps when
+someone asks the follow-up question you hoped to avoid.

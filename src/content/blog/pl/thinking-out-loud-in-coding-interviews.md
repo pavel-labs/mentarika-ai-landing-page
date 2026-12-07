@@ -1,58 +1,74 @@
 ---
-title: 'Jak myśleć na głos podczas rozmowy programistycznej, nie gubiąc własnego toku myślenia'
+title: 'Jak myśleć na głos na rozmowie z kodowania i się nie zaplątać'
 date: 2026-09-02
-summary: 'Osoby prowadzące rozmowę oceniają rozumowanie, które słyszą. Oto jak opisywać rozwiązanie, by sobie pomóc, a nie zagadać się na śmierć.'
 locale: pl
+summary: 'Rekruter może ocenić tylko to rozumowanie, które słyszy. Co mówić podczas rozwiązywania zadania, żeby to pomagało, a nie wszystkich myliło.'
 ---
 
-Każdy poradnik do rozmów kwalifikacyjnych zaleca myślenie na głos. Prawie żaden nie mówi, co właściwie powiedzieć.
+Każdy poradnik o rozmowach radzi myśleć na głos. Prawie żaden nie mówi, co właściwie mówić.
 
-Dlatego kandydaci zwykle wpadają w jedną z dwóch pułapek. Albo przez osiem minut milczą, po czym pokazują niedokończone rozwiązanie, którego nikt nie potrafi prześledzić, albo opisują każde naciśnięcie klawisza, przez co osoba prowadząca rozmowę nie wie już, który pomysł jest istotny.
+Dlatego ludzie robią jedno z dwóch. Albo milczą osiem minut i wracają z napisanym w połowie kodem,
+którego nikt nie rozumie. Albo komentują każde naciśnięcie klawisza, aż rekruter przestaje
+wiedzieć, który pomysł jest tym właściwym.
 
-Oba zachowania prowadzą do tego samego: osoba prowadząca rozmowę nie potrafi ocenić, czy wiesz, co robisz.
+Oba sposoby kosztują to samo: rekruter nie wie, czy wiedziałeś, co robisz.
 
-## Na co naprawdę zwraca uwagę osoba prowadząca rozmowę
+## Co naprawdę sprawdza rekruter
 
-Za kryteriami oceny zwykle kryją się trzy pytania:
+Większość rekruterów technicznych odpowiada sobie na trzy pytania:
 
-- Czy kandydat zrozumiał problem, zanim zaczął pisać kod?
-- Czy wiedział, dlaczego wybrał dane podejście?
-- Czy po napotkaniu błędu go analizował, czy zgadywał?
+- Czy ta osoba zrozumiała zadanie, zanim zaczęła pisać kod?
+- Kiedy wybrała podejście, czy wiedziała dlaczego?
+- Kiedy coś się zepsuło, czy znalazła błąd, czy zgadywała?
 
-Żadnej z tych rzeczy nie da się wywnioskować wyłącznie z końcowego kodu. Są widoczne tylko w tym, co mówisz podczas pracy. Właśnie dlatego sposób opisywania toku myślenia jest w ogóle oceniany.
+W gotowym kodzie nic z tego nie widać. Jest tylko w tym, co mówiłeś w trakcie pracy. Dlatego
+myślenie na głos w ogóle ma znaczenie.
 
-## Struktura, która sprawdza się pod presją
+## Cztery kroki do powiedzenia na głos
 
-Nie potrzebujesz skryptu. Potrzebujesz czterech punktów kontrolnych, które omawiasz na głos po kolei.
+Scenariusz nie jest potrzebny. Potrzebne są cztery punkty kontrolne w tej kolejności.
 
-1. **Powtórz problem i określ ograniczenia.** W jednym lub dwóch zdaniach opisz dane wejściowe, wynik i przyjęte założenia. „Dane wejściowe są posortowane, liczby mogą się powtarzać, zwróć indeksy, a nie wartości”. Właśnie w tym miejscu można bez wysiłku wykryć wiele błędnych rozwiązań.
-2. **Wymień możliwe podejścia, a potem wybierz jedno.** Nazwij dwa rozwiązania, które widzisz, i uzasadnij wybór. „Rozwiązanie siłowe ma złożoność kwadratową; mapa haszująca zużywa więcej pamięci, ale pozwala przejść po danych raz. Wybieram mapę”. Dziesięć sekund wystarczy, by pokazać rozumowanie o kompromisach, którego wymaga kryterium oceny.
-3. **Opowiadaj o zamiarze, nie o składni.** „Teraz przechodzę po tablicy i sprawdzam w mapie, czy znajduje się w niej dopełnienie” to konkretna informacja. „Teraz piszę pętlę for, i równa się zero” to szum.
-4. **Sprawdź rozwiązanie na prawdziwym przykładzie.** Prześledź ręcznie małe dane wejściowe i omów je na głos, uwzględniając przypadek brzegowy wskazany w pierwszym kroku.
+1. **Powtórz zadanie i ograniczenia.** Jedno–dwa zdania: co wchodzi, co wychodzi, co zakładasz.
+   „Tablica jest posortowana, liczby mogą się powtarzać, zwracam indeksy, a nie wartości." Tu
+   wyłapuje się wiele błędnych rozwiązań.
+2. **Nazwij opcje i wybierz.** Powiedz, jakie dwa podejścia widzisz i dlaczego bierzesz jedno.
+   „Brute force jest kwadratowy. Hash mapa zużywa więcej pamięci, ale wystarczy jedno przejście.
+   Biorę mapę." Dziesięć sekund – i rekruter słyszy, że porównujesz opcje.
+3. **Mów, co robisz, a nie co piszesz.** „Teraz przechodzę przez tablicę i sprawdzam, czy
+   brakująca liczba jest już w mapie" – to pomaga. „Teraz piszę pętlę for, i równa się zero" –
+   to szum.
+4. **Sprawdź na prawdziwym przykładzie.** Przepuść ręcznie i na głos mały przykład przez kod,
+   razem z przypadkiem brzegowym z kroku 1.
 
-Schemat jest prosty: mów o decyzjach, a nie o naciskaniu klawiszy.
+Zasada jest prosta: mów o decyzjach, nie o klawiszach.
 
-## Gdy utkniesz, precyzyjnie powiedz, na czym polega problem
+## Kiedy utkniesz, powiedz dokładnie gdzie
 
-Milczenie pod presją wygląda na panikę. Niejasne miotanie się również. Lepiej konkretnie wskazać przeszkodę.
+Milczenie wygląda na panikę. Niewyraźne mamrotanie też. Pomaga dokładne wskazanie problemu.
 
-Porównaj „hmm, nie wiem, czy to działa” z „błąd o jeden element pojawia się przy zmniejszaniu zakresu — okno traci ostatni prawidłowy element i chcę sprawdzić, czy warunek powinien uwzględniać tę granicę”.
+Porównaj „hmm, nie wiem, czy to działa" z „chyba błąd jest tam, gdzie okno się zwęża: gubi
+ostatni poprawny element, chcę sprawdzić, czy warunek powinien obejmować granicę".
 
-Druga osoba nadal widzi, że utknąłeś, ale wie też, że potrafisz zlokalizować błąd, i może łatwo udzielić wskazówki. Konkretne zacięcie jest znacznie lepsze niż milczenie.
+W obu przypadkach utknąłeś. Ale w drugim widać, że umiesz namierzyć błąd, a rekruterowi łatwo
+dać ci podpowiedź. Utknąć i mówić konkretnie jest dużo lepiej niż utknąć i milczeć.
 
-## Pułapka: odwodzenie się od poprawnej odpowiedzi
+## Pułapka: wyperswadować sobie dobrą odpowiedź
 
-Istnieje też odwrotny problem. Niektórzy kandydaci tak nerwowo komentują swoje myśli, że porzucają działające podejście tylko dlatego, że twarz osoby prowadzącej rozmowę nie zdradza reakcji.
+Jest też odwrotny problem. Niektórzy mówią tak nerwowo, że porzucają działające podejście, gdy
+tylko rekruter nie zareaguje.
 
-Pomogą dwie zasady:
+Pomagają dwie zasady:
 
-- Po wyborze podejścia w drugim kroku doprowadź je do końca, zanim je zmienisz. Jeśli chcesz zmienić kierunek, najpierw powiedz dlaczego: „duplikaty komplikują rozwiązanie, więc chcę ponownie rozważyć podejście”. Jasno ogłoszona zmiana jest odbierana zupełnie inaczej niż zmiana bez wyjaśnienia.
-- Traktuj ciszę osoby prowadzącej rozmowę jako sygnał neutralny. Zwykle oznacza, że robi notatki.
+- Jeśli w kroku 2 wybrałeś podejście, dokończ je, zanim zmienisz. Chcesz zmienić – najpierw
+  powiedz dlaczego: „robi się skomplikowanie przez duplikaty, chcę to przemyśleć". Wyjaśnioną
+  zmianę ocenia się zupełnie inaczej niż cichą.
+- Traktuj milczenie rekrutera jako neutralne. Zwykle po prostu robi notatki.
 
 ## Jak to ćwiczyć
 
-Nie da się przećwiczyć opowiadania toku myślenia przez samo czytanie rozwiązań. Trzeba mówić podczas pracy, gdy ktoś słucha i zadaje pytania, bo trudno utrzymać strukturę, kiedy ktoś jednocześnie dopytuje.
+Nie nauczysz się tego, czytając rozwiązania. Musisz mówić, kiedy ktoś słucha i przerywa, bo
+najtrudniejsze jest utrzymanie struktury, gdy zadaje ci się pytania.
 
-Wokół takiej pętli budujemy Mentarikę: osoba prowadząca rozmowę zadaje kolejne pytania, zauważa pominięcie pierwszego kroku i po sesji wskazuje moment, w którym wyjaśnienie przestało przekonywać.
-
-Informacje o dostępności znajdziesz w [szczegółach uruchomienia](/#waitlist).
+Do tego jest Mentarika: rekruter zadaje kolejne pytanie, zauważa, że pominąłeś krok 1, i po
+rozmowie mówi, gdzie twoje wyjaśnienie przestało przekonywać. Do samego kodu są osobne zadania z
+ukrytymi testami. [Wypróbuj za darmo](https://app.mentarika.app).

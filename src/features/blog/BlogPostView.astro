@@ -8,6 +8,7 @@ import '../../styles/reading.css';
 import Nav from '../../components/shared/Nav.astro';
 import Footer from '../../components/shared/Footer.astro';
 import { findClusterBySlug } from '../../content/blog-clusters';
+import { marketingLinks } from '../../marketing/content';
 import {
   getPublishedPosts,
   getPostSlug,
@@ -42,9 +43,14 @@ const relatedPosts =
         .slice(0, 4);
 const clusterCopy = cluster ? t.contentHub.blog.clusters[cluster.id] : null;
 const fmt = formatPostDate(post.data.date, 'long', locale);
-// Cluster CTAs point at site routes ('/enterprise#contact', '/#waitlist'); resolve them
-// under the reader's locale so a Russian reader lands on the Russian page.
-const ctaHref = (href: string) => resolveNavHref(locale, '#main', href);
+// Cluster CTAs point at site routes ('/enterprise#contact'); resolve them under the reader's
+// locale so a Russian reader lands on the Russian page. 'app' opens the web app, or the home
+// page's start section when the build has no app address, as the hero does.
+const webAppUrl = marketingLinks(locale).webAppUrl;
+const ctaHref = (href: string) =>
+  href === 'app'
+    ? (webAppUrl ?? resolveNavHref(locale, '#main', '/#waitlist'))
+    : resolveNavHref(locale, '#main', href);
 
 const origin = Astro.site ?? new URL(SITE.domain);
 const postUrl = new URL(localePath(locale, `blog/${postSlug}`), origin).href;

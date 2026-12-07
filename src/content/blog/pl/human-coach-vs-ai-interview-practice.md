@@ -1,46 +1,48 @@
 ---
-title: 'Trener prowadzący rozmowy kwalifikacyjne a ćwiczenia z AI'
+title: 'Coach czy ćwiczenie z AI: czego potrzebujesz'
 date: 2026-05-19
-summary: 'Dobry trener potrafi szybko rozwinąć umiejętność oceny sytuacji. Ćwiczenia z AI zapewniają powtarzalność i presję, które większość osób może utrzymać na co dzień.'
 locale: pl
+summary: 'Dobry coach szybko pokaże ci, jak wypadasz. Ćwiczenie z AI daje coś, czego od coacha mało kto dostaje: praktykę każdego dnia. Jak połączyć jedno z drugim.'
 ---
 
-Coaching prowadzony przez człowieka i ćwiczenia z AI rozwiązują różne problemy.
+Coach i ćwiczenie z AI rozwiązują różne problemy.
 
-Dobry trener wnosi umiejętność rozpoznawania wzorców, wyważoną ocenę i zdolność powiedzenia: „tak dziś na rynku brzmi odpowiedź na poziomie seniora”. To cenne. Tacy trenerzy są jednak trudno dostępni, kosztowni, a ich kalendarze niełatwo dopasować do częstych spotkań.
+Dobry coach widział wielu kandydatów. Powie ci, jak wypadasz, jak dziś brzmi odpowiedź na poziomie
+seniora i co zmienić najpierw. To cenne. Ale też drogie i trudno umówić się często.
 
-Ćwiczenia z AI gorzej radzą sobie z ludzkimi niuansami, ale znacznie lepiej nadają się do powtarzania.
+AI gorzej rozumie ludzi, za to możesz ćwiczyć z nią, ile chcesz.
 
-## W czym najlepiej sprawdza się trener
+## W czym coach jest najlepszy
 
-- Ocena poziomu zawodowego i stylu komunikacji.
-- Doskonalenie historii behawioralnych.
-- Rozpoznawanie wzorców widocznych w wielu sesjach.
-- Szczera ocena tego, jak wypadasz.
+- Szczerze powie, jak wypadasz.
+- Sprawdzi, czy brzmisz na swój poziom.
+- Poprawi twoje historie o dawnej pracy.
+- Zauważy powtarzające się schematy na kilku spotkaniach.
 
-## Do czego najlepiej nadają się ćwiczenia z AI
+## W czym najlepsza jest AI
 
-- Codzienne powtórki.
-- Presja pytań uzupełniających w rozmowach technicznych.
+- Ćwiczenie codziennie.
+- Pytania pogłębiające do odpowiedzi technicznych.
 - Budowanie nawyku.
-- Ćwiczenie dokładnie tych elementów, których unikasz, bo są niewygodne.
+- Powtarzanie dokładnie tych pytań, których unikasz, bo są niewygodne.
 
-## Dlaczego większości kandydatów warto najpierw polecić AI
+## Dlaczego większość powinna zacząć od AI
 
-Zanim potrzebujesz eksperckiej oceny niuansów, zwykle potrzebujesz wielu prób.
+Zanim potrzebujesz rady eksperta, zwykle potrzebujesz dużo praktyki.
 
-Większość osób nie przegrywa rozmów dlatego, że zabrakło im jednego spostrzeżenia, które trener mógłby zauważyć. Przegrywa, bo pod presją gubi strukturę, nieregularnie analizuje przypadki brzegowe lub zmienia kierunek odpowiedzi, gdy ktoś ją podważy.
+Większość nie oblewa rozmów przez jedną myśl, którą mógł podsunąć tylko coach. Oblewa, bo
+odpowiedź sypie się pod presją, zapomina o przypadkach brzegowych albo gubi wątek, kiedy ktoś się
+nie zgadza. To poprawia się przez powtarzanie.
 
-Powtarzane ćwiczenia pomagają poprawić te słabości.
+## Jak to połączyć
 
-## Kiedy sprawdza się model hybrydowy
+1. Często rób krótkie rozmowy z AI.
+2. Zbieraj słabe punkty, które powtarzają się w raportach.
+3. Przyjdź z tą listą do coacha, żeby godzina z nim poszła na to, co najważniejsze.
 
-Najlepszy układ często wygląda tak:
+Wtedy coach pracuje nad prawdziwymi problemami, a nie domysłami, a twoje ćwiczenie ma kierunek.
 
-1. regularnie ćwicz próbne rozmowy z AI,
-2. zbieraj dowody na powtarzające się słabe strony,
-3. omów te wzorce z trenerem, by uzyskać skuteczniejszą korektę.
-
-Dzięki temu trener może działać skuteczniej, a ćwiczenia są lepiej ukierunkowane.
-
-Mentarika ma zapewniać właśnie tę warstwę powtarzalnych ćwiczeń: realistyczną presję, szybką ocenę i wygodę, dzięki której możesz ćwiczyć ponownie jutro, zamiast czekać na kolejny wolny termin w kalendarzu.
+Mentarika obejmuje dwa pierwsze kroki: prowadzi rozmowy i pisze raporty. Ma też coacha AI, który
+przeczytał twoją rozmowę i może omówić z tobą raport – jedna sesja co 30 dni w darmowym planie.
+Nie zastąpi człowieka, ale pomoże zdecydować, co ćwiczyć dalej.
+[Wypróbuj za darmo](https://app.mentarika.app).

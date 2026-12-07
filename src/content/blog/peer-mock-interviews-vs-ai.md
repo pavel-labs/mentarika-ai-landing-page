@@ -1,61 +1,55 @@
 ---
-title: 'Peer mock interviews vs. AI mock interviews'
+title: 'Mock interviews with a peer vs. with AI'
 date: 2026-05-19
 locale: en
-summary: 'Peer mocks bring realism and human judgment. AI mocks bring availability, repetition, and consistency. The useful question is when to use each.'
+summary: 'A friend or colleague notices things about you that you miss. AI is there any time and never gets tired of repeating. Here is when to use each.'
 ---
 
-Peer mock interviews are valuable because another person notices things you do not notice
-about yourself. They can tell when your explanation is muddy, when your confidence drops,
-and when your story sounds rehearsed.
+A mock interview with a colleague or a friend is valuable: another person notices what you
+cannot notice yourself. They hear when an explanation gets confusing, when you lose
+confidence, when a story sounds memorized.
 
-They are also expensive in time.
+But it costs a lot of time. You have to find a slot that suits you both. The quality depends
+on the person. It often turns into a friendly chat instead of an interview. And almost nobody
+will run five mock interviews in a row on the same narrow topic so you can fix one mistake.
 
-Scheduling is messy. Quality varies wildly. Many peer interviews become polite coaching
-sessions instead of realistic pressure. And almost nobody wants to run five mocks on the
-same narrow topic so you can isolate one recurring mistake.
+## Where a peer is better
 
-## Where peer mocks win
+- A real person in front of you.
+- Feedback on tone, confidence and how you come across.
+- Better feedback on stories about your experience.
+- A more believable opinion on whether you sound senior.
 
-- Human realism.
-- Nuance around tone, confidence, and interpersonal signals.
-- Better feedback on behavioral answers and storytelling.
-- More credible judgment on whether you "sound senior."
+## Where AI is better
 
-## Where AI mocks win
+- Available right now.
+- As many repetitions as you want, without feeling awkward.
+- The same structure and difficulty every time.
+- Easy to switch roles, levels and topics.
+- Easier to make a habit: you start in a minute, not in a few days.
 
-- Immediate availability.
-- Infinite repetitions without social cost.
-- Consistent difficulty and structure.
-- Cheap iteration across multiple roles, levels, and topics.
-- Easier habit-building because you can start in minutes, not days.
+## You do not have to choose
 
-## The real trade-off
+Most people need both, at different moments.
 
-Most candidates do not need to choose one forever. They need a sequence.
+AI is good for volume: warming up, practicing technical explanations, getting used to
+follow-up questions and repeating until your answer stops falling apart.
 
-AI is often the right system for volume: warming up, drilling technical explanations,
-practicing follow-up handling, and pressure-testing answers until your structure stops
-falling apart.
+A peer is good for checking: do your answers come across the way you think they do? That
+matters most for stories about your experience and for senior-level conversations.
 
-Peer mocks are often the right system for calibration: checking whether your answers land
-the way you think they do, especially for behavioral and senior-level communication.
+## Why it matters that the interviewer is always there
 
-## Why the "always-on interviewer" matters
+The hardest part of preparing is not knowing what to study. It is practicing regularly, with
+enough pressure to actually change how you answer. For that you need:
 
-The hardest part of interview prep is not knowing what to study. It is maintaining a loop
-that is demanding enough to change your behavior.
+- repetition;
+- someone who asks follow-up questions;
+- quick feedback;
+- practice that is easy enough to start that you come back tomorrow.
 
-That usually requires:
+That is where AI helps. Not because it is more human, but because it is always there.
 
-- repetition,
-- pushback,
-- fast feedback,
-- and enough convenience that you actually return tomorrow.
-
-That is where AI has an edge. Not because it is more human, but because it is available
-enough to become a real practice habit.
-
-Mentarika is built around that habit loop: realistic technical pressure, immediate scoring,
-and a report that turns each session into the next one’s plan. If that is the missing layer
-in your prep, see the [launch details](/#waitlist).
+Mentarika gives you exactly that: an interviewer that asks about your answers, a report right
+after the interview and a plan for the next session. Free on the web:
+[start an interview](https://app.mentarika.app).

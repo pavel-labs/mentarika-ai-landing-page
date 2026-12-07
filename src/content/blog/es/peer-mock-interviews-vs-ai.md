@@ -1,50 +1,55 @@
 ---
-title: 'Entrevistas simuladas entre pares frente a entrevistas simuladas con IA'
+title: 'Entrevistas simuladas con un compañero o con IA'
 date: 2026-05-19
-summary: 'Las entrevistas entre pares aportan realismo y criterio humano. Las entrevistas con IA aportan disponibilidad, repetición y consistencia. La pregunta útil es cuándo usar cada una.'
 locale: es
+summary: 'Un amigo o un compañero nota cosas de ti que tú no ves. La IA está disponible siempre y nunca se cansa de repetir. Cuándo usar cada una.'
 ---
 
-Las entrevistas simuladas entre pares son valiosas porque otra persona nota cosas que tú no percibes. Puede decirte cuándo tu explicación es confusa, cuándo pierdes confianza y cuándo tu historia suena ensayada.
+Una entrevista simulada con un compañero o un amigo vale mucho: otra persona nota lo que tú no
+puedes ver de ti mismo. Oye cuándo una explicación se enreda, cuándo pierdes seguridad, cuándo
+una historia suena memorizada.
 
-También consumen mucho tiempo.
+Pero cuesta mucho tiempo. Hay que encontrar un hueco que os venga bien a los dos. La calidad
+depende de la persona. A menudo acaba en una charla amistosa en vez de una entrevista. Y casi
+nadie hará cinco entrevistas seguidas sobre el mismo tema concreto para que corrijas un error.
 
-Cuesta coordinarlas. La calidad varía muchísimo. Muchas entrevistas entre pares se convierten en sesiones amables de asesoramiento en vez de ofrecer una presión realista. Y casi nadie quiere hacer cinco simulaciones sobre el mismo tema acotado para que puedas aislar un error recurrente.
+## Dónde gana un compañero
 
-## En qué destacan las entrevistas entre pares
+- Una persona real delante.
+- Opinión sobre tu tono, tu seguridad y cómo te ven.
+- Mejor feedback sobre las historias de tu experiencia.
+- Una opinión más creíble sobre si suenas senior.
 
-- El realismo humano.
-- Los matices del tono, la confianza y las señales interpersonales.
-- Mejores comentarios sobre respuestas conductuales y cómo contar historias.
-- Un criterio más creíble para saber si «pareces sénior».
+## Dónde gana la IA
 
-## En qué destacan las entrevistas con IA
+- Disponible ahora mismo.
+- Tantas repeticiones como quieras, sin sentirte incómodo.
+- La misma estructura y la misma dificultad cada vez.
+- Fácil cambiar de rol, nivel y tema.
+- Más fácil convertirlo en hábito: empiezas en un minuto, no dentro de unos días.
 
-- Disponibilidad inmediata.
-- Repeticiones ilimitadas sin costo social.
-- Dificultad y estructura constantes.
-- Iteraciones económicas en distintos puestos, niveles y temas.
-- Más facilidad para crear un hábito, porque puedes empezar en minutos y no en días.
+## No tienes que elegir
 
-## La verdadera compensación
+La mayoría necesita las dos cosas, en momentos distintos.
 
-La mayoría de los candidatos no necesita elegir una opción para siempre. Necesita una secuencia.
+La IA sirve para el volumen: calentar, practicar explicaciones técnicas, acostumbrarte a las
+preguntas de seguimiento y repetir hasta que tu respuesta deje de desmoronarse.
 
-A menudo, la IA es la opción adecuada para practicar mucho: entrar en calor, ensayar explicaciones técnicas, practicar cómo responder a preguntas de seguimiento y poner a prueba las respuestas hasta que dejen de desmoronarse.
+Un compañero sirve para contrastar: ¿tus respuestas se entienden como crees? Importa sobre todo en
+las historias sobre tu experiencia y en conversaciones de nivel senior.
 
-Las entrevistas entre pares suelen ser mejores para calibrar: comprobar si tus respuestas causan la impresión que crees, especialmente en las respuestas conductuales y la comunicación de nivel sénior.
+## Por qué importa que el entrevistador esté siempre ahí
 
-## Por qué importa tener un «entrevistador siempre disponible»
-
-La parte más difícil de prepararse para una entrevista no es saber qué estudiar. Es mantener un ciclo lo bastante exigente como para cambiar tu comportamiento.
-
-Eso suele requerir:
+Lo más difícil de prepararse no es saber qué estudiar. Es practicar con regularidad y con la
+presión suficiente para que tus respuestas cambien de verdad. Para eso necesitas:
 
 - repetición;
-- preguntas que cuestionen tus respuestas;
-- comentarios rápidos; y
-- suficiente comodidad para que vuelvas al día siguiente.
+- alguien que haga preguntas de seguimiento;
+- feedback rápido;
+- una práctica tan fácil de empezar que vuelvas mañana.
 
-Ahí es donde la IA tiene ventaja. No porque sea más humana, sino porque está lo bastante disponible como para convertirse en un hábito real de práctica.
+Ahí ayuda la IA. No porque sea más humana, sino porque siempre está.
 
-Mentarika está diseñada en torno a ese ciclo: presión técnica realista, puntuación inmediata y un informe que convierte cada sesión en el plan para la siguiente. Si eso es lo que le falta a tu preparación, consulta los [detalles del lanzamiento](/#waitlist).
+Mentarika te da justo eso: un entrevistador que pregunta sobre tus respuestas, un informe nada
+más terminar y un plan para la siguiente sesión. Gratis en la web:
+[empezar una entrevista](https://app.mentarika.app).

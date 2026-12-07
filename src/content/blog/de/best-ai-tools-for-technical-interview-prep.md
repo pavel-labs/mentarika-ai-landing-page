@@ -1,68 +1,60 @@
 ---
-title: 'Die besten KI-Tools zur Vorbereitung auf technische Interviews'
+title: 'Die besten KI-Tools für die Vorbereitung auf technische Interviews'
 date: 2026-05-19
 locale: de
-summary: 'Entscheidend ist nicht, welches Tool die eindrucksvollste Demo bietet. Entscheidend ist, welches deine Leistung in einem Interview tatsächlich verbessert.'
+summary: 'Nicht jedes Tool zur „Interviewvorbereitung mit KI" macht dasselbe. So erkennst du die Unterschiede und weißt, welches wofür hilft.'
 ---
 
-Der Begriff „KI-Interviewvorbereitung“ umfasst sehr unterschiedliche Produkte.
+„Interviewvorbereitung mit KI" kann sehr Verschiedenes heißen. Manche Tools sind Lernkarten.
+Manche erzeugen Fragen. Manche helfen beim Lebenslauf. Manche spielen einen echten Interviewer.
+Alle nutzen KI, aber sie lösen unterschiedliche Probleme.
 
-Manche Tools sind im Grunde Karteikarten mit einer KI-Hülle. Andere erstellen Übungsfragen,
-bieten Lebenslauf- oder Verhaltensfragen oder simulieren ein Live-Interview. Diese Angebote
-sind nicht austauschbar, nur weil sie alle irgendwo ein Modell verwenden.
+## Vier Fragen an jedes Tool
 
-## Worauf du statt auf Werbeversprechen achten solltest
+1. Musst du deine Antwort erklären, oder reicht es, eine auszuwählen oder einzutippen?
+2. Fragt es nach, wenn deine Antwort schwach ist?
+3. Sagt es dir konkret, was du verbessern sollst, oder lobt es nur?
+4. Kannst du es regelmäßig nutzen und nicht nur einmal?
 
-Wenn du ein KI-Tool zur Vorbereitung auf technische Interviews auswählst, stelle dir vier
-Fragen:
+Diese Fragen sagen mehr als „hat KI" oder „unterstützt Coding-Interviews".
 
-1. Bringt es dich dazu, etwas zu erklären, statt nur zu antworten?
-2. Hinterfragt es schwache Überlegungen mit Rückfragen?
-3. Gibt es umsetzbares Feedback statt allgemeinem Lob?
-4. Kannst du die Übungsschleife oft genug wiederholen, um eine Gewohnheit aufzubauen?
-
-Das ist ein viel besserer Maßstab als „hat KI“ oder „unterstützt Coding-Interviews“.
-
-## Relevante Tool-Kategorien
+## Die wichtigsten Arten von Tools
 
 ### 1. Fragengeneratoren
 
-Gut zum Aufwärmen und um die Angst vor dem leeren Blatt zu überwinden. Weniger realistisch,
-weil nach dem Anzeigen der Frage kein wirklicher Druck entsteht.
+Sie liefern Fragen zu einem Thema. Gut zum Aufwärmen und wenn du nicht weißt, wo du anfangen
+sollst. Aber es gibt keinen Druck: Du liest die Frage und denkst so lange nach, wie du willst.
 
-### 2. Tools für Coding-Übungen
+### 2. Coding-Übungsseiten
 
-Gut für Umsetzungsgeschwindigkeit, Syntaxsicherheit und wiederholtes Üben von Mustern.
-Weniger geeignet für Kommunikation, das Verteidigen von Abwägungen und das Tempo eines
-Interviews.
+Gut, um schneller Code zu schreiben und typische Muster zu lernen. Sie trainieren nicht, deine
+Lösung zu erklären oder deine Entscheidungen zu verteidigen.
 
-### 3. KI-Copiloten, die Antworten erklären
+### 3. KI-Assistenten, die Antworten erklären
 
-Gut als Lernhilfe nach dem Üben. Weniger hilfreich, wenn die Vorbereitung dadurch zum passiven
-Lesen wird.
+Nützlich nach dem Üben, wenn du ein Thema verstehen willst, bei dem du falsch lagst. Schädlich,
+wenn du nur Erklärungen liest und nie selbst antwortest.
 
-### 4. KI-Probeinterview-Systeme
+### 4. KI-Probeinterviews
 
-Nützlich, wenn sie tatsächlich ein Interview simulieren: mit einer schlüssigen Rolle,
-anpassungsfähigem Druck, Rückfragen in Echtzeit und einem Bericht, der die Sitzung
-widerspiegelt.
+Nützlich, wenn sie sich wirklich wie ein Interviewer verhalten: die ganze Sitzung in derselben
+Rolle bleiben, zu deinen Antworten nachfragen, auf die Zeit achten und dir einen Bericht über
+genau dieses Interview geben.
 
-## Wo Mentarika einzuordnen ist
+## Wo Mentarika steht
 
-Mentarika wird für die vierte Kategorie entwickelt.
+Mentarika ist die vierte Art. Es ist kein allgemeiner Karriereassistent, sondern macht eine Sache:
+ein Interview, in dem der Interviewer zu deinen Antworten weiterfragt.
 
-Es geht nicht darum, ein allgemeiner „Karriereassistent“ zu sein. Es geht darum, den Teil der
-Vorbereitung nachzustellen, den die meisten Kandidaten zu wenig trainieren: klar zu bleiben,
-während eine andere Instanz die eigene Antwort weiter hinterfragt.
+Was es gibt:
 
-Das umfasst:
+- Interviews für deine Rolle, dein Level und deinen Stack, per Text oder Sprache;
+- Interviews auf Basis deines Lebenslaufs oder einer Stellenanzeige;
+- Coding-Aufgaben, die versteckte Tests prüfen, getrennt vom Interview;
+- einen Bericht mit Bewertungen, Zitaten aus deinen Antworten und einem Plan für die nächste
+  Sitzung.
 
-- technische Interviews, die Rolle und Erfahrungsstufe berücksichtigen,
-- Übung per Sprache oder Text,
-- Coding-Bewertungen mit versteckten Tests, getrennt vom Gespräch,
-- sowie einen Bericht, der anhand von Belegen aus mehreren Dimensionen bewertet und aus einer
-  Sitzung einen Plan für die nächste macht.
+Mentarika ist im Web kostenlos: [Interview ausprobieren](https://app.mentarika.app).
 
-Wenn du KI-Vorbereitungstools vergleichst, ist das der wichtige Unterschied. Am nützlichsten
-ist nicht das Tool, das am meisten erklärt, sondern dasjenige, das deine Leistung verbessert,
-wenn es im Gespräch unangenehm wird.
+Das beste Tool ist nicht das, das am meisten erklärt, sondern das, nach dem du im echten Interview
+besser antwortest.

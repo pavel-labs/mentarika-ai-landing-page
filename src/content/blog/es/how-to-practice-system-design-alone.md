@@ -1,52 +1,60 @@
 ---
-title: 'Cómo practicar entrevistas de diseño de sistemas por tu cuenta'
+title: 'Cómo practicar entrevistas de system design por tu cuenta'
 date: 2026-05-19
-summary: 'La práctica individual de diseño de sistemas se estanca cuando nadie cuestiona el alcance, las compensaciones o los modos de fallo. La solución es un ciclo de práctica más exigente.'
 locale: es
+summary: 'Practicar system design a solas es fácil de fingir: dibujas cajas y parece que avanzas. Así puedes practicar para que las preguntas difíciles sigan apareciendo.'
 ---
 
-Es fácil engañarse al practicar diseño de sistemas.
+El system design es fácil de practicar de mentira. Abres una página en blanco, dibujas unas cajas
+– balanceador, caché, cola, base de datos – y parece que avanzas. Luego un entrevistador de verdad
+pregunta: ¿por qué está ahí la caché? ¿Qué pasa si se duplican las escrituras? ¿Qué cambia si los
+usuarios están en dos regiones? ¿Qué se rompe primero si el tráfico se multiplica por diez?
 
-Abres un lienzo en blanco, dibujas algunas cajas, dices «balanceador de carga, caché, cola, base de datos» y sientes que has avanzado. Después, en una entrevista real, alguien pregunta por qué existe esa caché, dónde aparece el cuello de botella de escritura, cómo cambia el diseño con varias regiones o qué falla primero ante un tráfico inesperado.
+Ahí es donde se atasca casi todo el mundo. No porque no conozcan las palabras, sino porque nadie
+les obligó a explicar los motivos.
 
-Ahí suele estar la brecha. No en los conceptos en sí, sino en la presión sobre el razonamiento.
+## Por qué practicar a solas se estanca
 
-## Por qué suele estancarse la práctica individual
+A solas te saltas las partes lentas:
 
-Cuando practicas por tu cuenta, tiendes a saltarte las partes que se sienten lentas:
+- aclarar qué tiene que hacer exactamente el sistema;
+- acordar una primera versión pequeña;
+- elegir un compromiso y defenderlo, en vez de enumerar cinco;
+- repasar qué puede fallar y cómo te darías cuenta.
 
-- aclarar los requisitos;
-- definir con precisión una primera versión;
-- defender una compensación en vez de enumerar cinco; y
-- analizar en detalle los modos de fallo.
+Si nadie te pregunta, puedes saber todas las palabras correctas y aun así no saber explicar un
+diseño.
 
-Sin preguntas exigentes, es fácil confundir amplitud con profundidad.
+## Una forma mejor de practicar a solas
 
-## Un ciclo individual mejor
+1. Elige una tarea concreta. No «diseña YouTube», sino «diseña el contador de visualizaciones de
+   los vídeos de YouTube».
+2. Dedica los primeros cinco minutos solo a los requisitos: cuántos usuarios, qué tiene que ser
+   rápido, qué puede ir un poco desactualizado.
+3. Dibuja el diseño más simple que funcione. Solo después hazlo crecer.
+4. Hazte tres preguntas: dónde está el cuello de botella, qué pasa si falla una parte, qué es lo
+   que más cuesta.
+5. Grábate y escúchate. Marca cada sitio donde dijiste «y luego simplemente escalamos» sin decir
+   cómo.
 
-Si no tienes un entrevistador humano todas las semanas, estructura la sesión para que algo siga cuestionándote.
+El paso 5 te muestra justo dónde apretaría un entrevistador real.
 
-1. Elige un enunciado acotado, no un dominio enorme.
-2. Dedica los primeros minutos únicamente a los requisitos y los criterios de éxito.
-3. Comprométete con el diseño viable más sencillo antes de ampliarlo.
-4. Analiza al menos una vez la escalabilidad, los cuellos de botella y los fallos.
-5. Revisa en qué momento tu explicación se volvió imprecisa.
+## Qué hace un buen entrevistador de práctica
 
-Ahí es donde un entrevistador cambia la calidad de la sesión: sigue haciendo la siguiente pregunta, molesta pero necesaria.
+En system design no ayuda un compañero «servicial» que termina la respuesta por ti. Necesitas a
+alguien que note cuando te saltaste una suposición, olvidaste cuánto cuesta mantener algo o te
+quedaste demasiado general para tu nivel.
 
-## Qué debería hacer un entrevistador simulado útil
+Un entrevistador de práctica útil:
 
-En diseño de sistemas, «servicial» suele ser el comportamiento equivocado. No necesitas un tutor que complete la respuesta por ti. Necesitas un entrevistador que note cuándo pasaste por alto un supuesto, ignoraste un costo operativo o te quedaste en un nivel demasiado abstracto para tu experiencia.
+- adapta las preguntas a tu rol y tu nivel;
+- mantiene la tarea acotada;
+- pregunta «por qué» en vez de aceptar palabras de moda;
+- te dice después de la sesión qué puntos débiles se repiten.
 
-El ciclo de práctica mejora mucho cuando el sistema puede:
+## Cómo ayuda Mentarika
 
-- adaptarse al puesto y a la experiencia;
-- mantener el enunciado acotado;
-- cuestionar las compensaciones en vez de aceptar palabras de moda; y
-- resumir las debilidades recurrentes después de la sesión.
-
-## Lo que intentamos construir
-
-Mentarika no pretende publicar tus diagramas internos de arquitectura ni actuar como un tutor demasiado entusiasta. El objetivo es más concreto: simular la presión de defender un diseño ante alguien que sigue planteando la siguiente pregunta incómoda.
-
-Si eso se parece más al tipo de práctica que realmente necesitas, consulta los [detalles del lanzamiento](/#waitlist).
+En Mentarika, system design es uno de los temas que puedes elegir para una entrevista, en nivel
+junior, middle o senior. El entrevistador hace preguntas de seguimiento sobre tu diseño y el
+informe muestra qué partes fueron débiles y qué practicar después. Gratis en la web:
+[empezar una entrevista](https://app.mentarika.app).

@@ -1,54 +1,59 @@
 ---
 title: 'Las mejores herramientas de IA para preparar entrevistas técnicas'
 date: 2026-05-19
-summary: 'La pregunta útil no es qué herramienta tiene la demostración más llamativa, sino cuál mejora de verdad tu desempeño durante un proceso de entrevistas.'
 locale: es
+summary: 'No todas las herramientas de «preparación con IA» hacen lo mismo. Cómo distinguirlas y para qué sirve cada tipo.'
 ---
 
-La expresión «preparación para entrevistas con IA» abarca productos muy distintos.
+«Preparar entrevistas con IA» puede significar cosas muy distintas. Algunas herramientas son
+tarjetas de estudio. Otras generan preguntas. Otras ayudan con el currículum. Otras hacen de
+entrevistador en directo. Todas usan IA, pero resuelven problemas diferentes.
 
-Algunas herramientas son básicamente versiones de tarjetas de estudio. Otras generan preguntas de práctica. Algunas ofrecen sugerencias para el currículum o preguntas conductuales. Otras simulan a un entrevistador en directo. No son equivalentes solo porque todas usen algún modelo.
+## Cuatro preguntas para cualquier herramienta
 
-## Qué evaluar en lugar de dejarte llevar por las promesas
+1. ¿Te obliga a explicar tu respuesta, o basta con elegirla o escribirla?
+2. ¿Te hace preguntas de seguimiento cuando tu respuesta es floja?
+3. ¿Te dice en concreto qué mejorar, o solo te felicita?
+4. ¿Puedes usarla con regularidad y no solo una vez?
 
-Si buscas una herramienta de IA para preparar entrevistas técnicas, céntrate en cuatro preguntas:
+Estas preguntas dicen más que «tiene IA» o «sirve para entrevistas de código».
 
-1. ¿Te hace explicar o solo responder?
-2. ¿Cuestiona los razonamientos débiles con preguntas de seguimiento?
-3. ¿Te ofrece comentarios prácticos y no elogios genéricos?
-4. ¿Puedes repetir el ciclo con suficiente frecuencia para crear un hábito?
-
-Es un filtro mucho mejor que «tiene IA» o «admite entrevistas de programación».
-
-## Categorías de herramientas importantes
+## Los principales tipos de herramientas
 
 ### 1. Generadores de preguntas
 
-Sirven para entrar en calor y superar el bloqueo de la página en blanco. Son menos realistas, porque una vez que la pregunta aparece en pantalla no hay presión real.
+Te dan preguntas sobre un tema. Están bien para calentar y cuando no sabes por dónde empezar. Pero
+no hay presión: lees la pregunta y piensas todo lo que quieras.
 
-### 2. Herramientas de ejercicios de programación
+### 2. Webs de ejercicios de programación
 
-Sirven para mejorar la velocidad de implementación, la soltura con la sintaxis y la repetición de patrones. Son menos útiles para la comunicación, la defensa de compensaciones y el ritmo de una entrevista.
+Sirven para escribir código más rápido y aprender patrones típicos. No te entrenan para explicar
+tu solución ni para defender tus decisiones.
 
-### 3. Copilotos de IA que explican respuestas
+### 3. Asistentes de IA que explican respuestas
 
-Sirven como apoyo para estudiar después de practicar. Son menos útiles si convierten el ciclo de preparación en lectura pasiva.
+Útiles después de practicar, cuando quieres entender un tema en el que fallaste. Perjudiciales si
+solo lees explicaciones y nunca respondes tú.
 
-### 4. Sistemas de entrevistas simuladas con IA
+### 4. Entrevistas simuladas con IA
 
-Son útiles cuando realmente simulan a un entrevistador: mantienen un papel coherente, adaptan la presión, hacen preguntas de seguimiento durante la sesión y generan un informe que refleja lo ocurrido.
+Útiles cuando de verdad se comportan como un entrevistador: mantienen el mismo papel toda la
+sesión, preguntan sobre lo que dijiste, controlan el tiempo y te dan un informe de esa entrevista
+en concreto.
 
 ## Dónde encaja Mentarika
 
-Mentarika se está desarrollando para la cuarta categoría.
+Mentarika es del cuarto tipo. No es un asistente de carrera general. Hace una cosa: una entrevista
+en la que el entrevistador sigue preguntando sobre tus respuestas.
 
-La idea no es ser un «asistente profesional» generalista. Es recrear la parte del proceso que la mayoría de los candidatos practica poco: mantener la agudeza mientras otra persona insiste en tus respuestas.
+Qué tiene:
 
-Eso incluye:
+- entrevistas para tu rol, tu nivel y tu stack, por texto o por voz;
+- entrevistas a partir de tu currículum o de una oferta de empleo;
+- pruebas de código que corrigen tests ocultos, separadas de la entrevista;
+- un informe con puntuaciones, citas de tus respuestas y un plan para la siguiente sesión.
 
-- entrevistas técnicas adaptadas al puesto y al nivel;
-- práctica por voz o texto;
-- evaluaciones de programación calificadas con pruebas ocultas, separadas de la conversación; y
-- un informe, puntuado con evidencias en varias dimensiones, que convierte una sesión en el plan para la siguiente.
+Mentarika es gratis en la web: [probar una entrevista](https://app.mentarika.app).
 
-Si comparas productos de preparación con IA, esa es la distinción que vale la pena tener en cuenta. La herramienta más útil no es la que más explica, sino la que cambia tu desempeño cuando la situación se vuelve incómoda.
+La mejor herramienta no es la que más explica, sino aquella después de la cual respondes mejor en
+una entrevista real.

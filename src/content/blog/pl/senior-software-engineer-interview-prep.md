@@ -1,53 +1,56 @@
 ---
-title: 'Przygotowanie do rozmowy na stanowisko starszego inżyniera oprogramowania: co się zmienia na tym poziomie'
+title: 'Przygotowanie do rozmowy na seniora: co zmienia się na tym poziomie'
 date: 2026-05-19
-summary: 'Rozmowy na stanowiska seniora to nie trudniejsze rozmowy dla juniorów. Większe znaczenie mają osąd, kompromisy i działanie w złożonych systemach.'
 locale: pl
+summary: 'Rozmowa na seniora to nie trudniejsza rozmowa na juniora. Mniej liczy się, czy rozwiązałeś zadanie, a bardziej to, jak podejmujesz decyzje.'
 ---
 
-Wielu kandydatów przygotowuje się do rozmów na stanowiska seniora, powtarzając więcej ćwiczeń z poziomu mid.
+Wiele osób przygotowuje się do rozmowy na seniora tak samo jak do rozmowy na mida, tylko z
+trudniejszymi zadaniami.
 
-To trochę pomaga, ale pomija najważniejszą zmianę. Na poziomie seniora firmy często mniej sprawdzają samą umiejętność rozwiązania problemu, a bardziej inżynierski osąd.
+To trochę pomaga, ale omija najważniejszą zmianę. Na poziomie seniora firmy mniej interesuje, czy
+dokończyłeś zadanie, a bardziej to, jak podejmujesz decyzje inżynierskie.
 
-## Co zmienia się na poziomie seniora
+## Czego słucha rekruter
 
-Osoby prowadzące rozmowę zwracają uwagę między innymi na:
+- Jak porównujesz opcje: co zyskujesz i ile za to płacisz.
+- Co robisz, gdy zadanie jest niejasne.
+- Czy umiesz uprościć zagmatwany problem.
+- Jak tłumaczysz ograniczenia: czas, pieniądze, ludzie, stare systemy.
+- Czy myślisz o produkcji: monitoringu, awariach, wdrożeniach.
 
-- sposób rozumowania o kompromisach,
-- radzenie sobie z niejednoznacznością,
-- umiejętność upraszczania złożonych problemów,
-- komunikowanie ograniczeń,
-- oraz to, czy sposób myślenia uwzględnia realia systemów produkcyjnych.
+Mocne umiejętności techniczne nadal są potrzebne. Ale mocne umiejętności bez osądu zwykle brzmią
+jak „dobry programista, ale jeszcze nie senior".
 
-Nadal potrzebujesz sprawności technicznej. Jednak sama sprawność techniczna bez osądu często sprawia wrażenie: „dobry wykonawca, ale chyba jeszcze nie senior”.
+## Częsty błąd
 
-## Częsty błąd w przygotowaniach
+Rozwiązuje się trudniejsze zadania i za mało ćwiczy tłumaczenie decyzji. Odpowiedzi są technicznie
+w porządku, ale za wąskie:
 
-Kandydaci nadmiernie skupiają się na trudniejszych zadaniach, a za mało ćwiczą wyjaśnianie decyzji.
+- nic o tym, jak to będzie działać na produkcji;
+- nic o tym, co zrobić najpierw, a co może poczekać;
+- ani słowa o tym, dlaczego ta opcja, a nie inna.
 
-W efekcie odpowiedzi są technicznie poprawne, ale zbyt wąskie:
+## Trzy pytania po każdej odpowiedzi treningowej
 
-- brakuje myślenia operacyjnego,
-- brakuje ustalania priorytetów,
-- za słabo wyjaśniono, dlaczego wybrano jedno podejście zamiast innego.
+- Czy powiedziałem na głos, co zyskuję i z czego rezygnuję?
+- Czy wspomniałem o prawdziwych ograniczeniach: obciążeniu, kosztach, zespole, terminach?
+- Czy zaufano by mi przy omawianiu awarii na produkcji?
 
-## Lepsze podejście do przygotowań
+Działają tak samo przy kodzie, system designie i pytaniach o twoje doświadczenie.
 
-Po każdej próbnej odpowiedzi zadaj sobie pytania:
+## Co powinno pokazać ćwiczenie
 
-- Czy jasno przedstawiłem kompromisy?
-- Czy uwzględniłem ograniczenia rzeczywistych systemów?
-- Czy komunikowałem się jak osoba, której można zaufać w dyskusji o środowisku produkcyjnym?
+Dobre ćwiczenie na tym poziomie pokazuje:
 
-Ta perspektywa ma znaczenie w rozmowach programistycznych, projektowaniu systemów i rozmowach behawioralnych.
+- gdzie wciąż myślisz tylko o kodzie przed sobą;
+- gdzie pomijasz stronę biznesową albo utrzymanie;
+- gdzie brzmisz pewnie, ale tego nie przemyślałeś;
+- gdzie sposób, w jaki mówisz, nie pasuje do twojego prawdziwego doświadczenia.
 
-## Co powinna ujawniać realistyczna próba
+Dlatego ćwiczenie potrzebuje pytań pogłębiających, a nie tylko listy pytań. Uprzejme narzędzie,
+które przyjmuje każdą odpowiedź, da ci poczucie gotowości – i pozwoli oblać prawdziwą rozmowę.
 
-Dobre ćwiczenia na tym poziomie powinny pokazywać:
-
-- w których miejscach nadal odpowiadasz zbyt taktycznie,
-- gdzie pomijasz kontekst biznesowy lub operacyjny,
-- gdzie brzmisz stanowczo, ale nie wykazujesz się namysłem,
-- oraz gdzie komunikacja nie odzwierciedla Twojego rzeczywistego doświadczenia.
-
-Między innymi dlatego uważamy, że próbne rozmowy wymagają pytań podważających, a nie samego generowania pytań. Na poziomie seniora uprzejme narzędzie, które akceptuje każdą odpowiedź, może utwierdzić Cię w słabościach tuż przed rozmową na miejscu.
+W Mentarice dla każdej roli możesz wybrać poziom senior. Rekruter oczekuje wtedy większej głębi i
+dopytuje, dopóki jej nie dostanie, a raport porównuje każdą odpowiedź z poprzeczką tego poziomu.
+[Wypróbuj za darmo](https://app.mentarika.app).

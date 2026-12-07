@@ -1,101 +1,78 @@
 ---
-title: "AI skills practice for developers, QA engineers and business consultants"
+title: 'Interview practice beyond coding: QA, DevOps, analysts and product managers'
 date: 2026-10-28
 locale: en
-summary: "Build a repeatable AI tutor practice routine with realistic software, testing and business scenarios, clear assessment criteria and evidence-based reflection."
+summary: 'What each of six roles is asked in interviews, one practice scenario per role and a 20-minute routine that works for all of them.'
 ---
 
-Knowing a subject and explaining a decision under pressure are different skills. An AI tutor
-can give you a place to rehearse that second skill: clarify a problem, defend a choice and
-respond when the constraints change. The most useful practice starts with a realistic task
-and ends with a specific change to your next attempt.
+Most interview advice is written for software engineers. But QA engineers, DevOps engineers,
+analysts and product managers go through the same kind of interview: a question, then a follow-up
+on what you said, then another one when your answer gets vague.
 
-This guide describes a reusable routine for software developers, QA engineers and financial
-or business consultants. Use fictional inputs and treat generated feedback as a starting point
-for review, not a professional qualification or a hiring verdict.
+This guide gives you one practice scenario per role and a short routine that works for any of
+them. Use made-up data. Never paste real company or customer information into practice.
 
-## What should an AI skills assessment measure?
+## The routine: 20 minutes
 
-A practice score is useful only if you can explain what produced it. Before starting, choose
-three criteria: accuracy, reasoning and communication. Ask the tutor to connect each comment
-to something you actually said, distinguish missing evidence from incorrect reasoning, and
-identify one action you can practice next.
+1. **2 minutes:** pick one scenario and say what a good answer must contain.
+2. **10 minutes:** answer out loud. Say your assumptions. Let someone, or an AI interviewer, ask
+   follow-ups.
+3. **5 minutes:** compare the feedback with what you actually said.
+4. **3 minutes:** rewrite one weak answer and choose the next scenario.
 
-Keep the task narrow enough to finish. “Assess my business knowledge” is too broad. “Ask me
-to explain why a profitable company can still run out of cash” creates a concrete discussion.
-For technical interviews, [thinking aloud](/blog/thinking-out-loud-in-coding-interviews) helps
-make assumptions and trade-offs visible to an evaluator.
+Run the same scenario twice and change one condition the second time, so you have to think again
+instead of repeating yourself.
 
-## Choose a scenario for your profession
+## Software engineer: a design that changes under you
 
-### Developer: explain a design under changing constraints
+An order API receives duplicate requests when the network retries. How do you stop duplicate
+orders? Where do you store the idempotency key? What happens if the server crashes between saving
+the order and answering?
 
-Imagine an order API receives duplicate requests during a network retry. Explain how you
-would prevent duplicate orders, where you would store an idempotency key, and what happens
-if a process crashes between a database write and its response.
-
-Ask the tutor to challenge one assumption at a time. Then change the load or availability
-requirement and revisit your choice. Review correctness, failure handling and the reasons for
-your trade-offs. If architecture is your main gap, use the companion guide to
+Then raise the load or add a requirement and check whether your answer still holds. More:
 [practicing system design alone](/blog/how-to-practice-system-design-alone).
 
-### QA engineer: turn a symptom into testable hypotheses
+## QA engineer: from a symptom to tests
 
-Use a checkout flow where payment succeeds but the order remains pending. Describe the
-highest-risk cases, the evidence you would collect, and a minimal reproducible bug report.
-Separate severity from priority and explain which check you would run first before release.
+The payment succeeds, but the order stays "pending". Name the riskiest cases, what evidence you
+would collect and a short bug report. Say which check you would run first before release. The
+full scenario is in the [30-minute QA plan](/blog/qa-interview-practice-plan).
 
-A good answer makes expected outcomes observable. Rather than “test retries,” say “send the
-same payment notification twice and verify that it creates one order transition.” Review test
-coverage, investigation quality and communication. The
-[30-minute QA practice plan](/blog/qa-interview-practice-plan) develops this scenario further.
+## DevOps engineer: a deploy that broke production
 
-### Financial and business consultant: separate profit, cash and assumptions
+After a release, error rates double, and the previous version is three deploys back. What do you
+check first: the deploy log, the metrics, the config diff? When do you roll back instead of
+fixing forward? What do you change in the pipeline so it doesn't happen again?
 
-A fictional services company reports rising revenue but struggles to pay suppliers. Ask which
-facts you need before proposing a solution: collection delays, payment terms, fixed costs,
-seasonality and cash reserves. Explain how changing an assumption affects your recommendation.
+A good answer separates stopping the damage from finding the cause.
 
-Practice a second round on operations: choose a KPI for an invoice-approval process, define
-its numerator and denominator, and explain a behavior the metric might accidentally encourage.
-Assess the clarity of your assumptions, arithmetic, business judgment and implementation plan.
-These are learning exercises using invented data, not advice for a real financial decision.
+## Business analyst: a vague request
 
-### Business translator: preserve meaning before polishing language
+A manager asks for "a report on late invoices". Which questions do you ask before writing
+anything? Who uses the report, what counts as "late", what decision will it support? Then write
+one user story with acceptance criteria someone could test.
 
-Create a short fictional payment clause with an amount, a deadline and a conditional obligation.
-Translate it into your target language, then explain the terminology you chose. Ask the tutor
-to compare the source and translation for omitted conditions, changed amounts or ambiguous dates.
+## Data analyst: a metric that moved
 
-Keep a small glossary across attempts. When a phrase has several plausible meanings, name the
-ambiguity and the clarification you would request. A fluent sentence alone is not evidence that
-a contract or financial report retained its original meaning.
+Weekly sign-ups fell 15%. Before explaining why, check that the drop is real: did tracking
+change, is it one platform or all of them, is the week comparable? Then say which cuts of the
+data you would look at and which SQL query you would write first.
 
-## Run a 20-minute practice loop
+## Product manager: choosing what to build
 
-1. Spend two minutes choosing one scenario and three assessment criteria.
-2. Spend ten minutes answering questions and handling follow-ups. State assumptions explicitly.
-3. Spend five minutes reviewing feedback against your actual answers. Ask for supporting examples.
-4. Spend three minutes rewriting one weak answer and choosing the next rehearsal task.
+You have three requests: a feature the biggest customer wants, a fix for a bug that annoys many
+users and an idea that might grow sign-ups. Pick one and defend it. Say what metric would tell you
+it worked and what you would deliberately not build.
 
-Repeat the same scenario once before moving on. Change a constraint on the second attempt so
-that improvement requires reasoning rather than memorizing an answer. Track concrete changes,
-such as identifying a missing assumption or producing a reproducible test case, instead of
-comparing scores from unrelated scenarios.
+## Check the feedback, not just the score
 
-## Keep human review in the loop
+A score without evidence teaches you nothing. Good feedback points at a specific sentence you
+said and explains what was missing. AI feedback can also be wrong, so check facts and numbers
+yourself, and ask a colleague to listen to one attempt now and then.
 
-AI feedback can overlook a valid alternative or accept an incorrect calculation. Check important
-claims against source material, recalculate numbers, and ask a knowledgeable colleague to review
-an occasional attempt. Never paste client records, private code or confidential contracts into
-a practice prompt. Synthetic examples are enough to rehearse the reasoning.
+## Practice it in Mentarika
 
-## Try a focused practice session
-
-[Try Mentarika](/#waitlist) and choose an available practice mode. Developer
-practice includes technical interviews and separate coding assessments. QA and financial/business
-consulting modes provide interview and report practice when enabled for your pilot; they do not
-turn the developer coding exercises into business or QA courses.
-
-Start with one scenario from this guide. Explain your decision, examine the feedback, and repeat
-one answer with better evidence. That small loop gives your next practice session a clear purpose.
+Mentarika runs interviews for all six roles: software engineer (frontend, backend, algorithms),
+QA, DevOps, business analyst, data analyst and product manager, at junior, middle or senior level.
+The interviewer asks follow-ups on your answers, and the report quotes them.
+[Start free](https://app.mentarika.app).

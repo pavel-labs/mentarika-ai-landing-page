@@ -1,54 +1,52 @@
 ---
-title: 'Systemdesign- und Coding-Interviews: Warum du dich unterschiedlich vorbereiten solltest'
+title: 'System-Design- vs. Coding-Interviews: Warum du dich unterschiedlich vorbereiten solltest'
 date: 2026-05-19
 locale: de
-summary: 'Kandidaten verwenden oft für beide Interviewarten denselben Vorbereitungsstil. Meist bleibt dadurch eine davon untertrainiert.'
+summary: 'Viele bereiten sich auf beide gleich vor. Meist bleibt dadurch eines von beiden zu wenig geübt.'
 ---
 
-Coding- und Systemdesign-Interviews wirken beide technisch, decken aber sehr unterschiedliche
+Coding-Interviews und System-Design-Interviews sind beide technisch, decken aber unterschiedliche
 Schwächen auf.
 
-Bei Coding-Interviews fallen meist Lücken in der Umsetzung, schwache Mustererkennung und
-nachlässiger Umgang mit Randfällen auf. Bei Systemdesign-Interviews sind es oft vage
-Überlegungen, unklare Anforderungen und oberflächliche Abwägungen.
+Ein Coding-Interview findet Fehler im Code, langsames Erkennen typischer Muster und vergessene
+Randfälle. Ein System-Design-Interview findet unscharfes Denken, unklare Anforderungen und
+oberflächliche Abwägungen.
 
-Wenn du beide mit derselben Methode übst, trainierst du meist eine Seite zu wenig.
+Wer sich auf beide gleich vorbereitet, vernachlässigt meist eines.
 
-## Was Coding-Interviews belohnen
+## Was im Coding-Interview zählt
 
-- Geschwindigkeit,
-- Korrektheit,
-- sorgfältige Prüfung von Randfällen,
-- und klare Überlegungen in einer eng getakteten Schleife.
+- Tempo.
+- Korrekter Code.
+- Randfälle jedes Mal prüfen.
+- Klare Erklärungen beim Schreiben.
 
-Am besten hilft dabei eine hohe Zahl an Übungen mit anschließender Auswertung.
+Was am meisten hilft: viele kurze Übungseinheiten, nach jeder ein Blick auf die Fehler.
 
-## Was Systemdesign-Interviews belohnen
+## Was im System-Design-Interview zählt
 
-- den Umfang im Griff behalten,
-- Annahmen ausdrücklich benennen,
-- Priorisieren,
-- und Abwägungen im Gespräch verteidigen.
+- Die Aufgabe auf eine machbare Größe begrenzen.
+- Annahmen laut aussprechen.
+- Entscheiden, was zuerst wichtig ist.
+- Die eigene Wahl im Gespräch verteidigen.
 
-Am besten helfen Simulationen mit kritischen Rückfragen.
+Was am meisten hilft: längere Sitzungen mit jemandem, der immer wieder nachfragt.
 
 ## Warum das wichtig ist
 
-Ein Kandidat kann in einem Format stark und im anderen unsicher sein.
+Du kannst in einem stark und im anderen schwach sein.
 
-Du kannst soliden Code schreiben und dennoch bei einem Systemdesign-Interview schwach wirken,
-weil deine Antworten auf der Ebene von Schlagwörtern bleiben. Umgekehrt kannst du gut über
-Architektur sprechen und bei der Umsetzung ins Straucheln geraten, sobald du programmieren
-sollst.
+Du kannst guten Code schreiben und trotzdem im Design-Interview scheitern, weil deine Antworten
+nie über Schlagworte hinauskommen. Oder gut über Architektur reden und stolpern, sobald du den
+Code schreiben sollst.
 
-Deshalb sollte die Interviewvorbereitung die beiden Übungsschleifen bewusst trennen.
+## Ein besserer Plan
 
-## Wie ein besserer Vorbereitungsplan aussieht
+- Coding oft und in kurzen Einheiten üben.
+- System Design in längeren Sitzungen mit Fragen üben.
+- Beides getrennt auswerten.
+- Für beides eine eigene Fehlerliste führen.
 
-- Coding mit kurzen, häufigen Übungen trainieren.
-- Systemdesign in längeren Sitzungen mit kritischen Rückfragen üben.
-- Beide Bereiche getrennt auswerten.
-- Unterschiedliche Fehlermuster festhalten.
-
-Mentarika basiert auf diesem Gedanken: unterschiedliche Runden, unterschiedlicher Druck,
-dasselbe Ziel. Nicht einfach mehr Übung, sondern besser zugeschnittene Übung.
+Mentarika trennt das bewusst. Das Interview ist ein Gespräch mit Nachfragen, und System Design ist
+eines seiner Themen. Coding ist eine eigene Aufgabe: Du schreibst Code im Editor, und versteckte
+Tests prüfen ihn. [Beides kostenlos ausprobieren](https://app.mentarika.app).

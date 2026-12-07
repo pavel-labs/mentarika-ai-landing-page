@@ -1,103 +1,124 @@
 ---
-title: 'Rynek przygotowań do rozmów technicznych w 2026 roku: co się zmieniło i jak się przygotowywać'
+title: 'Przygotowanie do rozmów technicznych w 2026 roku: co się zmieniło i jak się teraz przygotować'
 date: 2026-09-28
-summary: 'Mniej miejsc na poziomie entry-level, AI w każdym procesie, wzrost liczby oszustw podczas testów i firmy wybierające między rozmowami na miejscu a rozmowami z dozwolonym AI. Analiza rynku oparta na źródłach i tego, co obecnie jest premiowane.'
 locale: pl
+summary: 'Mniej stanowisk dla juniorów, AI w każdej pracy, więcej ściągania na zdalnych testach i pracodawcy reagujący na dwa przeciwne sposoby. Przegląd ze źródłami tego, co dziś nagradzają rozmowy.'
 ---
 
-Przygotowanie do rozmów technicznych było kiedyś stabilną kategorią: baza zadań, książka i kilka próbnych rozmów ze znajomymi. W ciągu ostatnich dwóch lat niemal wszystkie jej elementy zmieniły się jednocześnie. Kandydaci rywalizują o mniejszą liczbę stanowisk dla początkujących, narzędzia AI są częścią pracy każdego programisty, oszustwa podczas zdalnych testów stały się mierzalnym problemem, a pracodawcy reagują w dwóch przeciwnych kierunkach.
+Kiedyś przygotowanie do rozmów było proste: zbiór zadań, książka, kilka próbnych rozmów ze
+znajomymi. W ciągu ostatnich dwóch lat prawie wszystko zmieniło się naraz. Stanowisk dla juniorów
+jest mniej, każdy programista używa narzędzi AI, ściąganie na zdalnych testach stało się mierzalne,
+a pracodawcy reagują na dwa przeciwne sposoby.
 
-W tym artykule łączymy te wątki, korzystając z publicznie dostępnych źródeł. Jeśli dane pochodzą od firmy sprzedającej produkt w tej branży, informujemy o tym — również wtedy, gdy chodzi o nas.
+Ten artykuł zbiera publiczne źródła. Jeśli liczba pochodzi od firmy, która coś w tej branży
+sprzedaje, piszemy o tym – także wtedy, gdy tą firmą jesteśmy my.
 
-## Jak duży jest rynek? Nie ma zgody
+## Jak duży jest rynek? Nikt się nie zgadza
 
-Firmy badawcze podają szacunkowe wartości rynku „platform do próbnych rozmów”, ale liczby się nie pokrywają:
+Firmy badawcze publikują liczby dla „platform do próbnych rozmów" i one do siebie nie pasują:
 
-- Według jednego szacunku rynek **usług** próbnych rozmów osiągnie około [1,02 mld USD w 2026 r.](https://www.businessresearchinsights.com/market-reports/mock-interview-service-market-113771).
-- Inny szacunek określa wartość rynku **platform** do próbnych rozmów na [1,36 mld USD w 2025 r., przy rocznym wzroście około 12,6%](https://www.verifiedmarketreports.com/product/mock-interview-platforms-market/).
-- Trzeci wycenia tę samą kategorię na [1,8 mld USD w 2026 r., przy rocznym wzroście około 14,6%](https://markwideresearch.com/mock-interview-platforms-market).
+- około [1,02 mld USD w 2026 roku](https://www.businessresearchinsights.com/market-reports/mock-interview-service-market-113771)
+  dla usług próbnych rozmów;
+- [1,36 mld USD w 2025 roku, ze wzrostem około 12,6% rocznie](https://www.verifiedmarketreports.com/product/mock-interview-platforms-market/);
+- [1,8 mld USD w 2026 roku, ze wzrostem około 14,6% rocznie](https://markwideresearch.com/mock-interview-platforms-market).
 
-Wartości dla zbliżonego roku różnią się niemal dwukrotnie, co wynika głównie z odmiennych definicji — uwzględniania coachingu prowadzonego przez ludzi, dodatków do portali pracy lub ogólnego oprogramowania rekrutacyjnego. Przydatny wniosek dotyczy kierunku, co do którego wszystkie raporty są zgodne: rynek rośnie w tempie dwucyfrowym, napędzany rekrutacją zdalną i narzędziami AI do ćwiczeń. Do każdej pojedynczej wartości, również tych przytoczonych powyżej, należy podchodzić ostrożnie.
+Liczby różnią się prawie dwukrotnie, bo każda firma liczy co innego. Zgadzają się tylko co do
+kierunku: wzrost powyżej 10% rocznie, napędzany zdalną rekrutacją i narzędziami AI do ćwiczeń.
 
-## Czynnik 1: mniej miejsc dla początkujących i większa konkurencja
+## 1. Mniej stanowisk dla juniorów i większa konkurencja o każde
 
-Największa zmiana dotyczy początku kariery zawodowej. Raport SignalFire [State of Tech Talent (maj 2025)](https://www.signalfire.com/blog/signalfire-state-of-talent-report-2025) wskazuje, że nowi absolwenci stanowili zaledwie **7% zatrudnionych w dużych firmach technologicznych**, a liczba nowo zatrudnionych absolwentów była **o 25% mniejsza niż w 2023 r. i o ponad 50% mniejsza niż w 2019 r.** W startupach nowi absolwenci stanowili mniej niż 6% zatrudnionych.
+[Raport SignalFire State of Tech Talent (maj 2025)](https://www.signalfire.com/blog/signalfire-state-of-talent-report-2025)
+pokazał, że absolwenci stanowili tylko **7% zatrudnionych w dużych firmach technologicznych**.
+Zatrudnianie absolwentów **spadło o 25% względem 2023 roku i o ponad 50% względem 2019**. W
+startupach absolwenci stanowili mniej niż 6% zatrudnionych.
 
-Dla kandydatów oznacza to, że każda rozmowa ma większe znaczenie, a poprzeczka na stanowisku juniora przypomina dawną poprzeczkę na poziomie mid. W przygotowaniach oznacza to, że „widziałem już to pytanie” nie jest przewagą — widzieli je wszyscy.
+Każda rozmowa waży więc więcej, a poprzeczka dla juniora wygląda jak dawna poprzeczka dla middle'a.
+„Już widziałem to pytanie" przestało wyróżniać – widzieli je wszyscy.
 
-## Czynnik 2: programiści stale korzystają z AI, ale nie ufają jej w pełni
+## 2. Programiści ciągle używają AI i nie do końca jej ufają
 
-Z [ankiety Stack Overflow Developer Survey 2025](https://survey.stackoverflow.co/2025/ai) wynika, że **84% programistów korzysta z narzędzi AI lub planuje z nich korzystać**, wobec 76% rok wcześniej. Zaufanie zmieniło kierunek: więcej respondentów **nie ufa poprawności odpowiedzi AI (46%) niż jej ufa (33%)**, jak podaje
-[podsumowanie wyników Stack Overflow](https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/).
+W [ankiecie Stack Overflow 2025](https://survey.stackoverflow.co/2025/ai) **84% programistów
+używa narzędzi AI albo planuje**, rok wcześniej 76%. Zaufanie poszło w drugą stronę: więcej osób
+**nie ufa dokładności AI (46%), niż jej ufa (33%)**, według
+[podsumowania Stack Overflow](https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/).
 
-Połączenie częstego używania z niskim zaufaniem to właśnie to, co próbują dziś mierzyć osoby prowadzące rozmowy. Wygenerowanie kodu jest łatwe. Trudniej ocenić jego poprawność, wyjaśnić, dlaczego działa, i wychwycić przypadek pominięty przez narzędzie.
+Właśnie to rekruterzy próbują teraz sprawdzić. Zdobyć kod jest łatwo. Wiedzieć, czy jest dobry,
+wyjaśnić dlaczego i zauważyć, co narzędzie przeoczyło – już nie.
 
-## Czynnik 3: problem uczciwości podczas zdalnych testów
+## 3. Ściąganie na zdalnych testach
 
-Dwie firmy sprzedające produkty do oceny i wykrywania oszustw opublikowały dane na ten temat. Obie mają interes komercyjny w tym, by problem był postrzegany jako poważny, więc należy traktować te dane jako sygnały, a nie wyniki spisu powszechnego. Wskazują jednak ten sam kierunek.
+Dwie firmy sprzedające testy i systemy wykrywania opublikowały liczby. Obu opłaca się, żeby problem
+wyglądał na duży, więc traktuj je jako sygnał, a nie dokładne zliczenie. Wskazują ten sam kierunek:
 
-- CodeSignal
-  [poinformował w lutym 2026 r.](https://codesignal.com/newsroom/press-releases/codesignal-detection-systems-identify-and-stop-record-high-cheating-attempts-as-assessment-fraud-more-than-doubled-in-2025/),
-  że odsetek prób oszustw i nadużyć w **nadzorowanych testach wzrósł z 16% w 2024 r.
-  do 35% w 2025 r.**, a w **testach dla początkujących — z 15% do 40%**. Stwierdził też,
-  że wzrost wyników w testach bez nadzoru był ponad czterokrotnie większy niż w testach
-  nadzorowanych.
-- Fabric, platforma do rozmów kwalifikacyjnych z AI,
-  [przeanalizowała 19 368 rozmów od lipca 2025 r. do stycznia 2026 r.](https://fabrichq.ai/blogs/state-of-ai-interview-cheating-in-2026-insights-from-19-368-interviews)
-  i oznaczyła **38,5% kandydatów** jako osoby, które mogły oszukiwać; odsetek był wyższy
-  w rolach technicznych niż w sprzedaży. Definicja ma charakter probabilistyczny
-  (prawdopodobieństwo modelu przekraczające 40%), co warto uwzględnić przy porównywaniu
-  z innymi danymi.
+- CodeSignal [podał w lutym 2026 roku](https://codesignal.com/newsroom/press-releases/codesignal-detection-systems-identify-and-stop-record-high-cheating-attempts-as-assessment-fraud-more-than-doubled-in-2025/),
+  że odsetek prób ściągania na **nadzorowanych testach wzrósł z 16% w 2024 do 35% w 2025 roku**, a
+  na **testach dla początkujących z 15% do 40%**.
+- Fabric, platforma rozmów z AI, [przeanalizowała 19 368 rozmów](https://fabrichq.ai/blogs/state-of-ai-interview-cheating-in-2026-insights-from-19-368-interviews)
+  od lipca 2025 do stycznia 2026 i oznaczyła **38,5% kandydatów**. Metoda to szacunek modelu, o
+  czym warto pamiętać przy porównaniach z innymi liczbami.
 
-Niezależnie od dokładnej skali zjawiska wpływ na rekrutację jest rzeczywisty: sam wynik zdalnego testu programistycznego niesie dziś mniej informacji niż trzy lata temu.
+Jakikolwiek jest dokładny odsetek, sam zdalny wynik z kodowania mówi dziś pracodawcy mniej niż trzy
+lata temu.
 
-## Czynnik 4: pracodawcy zmierzają w dwóch kierunkach
+## 4. Pracodawcy idą w dwie przeciwne strony
 
-Firmy reagują na utratę wiarygodnych informacji na dwa sposoby, które wydają się sprzeczne, ale służą temu samemu celowi — sprawdzeniu, jak naprawdę myśli kandydat.
+**Z powrotem do biura.** [Computerworld pisał w sierpniu 2025 roku](https://www.computerworld.com/article/4044734/to-counter-ai-cheating-companies-bring-back-in-person-job-interviews.html),
+że Google, Cisco i McKinsey przywróciły rozmowy na miejscu dla części kandydatów z powodu ściągania
+z pomocą AI.
 
-**Powrót do rozmów na miejscu.**
-[Computerworld poinformował w sierpniu 2025 r.](https://www.computerworld.com/article/4044734/to-counter-ai-cheating-companies-bring-back-in-person-job-interviews.html),
-że Google, Cisco i McKinsey & Co. przywróciły rozmowy kwalifikacyjne na miejscu dla części kandydatów, wskazując na oszustwa wspomagane przez AI.
+**AI dozwolona, ocenia się człowieka.** W czerwcu 2025 roku Canva
+[ogłosiła, że oczekuje od kandydatów korzystania z AI](https://www.canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews/)
+na rozmowach inżynierskich, z trudniejszymi i mniej jednoznacznymi zadaniami. Meta dodała rundę
+kodowania z AI; poradniki takie jak [Hello Interview](https://www.hellointerview.com/blog/meta-ai-enabled-coding)
+piszą, że ocenia się tam rozwiązywanie problemów, jakość kodu, weryfikację i komunikację.
 
-**Dopuszczenie AI i ocena człowieka.** W czerwcu 2025 r. Canva
-[ogłosiła, że oczekuje od kandydatów korzystania z narzędzi AI](https://www.canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews/)
-w rozmowach inżynierskich i odpowiednio wprowadza trudniejsze, bardziej niejednoznaczne zadania. Meta wprowadziła również rundę programistyczną z AI obok tradycyjnej; poradniki, takie jak [Hello Interview](https://www.hellointerview.com/blog/meta-ai-enabled-coding), opisują jej zakres jako rozwiązywanie problemów, jakość kodu, weryfikację i komunikację.
+Obie drogi prowadzą w to samo miejsce: mniej wagi ma „czy sam podasz poprawną odpowiedź", a więcej
+**umiejętność wyjaśnienia, obrony i sprawdzenia swojej pracy, gdy ktoś dopytuje**.
 
-Oba podejścia przesuwają akcent z pytania „czy potrafisz samodzielnie podać poprawną odpowiedź?” na **wyjaśnianie, uzasadnianie i weryfikowanie swojej pracy podczas odpowiadania na pytania uzupełniające.**
+## Czego naprawdę uczą narzędzia do przygotowań
 
-## Co naprawdę ćwiczą dostępne narzędzia
+| Rodzaj                            | Dobrze ćwiczy                    | Pomija                                       |
+| --------------------------------- | -------------------------------- | -------------------------------------------- |
+| Zbiory zadań i kursy              | Wzorce, algorytmy                | Mówienie na głos, dopytywanie, presję czasu  |
+| Próbne rozmowy z ludźmi           | Realizm, ludzką ocenę            | Dostępność, powtarzanie                      |
+| Zwykły czat AI                    | Wyjaśnienia, szybkie ćwiczenia   | Strukturę, zegar, dopytywanie o _twoją_ odpowiedź |
+| Symulatory rozmów z AI            | Powtarzanie, strukturę, feedback | Jakość bywa różna: sprawdź, jak powstaje feedback |
+| „Asystenci" na żywej rozmowie     | Nic twojego                      | Podpowiadają odpowiedzi na prawdziwej rozmowie |
 
-Produkty do przygotowań dzielą się na kilka kategorii. Żadna nie jest zła — każda rozwija inny element rozmowy.
+Ostatni wiersz trzeba powiedzieć wprost. Narzędzia, które słuchają rozmowy na żywo i podpowiadają
+odpowiedzi, są sprzedawane otwarcie. To je mają wyłapywać rozmowy na miejscu i systemy wykrywania,
+a nie uczą niczego, co zostanie, gdy podpowiedzi znikną. Więcej porównań:
+[próbna rozmowa z AI czy LeetCode](/pl/blog/ai-mock-interview-vs-leetcode/) oraz
+[koledzy czy AI](/pl/blog/peer-mock-interviews-vs-ai/).
 
-| Kategoria | Co dobrze ćwiczy | Czego nie obejmuje |
-| ----------------------------------- | ------------------------------------------- | ----------------------------------------------------- |
-| Bazy zadań i kursy | Rozpoznawanie wzorców, swobodę w algorytmach | Wyjaśniania na głos, pytań uzupełniających, presji czasu |
-| Próbne rozmowy z innymi kandydatami i płatne rozmowy z trenerami | Realizm, ludzką ocenę, niuanse zachowań | Dostępność, powtarzalność, stały poziom trudności |
-| Czat AI ogólnego przeznaczenia | Wyjaśnienia na żądanie, szybkie ćwiczenia | Strukturę, limit czasu, pytania do _Twojej_ odpowiedzi |
-| Narzędzia do próbnych rozmów z AI | Powtarzalność, strukturę, informację zwrotną po sesji | Zróżnicowaną jakość — sprawdź, jak powstają uwagi |
-| Asystenci rozmów „na żywo” | Niczego, co rozwija Twoje własne umiejętności | Podpowiadają odpowiedzi w trakcie prawdziwej rozmowy — szczegóły poniżej |
+## Jeśli się przygotowujesz
 
-Ostatnią kategorię trzeba nazwać wprost. Narzędzia, które słuchają prawdziwej rozmowy i podpowiadają odpowiedzi, są otwarcie reklamowane, a przytoczone dane sugerują, że są używane. To właśnie przed nimi mają chronić rozmowy na miejscu i systemy wykrywania, a umiejętności nabyte z ich pomocą nie przetrwają chwili, w której zabraknie podpowiedzi. Różnice między formatami ćwiczeń opisaliśmy szerzej w artykułach [Próbna rozmowa z AI a LeetCode](/blog/ai-mock-interview-vs-leetcode/) oraz [Próbne rozmowy z innymi kandydatami a rozmowy z AI](/blog/peer-mock-interviews-vs-ai/).
+1. **Ćwicz wyjaśnianie, nie tylko rozwiązywanie.** Jasne opowiedzenie o swoim rozumowaniu i
+   kompromisach to dziś rzadka umiejętność. Zobacz [jak myśleć na głos na rozmowie z kodowania](/pl/blog/thinking-out-loud-in-coding-interviews/).
+2. **Ćwicz odpowiadanie na pytania.** Przygotowanie oparte na rozpoznawaniu rozsypuje się przy
+   dopytaniu.
+3. **Sprawdzaj własny kod.** Z AI czy bez – wyróżnia się ten, kto testuje, wyłapuje przypadki
+   brzegowe i mówi, co sprawdził.
+4. **Ćwicz uczciwie.** Wynik zdobyty z cudzą pomocą mierzy tę pomoc.
 
-## Co to oznacza dla osób przygotowujących się do rozmowy
+## Jeśli zatrudniasz lub rozwijasz inżynierów
 
-1. **Ćwicz wyjaśnianie, nie tylko rozwiązywanie.** Najcenniejsza i najrzadsza umiejętność to jasne przedstawienie toku rozumowania, wraz z kompromisami — zobacz artykuł [Myślenie na głos podczas rozmów programistycznych](/blog/thinking-out-loud-in-coding-interviews/).
-2. **Ćwicz odpowiadanie na pytania.** Przy pytaniach uzupełniających rozpadają się przygotowania oparte na samym rozpoznawaniu wzorców. Potrzebujesz osoby lub narzędzia, które zapyta „dlaczego?” w odniesieniu do Twojej odpowiedzi.
-3. **Weryfikuj własny kod.** Niezależnie od tego, czy rozmowa zabrania korzystania z AI, czy go wymaga, wyróżnia się kandydat, który testuje kod, wykrywa przypadki brzegowe i mówi, co sprawdził.
-4. **Ćwicz uczciwie.** Wynik uzyskany dzięki zewnętrznej pomocy mierzy tę pomoc. Używaj narzędzia, by odkryć, gdzie masz trudności, a nie by je ukryć.
+- **Brakuje dziś spójności.** Pierwsza runda z tymi samymi pytaniami, tą samą skalą i dowodami za
+  każdą oceną jest warta więcej niż trudniejsza łamigłówka. Zobacz nasz
+  [artykuł dla zespołów inżynierskich](/pl/blog/ai-interview-practice-for-engineering-teams/).
+- **Oddziel rozmowę od kodu.** Mierzą co innego.
+- **Zdecyduj, co mierzysz.** Pracę z AI albo podstawy bez niej. Jedno i drugie jest w porządku;
+  brak jasności – nie.
 
-## Co to oznacza dla osób zatrudniających i rozwijających inżynierów
+## Gdzie pasuje Mentarika
 
-- **Spójność jest dziś zasobem deficytowym.** Gdy wyniki są mniej wiarygodne, ustrukturyzowana pierwsza runda — te same pytania, te same kryteria, dowody uzasadniające każdą ocenę — jest cenniejsza niż trudniejsza łamigłówka. Nasz [artykuł dla zespołów inżynierskich](/blog/ai-interview-practice-for-engineering-teams/) opisuje, jak ją zorganizować.
-- **Rozdziel rozmowę od kodu.** Dyskusja o projekcie i oceniane zadanie programistyczne mierzą różne umiejętności; ich połączenie utrudnia ustalenie, która z nich zawodzi.
-- **Zdecyduj, co mierzysz.** Niektóre zespoły celowo sprawdzają pracę wspomaganą przez AI. Inne chcą oceniać podstawowe umiejętności bez takiej pomocy. Oba podejścia można uzasadnić; brak jasności — nie.
-
-## Jaką rolę pełni Mentarika
-
-Mentarika koncentruje się na umiejętnościach, które obecnie premiuje rynek: ustrukturyzowanej rozmowie technicznej dopasowanej do roli i stosu technologicznego, pytaniach uzupełniających opartych na Twoich odpowiedziach, zadaniach programistycznych ocenianych ukrytymi testami i oddzielonych od rozmowy oraz raporcie, którego oceny wynikają z dowodów w Twoich wypowiedziach. Opcjonalny tryb Realistic zaprojektowano jako narzędzie do nauki, a nie kontroli: oznacza miejsca, w których utknąłeś, i pokazuje, ile byłaby warta sesja bez zewnętrznej pomocy.
-
-Dla zespołów [Mentarika dla zespołów](/enterprise/) udostępnia rozmowy firmowe, zadania dla kandydatów wymagające zgody oraz raport zespołowy oparty na zestawieniach zbiorczych, a nie transkrypcjach. Szczegóły uruchomienia Mentariki znajdują się na [stronie głównej](/#waitlist).
+Mentarika ćwiczy to, co ten rynek dziś nagradza: uporządkowaną rozmowę dla twojej roli i stacku z
+dopytywaniem o twoje odpowiedzi, zadania z kodowania oceniane ukrytymi testami i oddzielone od
+rozmowy oraz raport, którego oceny są powiązane z tym, co powiedziałeś. Jest darmowa w
+przeglądarce: [zacznij pierwszą rozmowę](https://app.mentarika.app).
 
 ---
 
-_Źródła są podlinkowane w tekście. Dane o wielkości rynku pochodzą z komercyjnych publikacji badawczych, które podają rozbieżne wartości; dane o oszustwach — od dostawców produktów do oceny i ich wykrywania. Mentarika sprzedaje narzędzia do ćwiczenia rozmów, dlatego również ten artykuł warto czytać z tą świadomością._
+_Źródła są podlinkowane w tekście. Wielkości rynku pochodzą od komercyjnych firm badawczych i się
+różnią; dane o ściąganiu pochodzą od firm sprzedających testy i systemy wykrywania. Mentarika
+sprzedaje trening rozmów – czytaj także z tą świadomością._

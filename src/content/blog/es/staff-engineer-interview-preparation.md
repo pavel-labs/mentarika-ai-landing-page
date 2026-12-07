@@ -1,55 +1,60 @@
 ---
-title: 'Preparación para entrevistas de ingeniero staff'
+title: 'Cómo preparar una entrevista para staff engineer'
 date: 2026-05-19
-summary: 'Las entrevistas para puestos de ingeniero staff evalúan el impacto, la arquitectura, la influencia y la claridad ante la ambigüedad. Prepararse para ellas como si fueran una prueba de programación suele ser un error de categoría.'
 locale: es
+summary: 'Las entrevistas staff comprueban cómo influyes en sistemas y decisiones más allá de tus propias tareas. Prepararlas como un test de código suele errar el tiro.'
 ---
 
-Las entrevistas para puestos de ingeniero staff no se centran principalmente en comprobar si todavía sabes programar.
+Una entrevista staff no trata sobre todo de si todavía sabes programar.
 
-Por supuesto, necesitas profundidad técnica. Pero la pregunta de fondo es si trabajas al nivel de los sistemas, las organizaciones y las decisiones que van más allá de tu propia lista de tareas.
+Necesitas profundidad técnica. Pero la pregunta de fondo es si tu trabajo cambia algo más que tu
+propia lista de tareas: sistemas, equipos, decisiones sobre las que otros construyen.
 
-## Qué suelen evaluar los paneles
+## Qué buscan los entrevistadores
 
-En las entrevistas para puestos staff, a menudo buscan:
+En el nivel staff suelen comprobar:
 
-- criterio arquitectónico;
-- capacidad para orientar el rumbo sin autoridad formal;
-- priorización ante restricciones contrapuestas;
-- credibilidad técnica en un ámbito amplio; y
-- comunicación que genere alineación en vez de confusión.
+- cómo tomas decisiones de arquitectura;
+- si sabes marcar una dirección a personas que no dependen de ti;
+- cómo eliges entre objetivos que tiran en direcciones distintas;
+- si se confía en tu criterio técnico en un área amplia;
+- si la gente entiende mejor las cosas después de que las expliques.
 
-Es un perfil de señales muy distinto del de una entrevista de programación estándar.
+Eso es muy distinto de una entrevista de código normal.
 
-## Por qué suele fallar la preparación
+## Por qué la preparación suele fallar
 
-A veces, los candidatos siguen resolviendo problemas individuales mientras practican poco:
+Se siguen resolviendo problemas sueltos y se practica demasiado poco:
 
-- cómo narrar un diseño;
-- historias de influencia entre equipos;
-- compensaciones a largo plazo; y
-- cómo defender decisiones arquitectónicas bajo presión.
+- contar la historia de un diseño desde el problema hasta el resultado;
+- historias de cómo convenciste a otros equipos;
+- decisiones cuyo coste aparece un año después;
+- defender una elección de arquitectura cuando alguien no está de acuerdo.
 
-Eso crea una brecha entre el puesto al que aspiran y su desempeño en la entrevista.
+Así, en la entrevista suenas como un buen senior, no como un staff.
 
-## Mejores preguntas para prepararte
+## Mejores preguntas para tu práctica
 
-En vez de preguntarte solo «¿podría resolver esto?», pregúntate:
+En vez de solo «¿sabría resolver esto?», pregúntate:
 
-- ¿Podría plantear este problema desde el nivel de abstracción adecuado?
-- ¿Podría explicar por qué importa esta compensación ahora y no solo en teoría?
-- ¿Podría convencer con esta respuesta a colegas escépticos?
-- ¿Demostraría impacto o solo capacidad de ejecución?
+- ¿Describí el problema al nivel adecuado, ni demasiado bajo ni demasiado alto?
+- ¿Expliqué por qué este compromiso importa ahora y no solo en teoría?
+- ¿Convencería esta respuesta a un compañero escéptico?
+- ¿Suena a que cambié cómo trabajan otros, o solo a que hice bien mi parte?
 
-Estas preguntas acercan la práctica a lo que realmente se siente en una entrevista para un puesto staff.
+## Qué hace una entrevista simulada útil
 
-## Qué debería hacer una entrevista simulada útil
+Para preparar el nivel staff, el entrevistador no debería premiar una larga lista de palabras de
+moda. Debería seguir preguntando hasta que la respuesta sea concreta:
 
-Para prepararse a nivel staff, el entrevistador no debería premiar las demostraciones de amplitud sin sustancia. Debería insistir hasta que la respuesta sea concreta:
+- qué cambió gracias a tu decisión;
+- qué límites la condicionaron;
+- qué decidiste no mejorar primero y por qué;
+- cómo gestionaste a quienes no estaban de acuerdo.
 
-- qué cambió a raíz de tu decisión;
-- qué restricciones la determinaron;
-- qué decidiste no optimizar primero; y
-- cómo gestionaste el desacuerdo.
+Esa presión muestra la carencia a tiempo para corregirla.
 
-Ese tipo de presión permite detectar la brecha con tiempo suficiente para corregirla.
+El nivel más alto de Mentarika es senior, así que no simula una entrevista staff completa. Pero una
+entrevista senior con system design como tema es un buen sitio para practicar lo más difícil:
+defender un diseño mientras alguien no deja de preguntar «¿por qué?».
+[Pruébalo gratis](https://app.mentarika.app).

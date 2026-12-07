@@ -1,62 +1,59 @@
 ---
-title: '„Erzähl mir etwas über dich“ als Softwareentwickler beantworten'
+title: 'Wie du als Entwickler auf „Erzählen Sie etwas über sich" antwortest'
 date: 2026-05-19
 locale: de
-summary: 'Die meisten Antworten sind entweder ein heruntergebeteter Lebenslauf oder eine unbeholfene Autobiografie. Besser ist eine prägnante Einordnung deiner Person als Entwickler.'
+summary: 'Die meisten Antworten sind ein nacherzählter Lebenslauf oder eine Lebensgeschichte. Eine gute Antwort dauert etwa eine Minute und zeigt, was für ein Entwickler du bist.'
 ---
 
-„Erzähl mir etwas über dich“ klingt einfach, weil die Frage offen ist.
+„Erzählen Sie etwas über sich" klingt einfach, weil man alles sagen kann. Genau deshalb geht es
+so oft schief.
 
-Genau deshalb geht sie oft schief.
+Manche erzählen ihren Lebenslauf Jahr für Jahr nach. Andere verlieren sich in Details, die dem
+Interviewer nicht helfen zu verstehen, mit wem er spricht.
 
-Kandidaten erzählen entweder ihren Lebenslauf in chronologischer Reihenfolge oder verlieren
-sich in Details, die der interviewenden Person nicht helfen zu verstehen, was für ein
-Entwickler vor ihr sitzt.
+## Was der Interviewer wissen will
 
-## Was die interviewende Person wirklich wissen möchte
+Die Frage eröffnet das Gespräch. In etwa einer Minute will der Interviewer verstehen:
 
-Meist geht es darum, das Gespräch schnell einzuordnen:
+- was für Arbeit du gemacht hast;
+- ungefähr auf welchem Level;
+- was du gut kannst;
+- wonach er dich als Nächstes fragen kann.
 
-- Welche Art von Arbeit hast du bisher gemacht?
-- Auf welcher Erfahrungsstufe scheinst du zu arbeiten?
-- Welche Themen prägen deine Erfahrung?
-- Wo könnte man als Nächstes genauer nachfragen?
+Es geht nicht um deine Lebensgeschichte, sondern darum, was für ein Entwickler du bist.
 
-Es ist keine Frage nach deiner Lebensgeschichte, sondern nach deiner Positionierung.
+## Eine einfache Struktur
 
-## Eine stärkere Struktur
+1. **Jetzt.** Deine aktuelle Rolle und woran du arbeitest. „Ich bin Backend-Entwickler bei einem
+   Fintech und arbeite an Zahlungen."
+2. **Was du gemacht hast.** Zwei, drei Arten von Problemen, die du gelöst hast. „Ich habe den
+   Zahlungsservice aus dem Monolithen gelöst, danach gab es halb so viele fehlgeschlagene
+   Zahlungen."
+3. **Warum dieser Job.** Was deine Erfahrung mit der Stelle verbindet. „Ich will an Systemen unter
+   hoher Last arbeiten, und genau das macht dieses Team."
 
-Für die meisten Entwickler sollte die Antwort drei Dinge leisten:
+Das reicht: 60 bis 90 Sekunden.
 
-1. Deine aktuelle Rolle oder berufliche Entwicklung einordnen.
-2. Die Arten von Problemen hervorheben, an denen du gearbeitet hast.
-3. Die Stärken nennen, die für dieses Interview besonders relevant sind.
+## Häufige Fehler
 
-Das bedeutet normalerweise: knapp, zielgerichtet und leicht auf das Gespräch zugeschnitten.
+- Jede Station der Reihe nach aufzählen.
+- Allgemeine Worte ohne Fakten: „Ich bin ein Teamplayer mit Leidenschaft für Technik."
+- Viel über die Firmen, wenig über die eigene Arbeit.
+- Ein auswendig gelernter Text, der klingt, als würdest du dein LinkedIn-Profil vorlesen.
 
-## Häufige schwache Antworten
+## Gib dem Interviewer etwas zum Nachfragen
 
-- Zu chronologisch.
-- Zu allgemein.
-- Zu viel Unternehmensgeschichte, zu wenig technische Substanz.
-- Zu glatt und unnatürlich.
+Eine gute Antwort hinterlässt klare Anknüpfungspunkte:
 
-Wenn es klingt, als würdest du dein LinkedIn-Profil laut vorlesen, erfüllt die Antwort
-wahrscheinlich ihren Zweck nicht.
+- ein System, für das du verantwortlich warst;
+- eine schwierige Entscheidung, die du getroffen hast;
+- ein Gebiet, in dem du dich gut auskennst.
 
-## Wie eine gute Antwort klingt
+Dann geht die nächste Frage um etwas, das du gut kennst, und das Interview beginnt auf deinem
+Terrain.
 
-Eine starke Antwort klingt ruhig, bewusst formuliert und lässt sich gut aufgreifen. Sie gibt
-der interviewenden Person Anknüpfungspunkte:
+## Sag es laut
 
-- Systeme, für die du Verantwortung getragen hast,
-- Teams, in denen du gearbeitet hast,
-- Abwägungen, die du getroffen hast,
-- oder Fachgebiete, in denen du besondere Tiefe mitbringst.
-
-So kann das Interview klarer weitergehen, weil die nächste Frage an etwas Konkretes anknüpft.
-
-Diese Antwort wirkt oft belanglos, bis du dich selbst laut sprechen hörst. Dann bemerkst du
-die überflüssigen Sätze, die unklaren Übergänge und den fehlenden roten Faden. Deshalb lohnt
-es sich, sie unter realistischen Bedingungen zu üben und nicht nur in einer Notiz-App zu
-formulieren.
+Diese Antwort wirkt banal, bis du sie laut sagst. Dann hörst du die überflüssigen Sätze, die
+Pausen und dass der eigentliche Punkt fehlt. Sag sie ein paarmal, nimm dich mit dem Handy auf und
+streich, was nicht nötig ist.

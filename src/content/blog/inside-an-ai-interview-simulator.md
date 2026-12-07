@@ -1,71 +1,73 @@
 ---
-title: 'Inside an AI interview simulator: the architecture, at a high level'
+title: 'How the Mentarika interviewer works'
 date: 2026-05-19
 locale: en
-summary: 'What it takes to make an AI interviewer feel demanding and coherent, without turning the product into a bag of disconnected model calls.'
+summary: 'What happens during an AI interview in Mentarika, step by step: how the interviewer chooses questions, when it asks follow-ups, and where the report comes from.'
 ---
 
-An AI interview product sounds simple from the outside: user speaks, model responds, score
-appears, report shows up later.
+From the outside an AI interview looks simple: you answer, the AI replies, a report appears at
+the end. What makes it useful is everything in between. Here is what happens during an
+interview in Mentarika, without the technical jargon.
 
-In practice, the product quality depends on whether those steps behave like one coherent
-system or a pile of unrelated API calls.
+## Before you start
 
-We are careful about how much implementation detail we share publicly, but the broad
-architecture matters because it explains the product philosophy.
+You choose:
 
-## The system has to do more than "chat"
+- a role: software engineer (frontend, backend or algorithms), QA, DevOps, business analyst,
+  data analyst or product manager;
+- a level: junior, middle or senior;
+- up to six technologies or topics;
+- the length: 15, 30 or 60 minutes;
+- one of three interviewers, strict or supportive feedback, and one of five languages;
+- text or voice.
 
-To feel like an interviewer instead of a generic assistant, the system needs to keep a few
-invariants true across the whole session:
+Or you skip most of that and upload your résumé or paste a job posting. Then the role, level and
+topics come from there.
 
-- the interviewer persona has to stay stable,
-- the question difficulty has to react to the candidate,
-- hints cannot instantly destroy the challenge,
-- scoring cannot block the main conversation,
-- and the final report has to reflect the session you actually had, not a different one.
+## During the interview
 
-That pushes the design toward specialized components rather than one giant prompt.
+The interview has four parts: a warm-up, technical questions, a deep dive and a wrap-up. The
+clock is real: a 30-minute interview ends after 30 minutes.
 
-## The product shape we care about
+The interviewer does not read questions from a list. After each answer it decides what to ask
+next:
 
-At a high level, we think in layers:
+- if your answer was vague, it asks you to be specific;
+- if you missed something important, it asks about exactly that;
+- if your answer was strong, it goes deeper or makes the question harder;
+- if you are stuck, it narrows the question.
 
-- a live interview loop that handles the conversation in real time,
-- separate evaluation passes that do not interrupt the candidate,
-- and a session-finalization step that turns the full transcript into something actionable.
+If you are completely stuck, you can ask for a hint. There are three per interview, and a hint
+nudges you in the right direction rather than giving away the answer.
 
-That sounds obvious, but it changes a lot of engineering decisions. Latency matters in one
-layer. Consistency matters in another. Cost control matters everywhere.
+## While you talk
 
-## Why we do not want a "magic black box"
+While the conversation goes on, Mentarika notes what each answer shows: what you explained well,
+what you missed, which topics you never got to. This happens in the background and does not slow
+the interviewer down.
 
-There is a temptation to build AI products as mystery machines: no visible structure, no
-clear expectations, no explanation for why a score moved or why a follow-up happened.
+That is why the report can quote your own words. Each score is tied to something you actually
+said.
 
-We think that is the wrong direction for a product people use to train for high-stakes
-interviews.
+## After the interview
 
-Candidates need the experience to feel:
+The report comes right after the interview ends. It has:
 
-- demanding,
-- predictable enough to trust,
-- and specific enough to improve from.
+- an overall score and scores for technical depth, communication, edge cases and problem
+  solving;
+- a result for each skill the interview covered: strong, solid, developing or needs work – or
+  "not assessed" if there was not enough to judge;
+- strengths and weak areas, with quotes from your answers;
+- a learning plan with topics in order of priority;
+- a review of each answer against the bar for your level, with what a strong answer would add.
+  You can answer a question again and get the new answer checked.
 
-That means the architecture has to support traceable behavior, not just clever output.
+Your next interview takes your weak areas into account.
 
-## What this means for the user
+## Why we built it this way
 
-You should not need to care which internal component handled which part of the session.
-What you should notice is:
+A practice tool should feel demanding, predictable enough to trust, and specific enough to learn
+from. A score you cannot explain teaches you nothing. A report that quotes your answers shows you
+exactly where to start.
 
-- the interviewer keeps the thread,
-- the pressure feels deliberate,
-- the report lines up with what happened,
-- and each practice session suggests a next move.
-
-That is the level where architecture becomes product.
-
-We will keep sharing more from the build, but we are more interested in making the system
-feel sharp than in publishing a vanity diagram. If that direction resonates, see the
-[Mentarika launch details](/#waitlist).
+Mentarika is free on the web: [try an interview](https://app.mentarika.app).

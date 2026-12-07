@@ -1,55 +1,57 @@
 ---
-title: 'Cómo responder «Háblame de ti» como ingeniero de software'
+title: 'Cómo responder a «Háblame de ti» si eres desarrollador'
 date: 2026-05-19
-summary: 'La mayoría de las respuestas son una enumeración del currículum o una autobiografía incómoda. La versión útil presenta de forma concisa quién eres como ingeniero.'
 locale: es
+summary: 'La mayoría de respuestas repiten el currículum o cuentan una biografía. Una buena dura un minuto y deja claro qué tipo de ingeniero eres.'
 ---
 
-«Háblame de ti» parece fácil porque es una pregunta abierta.
+«Háblame de ti» parece fácil porque puedes decir cualquier cosa. Justo por eso sale mal tan a
+menudo.
 
-Precisamente por eso suele salir mal.
+Algunos repasan su currículum año por año. Otros se pierden en detalles que no ayudan al
+entrevistador a entender con quién está hablando.
 
-Los candidatos recitan su currículum en orden cronológico o se pierden en detalles que no ayudan al entrevistador a entender qué tipo de ingeniero tienen delante.
+## Qué quiere saber el entrevistador
 
-## Qué quiere saber realmente el entrevistador
+La pregunta sirve para abrir la conversación. En un minuto, más o menos, quiere entender:
 
-Por lo general, intenta orientar la conversación rápidamente:
+- en qué has trabajado;
+- a qué nivel, aproximadamente;
+- qué dominas;
+- sobre qué preguntarte después.
 
-- qué tipo de trabajo has hecho;
-- qué nivel aparentas tener;
-- qué temas definen tu experiencia; y
-- qué aspectos podría querer explorar a continuación.
+No va de tu biografía. Va de qué tipo de ingeniero eres.
 
-No es una invitación a contar tu biografía, sino a presentarte profesionalmente.
+## Una estructura sencilla
 
-## Una estructura más eficaz
+1. **Ahora.** Tu puesto actual y en qué trabajas. «Soy desarrollador backend en una fintech y
+   trabajo en pagos.»
+2. **Qué has hecho.** Dos o tres tipos de problemas que resolviste. «Saqué el servicio de pagos del
+   monolito y los pagos fallidos bajaron a la mitad.»
+3. **Por qué este puesto.** Qué une tu experiencia con este rol. «Quiero trabajar en sistemas con
+   mucha carga, y eso es lo que hace este equipo.»
 
-Para la mayoría de los ingenieros, la respuesta debería hacer tres cosas:
+Con eso basta: entre 60 y 90 segundos.
 
-1. explicar tu puesto actual o tu trayectoria;
-2. destacar los tipos de problemas en los que has trabajado; y
-3. señalar las fortalezas más relevantes para esta entrevista.
+## Errores frecuentes
 
-En general, conviene ser conciso, marcar una dirección y adaptar un poco la respuesta.
+- Repasar todos los trabajos por orden.
+- Palabras generales sin hechos: «Soy una persona de equipo apasionada por la tecnología».
+- Mucho sobre las empresas y poco sobre tu propio trabajo.
+- Un texto memorizado que suena a leer tu LinkedIn en voz alta.
 
-## Versiones que suelen fallar
+## Dale al entrevistador algo sobre lo que preguntar
 
-- Demasiado cronológicas.
-- Demasiado genéricas.
-- Demasiado centradas en la historia de la empresa y poco en la experiencia de ingeniería.
-- Demasiado pulidas y poco naturales.
+Una buena respuesta deja temas claros para seguir:
 
-Si parece que estás leyendo en voz alta tu perfil de LinkedIn, probablemente no está cumpliendo su objetivo.
+- un sistema del que eras responsable;
+- una decisión difícil que tomaste;
+- un área que conoces a fondo.
 
-## Cómo suena una buena práctica
+Así la siguiente pregunta trata de algo que dominas y la entrevista empieza en tu terreno.
 
-Una buena versión suena tranquila, intencional y fácil de retomar. Le da al entrevistador puntos de partida:
+## Dilo en voz alta
 
-- sistemas de los que te has hecho cargo;
-- tipos de equipos en los que has trabajado;
-- compensaciones que has tenido que gestionar; o
-- ámbitos en los que tienes experiencia profunda.
-
-Así la entrevista fluye mejor, porque la siguiente pregunta puede apoyarse en algo concreto.
-
-Es una de esas respuestas que parecen triviales hasta que te oyes decirla en voz alta. Entonces notas las frases de más, las transiciones confusas y la idea que falta. Por eso vale la pena practicarla en condiciones realistas, no solo redactarla en una aplicación de notas.
+Esta respuesta parece una tontería hasta que la dices en voz alta. Entonces oyes las frases que
+sobran, las pausas y que la idea principal no aparece. Dila varias veces, grábate con el móvil y
+quita lo que no hace falta.

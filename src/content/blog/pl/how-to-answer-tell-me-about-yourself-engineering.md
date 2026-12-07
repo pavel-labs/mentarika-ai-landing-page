@@ -1,55 +1,57 @@
 ---
-title: 'Jak odpowiedzieć na „Opowiedz coś o sobie” jako inżynier oprogramowania'
+title: 'Jak programista ma odpowiedzieć na „Proszę opowiedzieć o sobie"'
 date: 2026-05-19
-summary: 'Większość odpowiedzi to albo odczytanie CV, albo niezręczna autobiografia. Dobra odpowiedź zwięźle pokazuje, kim jesteś jako inżynier.'
 locale: pl
+summary: 'Większość odpowiedzi to streszczenie CV albo historia życia. Dobra odpowiedź trwa około minuty i pokazuje, jakim jesteś inżynierem.'
 ---
 
-Pytanie „Opowiedz coś o sobie” wydaje się łatwe, bo jest otwarte.
+„Proszę opowiedzieć o sobie" brzmi prosto, bo można powiedzieć cokolwiek. Właśnie dlatego tak
+często nie wychodzi.
 
-Właśnie dlatego łatwo na nie źle odpowiedzieć.
+Jedni streszczają CV rok po roku. Inni wchodzą w szczegóły, które nie pomagają rekruterowi
+zrozumieć, z kim rozmawia.
 
-Kandydaci albo odtwarzają CV chronologicznie, albo wdają się w szczegóły, które nie pomagają osobie prowadzącej rozmowę zrozumieć, jakim inżynierem jest jej rozmówca.
+## Co chce wiedzieć rekruter
 
-## Czego tak naprawdę chce się dowiedzieć osoba prowadząca rozmowę
+To pytanie otwiera rozmowę. W mniej więcej minutę rekruter chce zrozumieć:
 
-Zwykle chce szybko zorientować się:
+- czym się zajmowałeś;
+- mniej więcej na jakim poziomie;
+- co znasz dobrze;
+- o co zapytać cię dalej.
 
-- jaką pracę wykonywałeś,
-- na jakim poziomie działasz,
-- jakie wątki wyróżniają Twoje doświadczenie,
-- oraz o co warto dopytać.
+Nie chodzi o życiorys, tylko o to, jakim jesteś inżynierem.
 
-To nie prośba o biografię. To pytanie o przedstawienie swojego profilu.
+## Prosty schemat
 
-## Lepsza struktura
+1. **Teraz.** Twoja obecna rola i nad czym pracujesz. „Jestem programistą backend w fintechu,
+   zajmuję się płatnościami."
+2. **Co robiłeś.** Dwa–trzy rodzaje problemów, które rozwiązałeś. „Wydzieliłem serwis płatności z
+   monolitu i nieudanych płatności było o połowę mniej."
+3. **Dlaczego ta praca.** Co łączy twoje doświadczenie z tą rolą. „Chcę pracować z systemami pod
+   dużym obciążeniem, a ten zespół właśnie tym się zajmuje."
 
-W przypadku większości inżynierów odpowiedź powinna robić trzy rzeczy:
+To wystarczy: 60–90 sekund.
 
-1. określić obecną rolę lub kierunek rozwoju,
-2. wskazać typy problemów, nad którymi pracowałeś,
-3. podkreślić atuty najbardziej istotne podczas tej rozmowy.
+## Częste błędy
 
-Odpowiedź powinna więc być zwięzła, ukierunkowana i lekko dopasowana do stanowiska.
+- Wymienianie wszystkich miejsc pracy po kolei.
+- Ogólniki bez faktów: „Jestem osobą zespołową, która pasjonuje się technologią".
+- Dużo o firmach, mało o własnej pracy.
+- Wyuczony tekst, który brzmi jak czytanie LinkedIna na głos.
 
-## Częste słabe odpowiedzi
+## Daj rekruterowi punkt zaczepienia
 
-- Zbyt chronologiczne.
-- Zbyt ogólne.
-- Zbyt dużo historii firm, za mało konkretów inżynierskich.
-- Zbyt wygładzone i nienaturalne.
+Dobra odpowiedź zostawia wyraźne tematy do dalszych pytań:
 
-Jeśli brzmi to tak, jakbyś czytał na głos swój profil na LinkedInie, prawdopodobnie nie spełnia swojej funkcji.
+- system, za który odpowiadałeś;
+- trudną decyzję, którą podjąłeś;
+- obszar, który znasz dogłębnie.
 
-## Jak brzmi dobra odpowiedź
+Wtedy kolejne pytanie dotyczy czegoś, co dobrze znasz, i rozmowa zaczyna się na twoim terenie.
 
-Mocna odpowiedź jest spokojna, przemyślana i stanowi dobry punkt wyjścia do dalszej rozmowy. Podsuwa osobie prowadzącej rozmowę konkretne tropy:
+## Powiedz to na głos
 
-- systemy, za które odpowiadałeś,
-- zespoły, w których pracowałeś,
-- kompromisy, które rozważałeś,
-- lub obszary, w których masz pogłębioną wiedzę.
-
-Dzięki temu rozmowa może naturalnie przejść do kolejnego pytania opartego na Twoim rzeczywistym doświadczeniu.
-
-To jedna z tych odpowiedzi, które wydają się banalne, dopóki nie usłyszysz własnej wypowiedzi na głos. Wtedy zauważasz zbędne zdania, niejasne przejścia i brak głównej myśli. Dlatego warto ćwiczyć w realistycznych warunkach, a nie tylko pisać szkic w notatniku.
+Ta odpowiedź wydaje się błahostką, dopóki nie powiesz jej na głos. Wtedy słychać zbędne zdania,
+pauzy i to, że główna myśl gdzieś zginęła. Powiedz ją kilka razy, nagraj się telefonem i wytnij
+to, co niepotrzebne.

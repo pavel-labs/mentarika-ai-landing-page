@@ -1,59 +1,98 @@
 ---
-title: "Práctica para entrevistas de QA: un plan realista de 30 minutos"
+title: 'Práctica de entrevista para QA: un plan de 30 minutos'
 date: 2026-10-27
-summary: "Practica el diseño de pruebas, la investigación de API, el reporte de defectos y el criterio de automatización con un escenario concreto y una revisión basada en evidencias."
 locale: es
+summary: 'Un bug realista y seis pasos cortos: aclarar el riesgo, diseñar unas pocas pruebas, buscar la causa, reportar el defecto, elegir qué automatizar y revisarte.'
 ---
 
-Un ensayo útil para una entrevista de QA te da un sistema que investigar, una restricción que respetar y un motivo para explicar tus decisiones. Enumerar términos de pruebas es un comienzo. El siguiente paso es mostrar qué probarías primero, qué evidencia necesitas y qué le comunicarías al equipo.
+En las entrevistas de QA casi nunca te piden recitar definiciones. Te dan una funcionalidad rota y
+miran qué haces con ella: qué preguntas, qué pruebas primero, cómo buscas la causa y cómo se la
+explicas al equipo.
 
-Puedes hacer esta práctica de 30 minutos con un compañero o grabar tus propias respuestas. Usa un único escenario: una tienda ha incorporado códigos de descuento y, a veces, los clientes ven que el pago se realizó correctamente mientras el pedido sigue pendiente. Estas condiciones son ficticias; explicita los detalles que faltan en lugar de suponerlos sin decirlo.
+Aquí tienes un plan de 30 minutos para hacerlo solo, con alguien o en Mentarika. Usa todo el
+tiempo un mismo bug inventado:
 
-## Minutos 0–4: aclara el producto y los riesgos
+> Una tienda añadió códigos de descuento. A veces el cliente ve «pago realizado», pero el pedido
+> sigue «pendiente».
 
-Empieza con preguntas que cambien tu plan de pruebas. ¿Se pueden combinar los códigos? ¿Cuándo se reserva el inventario? ¿El proveedor de pagos reintenta las notificaciones? ¿Qué significa «pendiente» para el cliente, el equipo de soporte y el servicio de preparación de pedidos?
+## Minutos 0–4: primero, preguntas
 
-Después de hacer las preguntas, declara dos o tres supuestos. Por ejemplo, supón que un descuento nunca debe reducir el total por debajo de cero y que no se debe volver a cobrar un pedido pagado después de un reintento. Explica qué fallos podrían causar pérdidas económicas o impedir que el cliente reciba el pedido. Así quedará claro en qué se basa tu priorización posterior.
+Haz solo preguntas que cambien lo que vas a probar. ¿Se pueden combinar dos códigos? ¿Cuándo se
+reserva el stock? ¿Puede el proveedor de pagos enviar su confirmación dos veces? ¿Qué significa
+«pendiente» para el cliente, para soporte y para el almacén?
 
-## Minutos 4–11: diseña un conjunto pequeño de pruebas
+Después di en voz alta dos o tres suposiciones. Por ejemplo: un descuento nunca deja el total en
+negativo y un pedido pagado nunca se cobra dos veces. Di qué fallos cuestan dinero o dejan al
+cliente sin su pedido. Esos son los que pruebas primero.
 
-Elige unos pocos casos que permitan distinguir distintos tipos de fallos:
+## Minutos 4–11: unos pocos casos de prueba
 
-- Se aplica un código válido a una cesta que cumple los requisitos y el recibo muestra el mismo total.
-- Un código vencido falla sin modificar la cesta ni el importe cobrado.
-- Dos solicitudes intentan canjear simultáneamente el último uso de un código limitado.
-- El pago se realiza, pero la confirmación llega tarde o duplicada.
+Elige casos que detecten distintos tipos de fallo:
 
-Para cada caso, indica el estado inicial, la acción y un resultado observable. «Probar la API» todavía no es un caso. «Repetir la notificación de pago y verificar que se produzca una sola transición del pedido» describe un comportamiento comprobable.
+- un código válido en una cesta que cumple las condiciones: el recibo muestra el mismo total;
+- un código caducado: no se aplica y la cesta y el importe no cambian;
+- dos personas usan a la vez el último canje de un código limitado;
+- el pago funciona, pero la confirmación llega tarde o dos veces.
 
-Luego decide: si tuvieras diez minutos antes del lanzamiento, ¿qué caso probarías primero y por qué? Incluye un caso de éxito, pero justifica tus prioridades según el riesgo en vez de intentar enumerar todas las entradas posibles.
+Cada caso necesita un estado inicial, una acción y un resultado que se pueda ver. «Probar la API»
+no es un caso. «Enviar la misma confirmación de pago dos veces y comprobar que el pedido cambia de
+estado una sola vez» sí lo es.
 
-## Minutos 11–18: investiga el pedido pendiente
+Luego decide: si tuvieras diez minutos antes del lanzamiento, ¿qué caso ejecutarías primero y por
+qué?
 
-Trata «pago realizado, pedido pendiente» como un síntoma. Separa las hipótesis: el proveedor aceptó el pago; la notificación no llegó; se rechazó la comprobación de la firma; falló la actualización del pedido; o la vista del cliente contiene datos desactualizados.
+## Minutos 11–18: buscar la causa
 
-Describe qué revisarías y en qué orden. Compara el estado del proveedor, la respuesta a la notificación, el estado del pedido y la respuesta que ve el cliente. Usa un valor de correlación ficticio durante el ensayo. Nunca incluyas datos reales de clientes, tokens de acceso ni información de pagos en una sesión de práctica.
+«Pagado pero pendiente» es un síntoma. Enumera las posibles causas:
 
-Explica qué descartaría cada hipótesis. Una buena respuesta de investigación indica cuál es la siguiente observación y cómo influye en tu próxima acción. También distingue lo que sabes de lo que todavía debes verificar.
+- el proveedor aceptó el pago, pero su confirmación nunca llegó;
+- la confirmación llegó, pero la comprobación de firma la rechazó;
+- la actualización del pedido falló;
+- la pantalla del cliente muestra datos antiguos.
 
-## Minutos 18–23: comunica el defecto
+Di qué revisarías y en qué orden: el estado en el proveedor, la respuesta a su confirmación, el
+estado del pedido, lo que ve el cliente. Para cada comprobación, di qué resultado descartaría una
+causa. Separa «lo que sé» de «lo que aún tengo que comprobar».
 
-Expón brevemente un informe de defecto: comportamiento afectado, entorno, precondiciones, pasos mínimos, resultado esperado, resultado real y evidencia. Describe la gravedad según el impacto en el cliente y la prioridad según el contexto del lanzamiento. Pueden ser distintas.
+Usa datos inventados. Nunca pegues datos reales de clientes, tokens o datos de pago en una
+práctica.
 
-Termina con una transferencia clara. Di si el problema se puede reproducir, si encontraste una solución temporal y qué pregunta sigue abierta. No atribuyas una causa raíz antes de que las pruebas la respalden. El mismo hábito facilita seguir cómo [pensar en voz alta en entrevistas técnicas](/blog/thinking-out-loud-in-coding-interviews): haz visible el razonamiento que otra persona necesita evaluar.
+## Minutos 18–23: reportar el bug
 
-## Minutos 23–27: decide qué automatizar
+Da un reporte corto en voz alta: qué está roto, dónde, las condiciones previas, los pasos mínimos,
+el resultado esperado y el real, y tus pruebas. La gravedad es cuánto daña a los clientes; la
+prioridad, lo pronto que hay que arreglarlo. Pueden no coincidir.
 
-Elige una comprobación de regresión estable para este escenario y asígnala a una capa adecuada. Podrías comprobar las notificaciones de pago duplicadas con una prueba de API o de integración y mantener una prueba pequeña de interfaz para el resultado visible para el cliente. Indica los datos de prueba, el criterio de verificación y cómo se limpian al terminar.
+Termina con un traspaso: ¿se reproduce?, ¿hay una solución temporal?, ¿qué sigue sin saberse? No
+nombres una causa raíz antes de que las pruebas la respalden.
 
-Si una prueba de interfaz es inestable, investiga sus dependencias antes de aumentar los reintentos. Habla de los tiempos, el estado compartido y la fiabilidad de los selectores. Explica qué corresponde comprobar en una capa inferior y qué requiere exploración humana.
+## Minutos 23–27: qué automatizar
 
-## Minutos 27–30: revisa la evidencia y vuelve a intentarlo
+Elige una comprobación que merezca la pena y di dónde va. La confirmación duplicada encaja en una
+prueba de API o de integración. Una pequeña prueba de interfaz puede comprobar lo que ve el
+cliente. Di qué datos usa, cómo sabe que ha pasado y cómo limpia después.
 
-Evalúa el ensayo con cinco preguntas: ¿Aclaré las incertidumbres? ¿Priorizé los riesgos? ¿Mis resultados esperados eran observables? ¿Investigué basándome en pruebas? ¿Otra persona podría actuar a partir de mi informe de defecto?
+Si una prueba de interfaz falla a ratos, busca el motivo antes de añadir reintentos: tiempos,
+datos compartidos, selectores frágiles.
 
-En una práctica para nivel júnior, céntrate en casos claros e informes reproducibles. En nivel intermedio, relaciona los límites entre servicios, las capas de prueba y los pasos de investigación. En nivel sénior, justifica las compensaciones del lanzamiento, el riesgo residual y la forma en que el equipo supervisará el resultado. Son objetivos de práctica, no una rúbrica universal de contratación.
+## Minutos 27–30: revisar y repetir
 
-Elige una respuesta débil y repítela introduciendo una mejora. Una [entrevista simulada](/blog/inside-an-ai-interview-simulator) es más útil cuando la revisión cambia tu siguiente intento.
+Hazte cinco preguntas:
 
-El modo de entrevistas de QA de Mentarika es un piloto controlado; la disponibilidad se indica en la aplicación. El piloto se centra en entrevistas e informes. Puedes usar este plan por tu cuenta o [consultar las modalidades de práctica disponibles](/#waitlist).
+1. ¿Aclaré lo que no estaba claro?
+2. ¿Probé primero lo más arriesgado?
+3. ¿Se puede ver si cada prueba pasó?
+4. ¿Busqué la causa con pruebas y no adivinando?
+5. ¿Podría un desarrollador trabajar con mi reporte?
+
+Después repite tu respuesta más floja una vez, con una mejora.
+
+Qué cambia con el nivel: un junior muestra casos claros y reportes reproducibles. Un middle además
+conecta servicios, capas de prueba e investigación. Un senior defiende las concesiones del
+lanzamiento, el riesgo que queda y cómo lo vigilará el equipo.
+
+## Practícalo con un entrevistador
+
+QA es uno de los roles de Mentarika. La entrevista cubre diseño de pruebas, pruebas de API,
+investigación de bugs, automatización y estrategia de calidad, repregunta sobre tus respuestas y
+termina con un informe. [Empieza gratis](https://app.mentarika.app).

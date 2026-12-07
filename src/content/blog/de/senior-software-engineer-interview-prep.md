@@ -1,62 +1,58 @@
 ---
-title: 'Vorbereitung auf Interviews für Senior-Softwareentwickler: Was sich auf dieser Stufe ändert'
+title: 'Vorbereitung auf Senior-Interviews: Was sich auf diesem Level ändert'
 date: 2026-05-19
 locale: de
-summary: 'Senior-Interviews sind nicht einfach schwierigere Junior-Interviews. Gefragt sind stärker Urteilsvermögen, Abwägungen und der Umgang mit komplexen Systemen.'
+summary: 'Ein Senior-Interview ist kein schwereres Junior-Interview. Es zählt weniger, ob du die Aufgabe gelöst hast, und mehr, wie du Entscheidungen triffst.'
 ---
 
-Viele Kandidaten bereiten sich auf Senior-Interviews vor, indem sie mehr von dem machen, was
-ihnen schon auf mittlerer Erfahrungsstufe geholfen hat.
+Viele bereiten sich auf ein Senior-Interview so vor wie auf ein Middle-Interview, nur mit
+schwierigeren Aufgaben.
 
-Das hilft ein wenig, verfehlt aber den eigentlichen Wandel. Auf Senior-Level geht es
-Unternehmen oft weniger darum, ob du eine Aufgabe grundsätzlich lösen kannst, und mehr um
-dein technisches Urteilsvermögen.
+Das hilft ein wenig, verfehlt aber die wichtigste Veränderung. Auf Senior-Level interessiert
+Firmen weniger, ob du die Aufgabe fertig bekommst, und mehr, wie du technische Entscheidungen
+triffst.
 
-## Was sich auf Senior-Level ändert
+## Worauf Interviewer achten
 
-Interviewende achten zunehmend darauf:
+- Wie du Optionen abwägst: was du gewinnst und was es dich kostet.
+- Was du tust, wenn die Aufgabe unklar ist.
+- Ob du ein verworrenes Problem vereinfachen kannst.
+- Wie du Grenzen erklärst: Zeit, Geld, Menschen, Altsysteme.
+- Ob du an den Betrieb denkst: Monitoring, Ausfälle, Releases.
 
-- wie du Abwägungen durchdenkst,
-- wie du mit Mehrdeutigkeit umgehst,
-- ob du ein unübersichtliches Problem vereinfachen kannst,
-- wie du Rahmenbedingungen kommunizierst,
-- und ob du ein Gespür für den Betrieb in der Produktion zeigst.
+Starke technische Fähigkeiten brauchst du weiterhin. Aber starke Fähigkeiten ohne Urteilsvermögen
+klingen meist nach „guter Entwickler, aber noch nicht Senior".
 
-Technische Stärke ist weiterhin nötig. Ohne Urteilsvermögen wirkt sie jedoch oft wie
-„starke Umsetzung, vielleicht noch nicht ganz Senior“.
+## Der häufige Fehler
 
-## Ein häufiger Vorbereitungsfehler
+Man löst schwierigere Aufgaben und übt zu wenig, die eigenen Entscheidungen zu erklären. Die
+Antworten sind technisch in Ordnung, aber zu eng:
 
-Kandidaten konzentrieren sich zu stark darauf, schwierigere Aufgaben zu lösen, und zu wenig
-darauf, Entscheidungen zu erklären.
+- nichts dazu, wie es im Betrieb läuft;
+- nichts dazu, was zuerst kommt und was warten kann;
+- kein Wort dazu, warum diese Option und nicht eine andere.
 
-Dadurch sind die Antworten technisch solide, wirken aber zu eng gefasst:
+## Drei Fragen nach jeder Übungsantwort
 
-- zu wenig Blick auf den Betrieb,
-- zu wenig Priorisierung,
-- zu wenig Erklärung, warum ein Weg einem anderen vorgezogen wurde.
+- Habe ich laut gesagt, was ich gewinne und worauf ich verzichte?
+- Habe ich echte Grenzen genannt: Last, Kosten, Team, Termine?
+- Würden andere mir bei der Analyse eines Produktionsausfalls vertrauen?
 
-## Eine bessere Perspektive auf die Vorbereitung
+Sie funktionieren für Coding, System Design und Fragen zu deiner Erfahrung gleichermaßen.
 
-Stelle dir nach jeder Übungsantwort für Senior-Runden folgende Fragen:
+## Was Üben zeigen sollte
 
-- Habe ich die Abwägungen klar benannt?
-- Habe ich reale Rahmenbedingungen berücksichtigt?
-- Habe ich so kommuniziert, wie man es von jemandem erwartet, dem man ein
-  Produktionsgespräch anvertrauen würde?
+Gutes Üben auf diesem Level zeigt:
 
-Diese Perspektive ist bei Coding-, Systemdesign- und Verhaltensinterviews gleichermaßen
-wichtig.
+- wo du noch nur an den Code vor dir denkst;
+- wo du die geschäftliche oder betriebliche Seite auslässt;
+- wo du sicher klingst, es aber nicht durchdacht hast;
+- wo deine Art zu sprechen nicht zu deiner echten Erfahrung passt.
 
-## Was realistisches Üben sichtbar machen sollte
+Deshalb braucht Üben Nachfragen und nicht nur eine Liste von Fragen. Ein höfliches Tool, das jede
+Antwort akzeptiert, gibt dir das Gefühl, bereit zu sein – und lässt dich im echten Interview
+scheitern.
 
-Gutes Üben auf dieser Stufe zeigt:
-
-- wo deine Antworten noch zu taktisch sind,
-- wo du geschäftliche oder betriebliche Zusammenhänge auslässt,
-- wo du entschlossen klingst, ohne sorgfältig abzuwägen,
-- und wo deine Kommunikation deiner tatsächlichen Erfahrung nicht gerecht wird.
-
-Deshalb sind kritische Rückfragen bei Probeinterviews so wichtig und nicht bloß das Erstellen
-von Fragen. Auf Senior-Level schmeichelt dir ein höfliches Tool, das jede Antwort akzeptiert,
-bis hinein ins Vor-Ort-Interview – und zwar in eine schwache Leistung.
+In Mentarika kannst du für jede Rolle das Senior-Level wählen. Der Interviewer erwartet dann mehr
+Tiefe und fragt nach, bis er sie bekommt, und der Bericht misst jede Antwort an der Messlatte
+dieses Levels. [Kostenlos ausprobieren](https://app.mentarika.app).

@@ -1,61 +1,72 @@
 ---
-title: 'Dentro de un simulador de entrevistas con IA: arquitectura en términos generales'
+title: 'Cómo funciona el entrevistador de Mentarika'
 date: 2026-05-19
-summary: 'Qué hace falta para que un entrevistador de IA resulte exigente y coherente sin convertir el producto en un conjunto de llamadas a modelos sin conexión entre sí.'
 locale: es
+summary: 'Qué pasa durante una entrevista con IA en Mentarika, paso a paso: cómo elige el entrevistador las preguntas, cuándo repregunta y de dónde sale el informe.'
 ---
 
-Desde fuera, un producto de entrevistas con IA parece sencillo: el usuario habla, el modelo responde, aparece una puntuación y después llega un informe.
+Desde fuera, una entrevista con IA parece sencilla: respondes, la IA te contesta y al final
+aparece un informe. Lo que la hace útil es todo lo que pasa entre medias. Esto es lo que ocurre en
+una entrevista de Mentarika, sin jerga técnica.
 
-En la práctica, la calidad del producto depende de que esos pasos se comporten como un sistema coherente o como un montón de llamadas a API sin relación.
+## Antes de empezar
 
-Somos cuidadosos con la cantidad de detalles de implementación que compartimos públicamente, pero la arquitectura general importa porque explica la filosofía del producto.
+Eliges:
 
-## El sistema tiene que hacer más que «chatear»
+- un rol: desarrollo de software (frontend, backend o algoritmos), QA, DevOps, análisis de
+  negocio, análisis de datos o product management;
+- un nivel: junior, middle o senior;
+- hasta seis tecnologías o temas;
+- la duración: 15, 30 o 60 minutos;
+- uno de tres entrevistadores, feedback estricto o de apoyo y uno de cinco idiomas;
+- texto o voz.
 
-Para parecer un entrevistador en vez de un asistente genérico, el sistema debe mantener ciertas condiciones durante toda la sesión:
+O te saltas casi todo eso y subes tu currículum o pegas una oferta de empleo. Entonces el rol, el
+nivel y los temas salen de ahí.
 
-- la personalidad del entrevistador debe mantenerse estable;
-- la dificultad de las preguntas debe adaptarse al candidato;
-- las pistas no deben eliminar el desafío de inmediato;
-- la puntuación no debe bloquear la conversación principal; y
-- el informe final debe reflejar la sesión que realmente tuviste, no otra distinta.
+## Durante la entrevista
 
-Por eso el diseño se orienta hacia componentes especializados en vez de una única instrucción enorme.
+La entrevista tiene cuatro partes: calentamiento, preguntas técnicas, profundización y cierre. El
+tiempo es real: una entrevista de 30 minutos termina a los 30 minutos.
 
-## La estructura de producto que nos interesa
+El entrevistador no lee preguntas de una lista. Después de cada respuesta decide qué preguntar:
 
-A grandes rasgos, pensamos en capas:
+- si tu respuesta fue vaga, te pide concreción;
+- si se te escapó algo importante, pregunta justo por eso;
+- si tu respuesta fue sólida, profundiza o pone la pregunta más difícil;
+- si te atascas, acota la pregunta.
 
-- un ciclo de entrevista en directo que gestiona la conversación en tiempo real;
-- fases de evaluación independientes que no interrumpen al candidato; y
-- un paso de cierre de la sesión que convierte toda la transcripción en información útil.
+Si te bloqueas del todo, puedes pedir una pista. Hay tres por entrevista, y una pista te empuja en
+la buena dirección en vez de darte la respuesta.
 
-Puede parecer obvio, pero cambia muchas decisiones de ingeniería. La latencia importa en una capa. La consistencia importa en otra. El control de costos importa en todas.
+## Mientras hablas
 
-## Por qué no queremos una «caja negra mágica»
+Mientras sigue la conversación, Mentarika anota qué muestra cada respuesta: qué explicaste bien,
+qué se te pasó, a qué temas no llegaste. Esto ocurre en segundo plano y no frena al
+entrevistador.
 
-Existe la tentación de construir productos de IA como máquinas misteriosas: sin estructura visible, expectativas claras ni explicación de por qué cambió una puntuación o apareció una pregunta de seguimiento.
+Por eso el informe puede citar tus propias palabras. Cada puntuación está ligada a algo que
+dijiste de verdad.
 
-Creemos que es una mala dirección para un producto que la gente utiliza para prepararse para entrevistas de alto impacto.
+## Después de la entrevista
 
-La experiencia debería parecer:
+El informe llega nada más terminar. Incluye:
 
-- exigente;
-- lo bastante predecible como para inspirar confianza; y
-- lo bastante específica como para permitir mejorar.
+- una puntuación global y puntuaciones de profundidad técnica, comunicación, casos límite y
+  resolución de problemas;
+- un resultado para cada habilidad que tocó la entrevista: fuerte, sólida, en desarrollo o
+  necesita trabajo, o «no evaluada» si no hubo suficiente para juzgar;
+- puntos fuertes y débiles, con citas de tus respuestas;
+- un plan de estudio con temas por prioridad;
+- la revisión de cada respuesta frente al listón de tu nivel, con lo que añadiría una respuesta
+  sólida. Puedes volver a responder una pregunta y que revisen la nueva respuesta.
 
-Eso significa que la arquitectura debe permitir rastrear el comportamiento, no solo producir respuestas ingeniosas.
+Tu siguiente entrevista tiene en cuenta tus puntos débiles.
 
-## Qué significa para el usuario
+## Por qué lo hicimos así
 
-No deberías tener que preocuparte por qué componente interno gestionó cada parte de la sesión. Lo que sí deberías notar es que:
+Una herramienta de práctica debe ser exigente, lo bastante predecible para confiar en ella y lo
+bastante concreta para aprender de ella. Una puntuación que no se puede explicar no enseña nada.
+Un informe con citas de tus respuestas te muestra por dónde empezar.
 
-- el entrevistador mantiene el hilo;
-- la presión parece deliberada;
-- el informe coincide con lo ocurrido; y
-- cada sesión de práctica sugiere un siguiente paso.
-
-Ahí es donde la arquitectura se convierte en producto.
-
-Seguiremos compartiendo más sobre el desarrollo, pero nos interesa más que el sistema se sienta preciso que publicar un diagrama para presumir. Si te interesa este enfoque, consulta los [detalles del lanzamiento de Mentarika](/#waitlist).
+Mentarika es gratis en la web: [probar una entrevista](https://app.mentarika.app).
