@@ -2,63 +2,58 @@
 title: 'Best AI tools for technical interview prep'
 date: 2026-05-19
 locale: en
-summary: 'The useful question is not which tool has the flashiest demo. It is which one actually improves how you perform in an interview loop.'
+summary: 'Not every “AI interview prep” tool does the same job. Here is how to tell them apart and which kind helps with what.'
 ---
 
-The phrase "AI interview prep" covers very different products.
+"AI interview prep" means very different things. Some tools are flashcards. Some generate
+questions. Some help with your résumé. Some act as a live interviewer. They all use AI, but
+they solve different problems.
 
-Some tools are basically flashcard wrappers. Some generate practice questions. Some offer
-resume or behavioral prompts. Some simulate a live interviewer. These are not interchangeable
-just because they all use a model somewhere.
+## Four questions to ask about any tool
 
-## What to evaluate instead of hype
+1. Does it make you explain your answer, or just pick or type one?
+2. Does it ask follow-up questions when your answer is weak?
+3. Does it tell you specifically what to fix, or just praise you?
+4. Can you use it regularly, not just once?
 
-If you are choosing an AI tool for technical interview prep, focus on four questions:
+These tell you more than "it has AI" or "it supports coding interviews".
 
-1. Does it make you explain, not just answer?
-2. Does it push on weak reasoning with follow-up questions?
-3. Does it give you actionable feedback, not generic praise?
-4. Can you repeat the loop often enough to build a habit?
-
-That is a much better filter than "has AI" or "supports coding interviews."
-
-## Tool categories that matter
+## The main types of tools
 
 ### 1. Question generators
 
-Good for warming up and avoiding blank-page syndrome. Weak for realism, because there is no
-real pressure once the question is on screen.
+They give you questions on a topic. Good for warming up and when you do not know where to
+start. But there is no pressure: you read the question and think as long as you like.
 
-### 2. Coding drill tools
+### 2. Coding practice sites
 
-Good for implementation speed, syntax fluency, and pattern reps. Weak for communication,
-trade-off defense, and interview pacing.
+Good for writing code faster and learning common patterns. They do not train you to explain
+your solution or defend your choices.
 
-### 3. AI copilots that explain answers
+### 3. AI assistants that explain answers
 
-Good for study support after practice. Weak if they turn the prep loop into passive reading.
+Useful after practice, when you want to understand a topic you got wrong. Harmful if you only
+read explanations and never answer yourself.
 
-### 4. AI mock interview systems
+### 4. AI mock interviews
 
-Good when they actually simulate an interviewer: coherent persona, adaptive pressure, live
-follow-ups, and a report that reflects what happened in the session.
+Useful when they really behave like an interviewer: keep the same role for the whole session,
+ask follow-up questions about what you said, keep time, and give you a report about that
+particular interview.
 
 ## Where Mentarika fits
 
-Mentarika is being built for the fourth category.
+Mentarika is the fourth type. It is not a general career assistant. It does one thing: runs an
+interview where the interviewer keeps asking about your answers.
 
-The point is not to be a broad "career assistant." The point is to recreate the part of the
-loop most candidates under-train: staying sharp while another mind keeps pressing on your
-answer.
+What it has:
 
-That means:
+- interviews for your role, level and stack, in text or by voice;
+- interviews built from your résumé or from a job posting;
+- coding assessments checked by hidden tests, separate from the interview;
+- a report with scores, quotes from your answers and a plan for the next session.
 
-- role- and level-aware technical interviews,
-- voice or text practice,
-- coding assessments graded by hidden tests, kept separate from the conversation,
-- and a report, scored from evidence across multiple dimensions, that turns one session into
-  the plan for the next one.
+Mentarika is free on the web: [try an interview](https://app.mentarika.app).
 
-If you are comparing AI prep products, that is the distinction worth making. The most useful
-tool is not the one that explains the most. It is the one that changes how you perform when
-the room gets uncomfortable.
+The best tool is not the one that explains the most. It is the one after which you answer
+better in a real interview.

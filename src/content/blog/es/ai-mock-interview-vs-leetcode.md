@@ -1,46 +1,58 @@
 ---
-title: 'Entrevistas simuladas con IA vs. LeetCode: qué entrena realmente cada opción'
+title: 'Entrevista simulada con IA o LeetCode: qué entrena realmente cada una'
 date: 2026-05-19
-summary: 'LeetCode agudiza la velocidad de implementación. Una entrevista simulada pone a prueba la estructura, las compensaciones y el desempeño bajo presión. Para prepararse en serio, normalmente hacen falta ambas cosas.'
 locale: es
+summary: 'LeetCode te hace más rápido escribiendo código. Una entrevista simulada te enseña a explicar lo que piensas mientras alguien te pregunta. Para buscar trabajo de verdad, normalmente necesitas las dos.'
 ---
 
-LeetCode sirve para lo que sirve: repetir ejercicios, reconocer patrones, ganar velocidad de implementación y adquirir soltura con un cronómetro. Si tu principal dificultad es que todavía no reconoces las formas habituales de los problemas de arrays, grafos o programación dinámica, te conviene seguir practicando allí.
+LeetCode es bueno en una cosa: practicar repitiendo. Resuelves muchos problemas parecidos,
+empiezas a reconocer patrones típicos y escribes código más rápido con el reloj en contra. Si
+todavía te bloqueas con problemas normales de arrays, grafos o programación dinámica, sigue
+practicando.
 
-El problema es que una entrevista real no consiste solo en usar un editor de código.
+Pero una entrevista real es más que un editor de código. En una entrevista tienes que:
 
-Tienes que explicar tu enfoque antes de tenerlo del todo definido. Tienes que defender las compensaciones, responder preguntas de seguimiento, detectar casos límite sin que aparezca una pista en pantalla y mantener la coherencia cuando el entrevistador insiste en un punto débil. Eso es distinto de resolver tres problemas por separado.
+- explicar tu idea antes de tenerla del todo clara;
+- decir por qué elegiste un enfoque y no otro;
+- responder preguntas de seguimiento;
+- ver los casos límite sin que nadie te avise;
+- no perder el hilo cuando el entrevistador señala un punto débil.
 
-## Qué entrena bien LeetCode
+Resolver tres problemas a solas y en silencio no entrena nada de eso.
 
-- Reconocer rápidamente familias de problemas habituales.
-- Convertir una idea inicial en código funcional.
-- Medir la velocidad y la constancia tras muchas repeticiones.
-- Ganar confianza con la sintaxis y las estructuras de datos estándar.
+## Para qué sirve LeetCode
 
-## Qué no entrena bien LeetCode
+- Reconocer rápido los tipos de problema más comunes.
+- Convertir una idea aproximada en código que funciona.
+- Medir tu velocidad a lo largo de muchos intentos.
+- Soltarte con la sintaxis y las estructuras de datos estándar.
 
-- Estructurar las ideas verbalmente bajo presión.
-- Aclarar supuestos mientras otra persona participa.
-- Manejar las objeciones del entrevistador.
-- Ajustar el nivel de profundidad a la experiencia y las expectativas del puesto.
-- Recuperarse después de dar una respuesta parcialmente correcta.
+## Lo que LeetCode no enseña
 
-## Qué debería aportar una entrevista simulada con IA
+- Explicar con claridad lo que piensas cuando estás nervioso.
+- Comprobar tus suposiciones con otra persona.
+- Aguantar la duda: «¿Seguro? ¿Y si la entrada es enorme?»
+- Saber hasta dónde profundizar para tu nivel.
+- Recuperarte después de una respuesta que solo era medio correcta.
 
-Un buen entrevistador simulado no debería comportarse como un chatbot que te felicita por todo. Debería mantener su papel, insistir en las respuestas imprecisas, hacer la pregunta de seguimiento que esperabas evitar y pedirte que muestres tu razonamiento, no solo la respuesta final.
+## Qué añade una entrevista simulada
 
-Esa es la brecha que Mentarika busca cubrir: no reemplazar la práctica deliberada con problemas, sino convertir la preparación aislada en algo más parecido a la situación real.
+Un buen entrevistador de práctica no aplaude todo lo que dices. Mantiene su papel, pide detalles
+cuando una respuesta es vaga, hace justo la pregunta que querías evitar y quiere oír cómo llegaste
+a la respuesta, no solo la respuesta.
 
-## Una estrategia práctica de preparación
+Eso es lo que hace Mentarika. No sustituye la práctica con problemas: añade lo que a esa práctica
+le falta, la conversación.
 
-Si te estás preparando en serio para entrevistas, la estrategia suele ser:
+## Una rutina sencilla
 
-1. Resolver problemas para desarrollar memoria de patrones.
-2. Hacer entrevistas simuladas para detectar dónde se desmorona tu razonamiento al explicarlo en voz alta.
-3. Revisar la transcripción o el informe para encontrar puntos débiles recurrentes.
-4. Volver a ejercicios específicos, en vez de practicar al azar.
+1. Resuelve problemas para aprender los patrones típicos.
+2. Haz una entrevista simulada para ver dónde se cae tu explicación al decirla en voz alta.
+3. Lee el informe y apunta los puntos débiles que se repiten.
+4. Practica esos puntos débiles en lugar de problemas al azar.
 
-Ese ciclo es más lento que acumular problemas sin parar, pero se parece mucho más a la forma en que los candidatos realmente mejoran.
+Es más lento que resolver un problema tras otro, pero así es como la gente mejora de verdad en
+las entrevistas.
 
-Si quieres tener en un mismo lugar preguntas de seguimiento exigentes, puntuación y una ruta de estudio posterior a la sesión, consulta los [detalles del lanzamiento de Mentarika](/#waitlist).
+Mentarika es gratis en la web: [empezar una entrevista](https://app.mentarika.app). También hay
+pruebas de código con tests ocultos, separadas de la entrevista.

@@ -2,59 +2,58 @@
 title: 'How to answer “Tell me about yourself” as a software engineer'
 date: 2026-05-19
 locale: en
-summary: 'Most answers are either a resume dump or an awkward autobiography. The useful version is a tight framing of who you are as an engineer.'
+summary: 'Most answers are either a retelling of the résumé or a life story. A good one takes about a minute and tells the interviewer what kind of engineer you are.'
 ---
 
-"Tell me about yourself" sounds easy because it is open-ended.
+"Tell me about yourself" sounds easy because you can say anything. That is exactly why it goes
+wrong.
 
-That is exactly why it goes wrong.
+Some people retell their résumé year by year. Others go into details that do not help the
+interviewer understand who they are talking to.
 
-Candidates either recite their resume chronologically or drift into details that never help
-the interviewer understand what kind of engineer is sitting in front of them.
+## What the interviewer wants to know
 
-## What the interviewer actually wants
+The question is a way to start the conversation. In about a minute the interviewer wants to
+understand:
 
-They are usually trying to orient the conversation quickly:
+- what kind of work you have done;
+- roughly at what level;
+- what you know well;
+- what to ask you about next.
 
-- what kind of work you have done,
-- what level you seem to operate at,
-- what themes define your experience,
-- and where they might want to probe next.
+It is not about your life story. It is about who you are as an engineer.
 
-This is not a biography prompt. It is a positioning prompt.
+## A simple structure
 
-## A stronger structure
+1. **Now.** Your current role and what you work on. "I'm a backend developer at a fintech
+   company. I work on payments."
+2. **What you have done.** Two or three kinds of problems you solved. "I moved our payment
+   service out of the monolith and we cut failed payments by half."
+3. **Why this job.** What connects your experience to this role. "I want to work on systems
+   with heavy load, and that is what this team does."
 
-For most engineers, the answer should do three things:
+That is enough: 60 to 90 seconds.
 
-1. establish your current role or trajectory,
-2. highlight the kinds of problems you have worked on,
-3. point toward the strengths most relevant to this interview.
+## Common mistakes
 
-That usually means concise, directional, and slightly tailored.
+- Going through every job in order.
+- General words with no facts: "I'm a team player who is passionate about technology."
+- A lot about the companies, little about your own work.
+- A memorized text that sounds like reading your LinkedIn aloud.
 
-## Common weak versions
+## Give the interviewer something to ask about
 
-- Too chronological.
-- Too generic.
-- Too much company history, not enough engineering substance.
-- Too polished and unnatural.
+A good answer leaves clear threads to follow:
 
-If the answer sounds like you are reading your LinkedIn aloud, it is probably not doing the
-job.
+- a system you were responsible for;
+- a hard decision you made;
+- an area where you know a lot.
 
-## What good practice sounds like
+Then the next question is about something you know well, and the interview starts on your
+ground.
 
-A strong version sounds calm, intentional, and easy to build on. It gives the interviewer
-hooks:
+## Say it out loud
 
-- systems you owned,
-- kinds of teams you worked in,
-- trade-offs you handled,
-- or domains where you have depth.
-
-That creates a cleaner interview because the next question has somewhere real to go.
-
-This is one of those answers that feels trivial until you hear yourself say it out loud. Then
-you notice the extra sentences, the fuzzy transitions, and the missing point. That is why it
-is worth practicing under realistic conditions, not just drafting in a notes app.
+This answer seems trivial until you say it out loud. Then you hear the extra sentences, the
+pauses and the missing point. Say it a few times, record yourself on your phone, and cut
+what is not needed.

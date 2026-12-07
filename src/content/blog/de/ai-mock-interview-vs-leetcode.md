@@ -1,52 +1,57 @@
 ---
-title: 'KI-Probeinterview oder LeetCode: Was trainiert welches Tool wirklich?'
+title: 'KI-Probeinterview oder LeetCode: Was trainiert was?'
 date: 2026-05-19
 locale: de
-summary: 'LeetCode schärft die Umsetzungsgeschwindigkeit. Ein Probeinterview trainiert Struktur, Abwägungen und den Umgang mit Druck. Für eine gründliche Vorbereitung braucht man meist beides.'
+summary: 'LeetCode macht dich schneller beim Programmieren. Ein Probeinterview bringt dir bei, deine Gedanken zu erklären, während jemand nachfragt. Für eine echte Jobsuche brauchst du meist beides.'
 ---
 
-LeetCode ist gut in dem, was es gut kann: Wiederholung, Mustererkennung, Umsetzungsgeschwindigkeit und Sicherheit unter Zeitdruck. Wenn dein Engpass darin besteht, dass du typische Muster bei Arrays, Graphen oder dynamischer Programmierung noch nicht erkennst, solltest du es weiterhin nutzen.
+LeetCode ist gut in einer Sache: Üben durch Wiederholung. Du löst viele ähnliche Aufgaben,
+erkennst typische Muster und schreibst unter Zeitdruck schneller Code. Wenn du bei normalen
+Aufgaben zu Arrays, Graphen oder dynamischer Programmierung noch hängen bleibst, übe weiter.
 
-Das Problem: Ein echtes Interview besteht nicht nur aus einem Code-Editor.
+Ein echtes Interview ist aber mehr als ein Code-Editor. Dort musst du:
 
-Du musst deinen Ansatz erklären, bevor er vollständig ausgearbeitet ist. Du musst Abwägungen verteidigen, auf Rückfragen reagieren, Randfälle ohne Hinweis erkennen und schlüssig bleiben, wenn die interviewende Person eine Schwachstelle anspricht. Das ist eine andere Fähigkeit, als drei Aufgaben isoliert zu lösen.
+- deine Idee erklären, bevor sie ganz fertig ist;
+- sagen, warum du diesen Ansatz gewählt hast und nicht einen anderen;
+- auf Nachfragen antworten;
+- Randfälle ohne Hinweis bemerken;
+- ruhig bleiben, wenn der Interviewer auf eine Schwachstelle zeigt.
 
-## Was LeetCode gut trainiert
+Drei Aufgaben allein und schweigend zu lösen, trainiert nichts davon.
 
-- Kanonische Aufgabenfamilien schnell erkennen.
-- Eine grobe Idee in funktionierenden Code umsetzen.
-- Geschwindigkeit und Beständigkeit durch viele Wiederholungen messen.
-- Sicherheit mit Syntax und gängigen Datenstrukturen aufbauen.
+## Wofür LeetCode gut ist
 
-## Was LeetCode weniger gut trainiert
+- Typische Aufgabenarten schnell erkennen.
+- Aus einer groben Idee funktionierenden Code machen.
+- Die eigene Geschwindigkeit über viele Versuche messen.
+- Sicher werden mit Syntax und Standard-Datenstrukturen.
 
-- Eine klare mündliche Struktur unter Druck.
-- Annahmen im Austausch mit einer anderen Person klären.
-- Mit kritischen Rückfragen umgehen.
-- Die Ausführlichkeit an Seniorität und Rollenerwartungen anpassen.
-- Sich nach einer teilweise richtigen Antwort wieder fangen.
+## Was LeetCode nicht trainiert
 
-## Was ein KI-Probeinterview ergänzen sollte
+- Klar erklären, was du denkst, wenn du nervös bist.
+- Annahmen gemeinsam mit einer anderen Person prüfen.
+- Mit Zweifeln umgehen: „Sicher? Und wenn die Eingabe riesig ist?"
+- Einschätzen, wie tief die Antwort für dein Level gehen soll.
+- Weitermachen nach einer Antwort, die nur halb richtig war.
 
-Ein guter KI-Interviewer sollte sich nicht wie ein lobender Chatbot verhalten. Er sollte in
-seiner Rolle bleiben, bei vagen Antworten nachhaken, die naheliegende Rückfrage stellen, der
-du lieber ausweichen würdest, und dich dazu bringen, deine Überlegungen statt nur das
-Endergebnis zu zeigen.
+## Was ein Probeinterview dazugibt
 
-Genau für diese Lücke ist Mentarika gedacht: nicht als Ersatz für gezieltes Aufgabenlösen,
-sondern um isoliertes Lernen näher an eine echte Interviewsituation zu bringen.
+Ein guter Übungsinterviewer lobt nicht alles. Er bleibt in seiner Rolle, fragt nach, wenn eine
+Antwort vage ist, stellt genau die Frage, die du vermeiden wolltest, und will hören, wie du zur
+Antwort gekommen bist – nicht nur die Antwort.
 
-## Ein sinnvoller Vorbereitungsplan
+Genau das macht Mentarika. Es ersetzt das Aufgabenlösen nicht, sondern ergänzt, was dort fehlt:
+das Gespräch.
 
-Wenn du dich ernsthaft auf Interviews vorbereitest, sieht der Ablauf meist so aus:
+## Eine einfache Routine
 
-1. Mit Aufgabenwiederholungen Mustererkennung aufbauen.
-2. Probeinterviews nutzen, um herauszufinden, wo dein Denken beim Erklären ins Stocken gerät.
-3. Gesprächsprotokoll oder Bericht auf wiederkehrende Schwachstellen prüfen.
-4. Mit gezielten Übungen weitermachen, statt wahllos immer mehr Aufgaben zu bearbeiten.
+1. Löse Aufgaben, um die typischen Muster zu lernen.
+2. Mach ein Probeinterview, um zu sehen, wo deine Erklärung laut ausgesprochen auseinanderfällt.
+3. Lies den Bericht und notiere die Schwächen, die immer wieder auftauchen.
+4. Übe genau diese Schwächen statt zufälliger Aufgaben.
 
-Diese Schleife ist langsamer als endlos viele Aufgaben zu lösen, kommt aber der tatsächlichen
-Weiterentwicklung von Kandidatinnen und Kandidaten viel näher.
+Das ist langsamer als eine Aufgabe nach der anderen, aber so werden Menschen tatsächlich besser
+in Interviews.
 
-Wenn du Rückfragen unter Druck, Bewertung und einen Lernpfad nach der Sitzung an einem Ort
-suchst, findest du hier die [Details zum Start von Mentarika](/#waitlist).
+Mentarika ist im Web kostenlos: [Interview starten](https://app.mentarika.app). Coding-Aufgaben
+mit versteckten Tests gibt es dort auch, getrennt vom Interview.

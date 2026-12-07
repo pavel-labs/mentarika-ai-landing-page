@@ -1,56 +1,57 @@
 ---
-title: 'AI mock interview vs. LeetCode: what each tool actually trains'
+title: 'AI mock interview vs. LeetCode: what each one actually trains'
 date: 2026-05-19
 locale: en
-summary: 'LeetCode sharpens implementation speed. A mock interviewer stresses structure, trade-offs, and pressure. Serious prep usually needs both.'
+summary: 'LeetCode makes you faster at writing code. A mock interview teaches you to explain your thinking while someone asks questions. For a real job search you usually need both.'
 ---
 
-LeetCode is good at what it is good at: repetition, pattern recognition, implementation
-speed, and building fluency under a timer. If your bottleneck is "I still miss the common
-array / graph / DP shapes," you should keep using it.
+LeetCode is good at one thing: practice by repetition. You solve many similar problems, start
+to recognize common patterns and write code faster under a timer. If you still freeze on
+typical problems about arrays, graphs or dynamic programming, keep using it.
 
-The problem is that a real interview is not only a code editor.
+But a real interview is more than a code editor. In a real interview you have to:
 
-You need to explain your approach before it is fully formed. You need to defend trade-offs,
-react to follow-up questions, notice edge cases without a hint banner, and stay coherent
-when the interviewer pushes on a weak spot. That is a different skill from solving 3
-problems in isolation.
+- explain your idea before you have fully worked it out;
+- say why you chose one approach over another;
+- answer follow-up questions;
+- notice edge cases without a hint;
+- keep your thoughts together when the interviewer points at a weak spot.
 
-## What LeetCode trains well
+Solving three problems alone, in silence, does not train any of that.
 
-- Recognizing canonical problem families quickly.
+## What LeetCode is good for
+
+- Recognizing common types of problems quickly.
 - Turning a rough idea into working code.
-- Measuring speed and consistency over many repetitions.
-- Building confidence with syntax and standard data structures.
+- Measuring your speed over many attempts.
+- Getting comfortable with syntax and standard data structures.
 
-## What LeetCode does not train well
+## What LeetCode does not teach
 
-- Verbal structure under pressure.
-- Clarifying assumptions with another person in the loop.
-- Handling interviewer pushback.
-- Adjusting depth based on seniority and role expectations.
-- Recovering after a partially correct answer.
+- Explaining your thinking clearly when you are nervous.
+- Checking your assumptions with another person.
+- Handling doubt: "Are you sure? What if the input is huge?"
+- Choosing how deep to go for your level.
+- Recovering after an answer that was only half right.
 
-## What an AI mock interview should add
+## What a mock interview adds
 
-A good mock interviewer should not act like a congratulatory chatbot. It should stay in
-character, push on vague answers, ask the obvious follow-up you hoped to avoid, and make
-you show your reasoning instead of just your final answer.
+A useful mock interviewer does not praise everything you say. It stays in role, asks for
+details when an answer is vague, asks the question you hoped to skip, and wants to hear how
+you got to the answer, not just the answer.
 
-That is the gap Mentarika is built for. Not to replace deliberate problem practice, but to
-turn isolated prep into something closer to the actual room.
+That is what Mentarika does. It does not replace problem practice. It adds the part problem
+practice leaves out: the conversation.
 
-## The practical prep stack
+## A simple routine
 
-If you are interviewing seriously, the stack usually looks like this:
+1. Solve problems to learn the common patterns.
+2. Do a mock interview to find where your explanation falls apart when you say it out loud.
+3. Read the report and write down the weak spots that keep coming back.
+4. Practice those weak spots instead of solving random problems.
 
-1. Use problem reps to build pattern memory.
-2. Use mock interviews to expose where your thinking collapses when spoken out loud.
-3. Review the transcript or report for recurring weak spots.
-4. Go back to targeted drills instead of random grinding.
+This is slower than solving problem after problem, but it is closer to how people actually get
+better at interviews.
 
-That loop is slower than endless problem volume, but it is much closer to how candidates
-actually improve.
-
-If you want the follow-up pressure, the scoring, and the post-session study path in one
-place, see the [Mentarika launch details](/#waitlist).
+Mentarika is free on the web: [start an interview](https://app.mentarika.app). Coding
+assessments with hidden tests are there too, separate from the interview.

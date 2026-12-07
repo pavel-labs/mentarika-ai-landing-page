@@ -1,58 +1,65 @@
 ---
-title: 'Preparación para entrevistas conductuales de ingenieros de software'
+title: 'Cómo preparar la entrevista conductual si eres desarrollador'
 date: 2026-05-19
-summary: 'Las entrevistas conductuales no son una tarea secundaria y poco importante. Es donde muchos ingenieros brillantes parecen imprecisos, pasivos o menos experimentados de lo que son.'
 locale: es
+summary: 'Las preguntas sobre tu experiencia y tu forma de trabajar no son un trámite. Ahí es donde muchos buenos ingenieros suenan vagos o menos senior de lo que son. Así se preparan.'
 ---
 
-A menudo, los ingenieros no se preparan lo suficiente para las entrevistas conductuales porque no les parecen técnicas.
+Muchos desarrolladores no preparan las preguntas conductuales porque «no son técnicas». «Háblame
+de un conflicto.» «Háblame de un error.» Parece fácil.
 
-Es un error. Las rondas conductuales determinan si el panel confiará en ti ante la ambigüedad, la responsabilidad, los conflictos, el liderazgo y la toma de decisiones. En especial en los procesos para puestos sénior, no son un simple trámite: aportan información relevante.
+No es un trámite. Con estas preguntas la empresa ve si puede confiarte tareas poco claras,
+desacuerdos, responsabilidad y decisiones difíciles. En entrevistas senior suelen pesar tanto
+como la parte técnica.
 
-## Por qué incluso los buenos ingenieros tienen dificultades
+## Por qué aquí fallan buenos ingenieros
 
-El problema normalmente no es «no tengo historias que contar». Suele ser que:
+El problema rara vez es «no tengo historias». Suele ser uno de estos:
 
 - la historia es demasiado larga;
-- no queda claro cuál fue tu papel;
-- las compensaciones no se explican lo suficiente; o
-- el final no muestra qué cambió a raíz de tu decisión.
+- no queda claro qué hiciste tú y qué hizo el equipo;
+- no explicas por qué decidiste lo que decidiste;
+- la historia termina sin decir qué cambió gracias a ti.
 
-En otras palabras, la respuesta existe, pero no convence.
+La historia está, pero no se te ve en ella.
 
-## Cómo es realmente una buena preparación conductual
+## Qué preparar
 
-Prepararse bien consiste menos en memorizar discursos y más en desarrollar una estructura reutilizable.
+No memorices discursos. Prepara entre cinco y siete historias reales que puedas contar desde
+distintos ángulos. Entre todas deberían cubrir:
 
-Debes poder responder sobre:
+- un conflicto con un compañero o con tu responsable;
+- un fracaso o un error;
+- algo que llevaste de principio a fin;
+- convencer a personas que no dependían de ti;
+- decidir qué hacer primero cuando todo era urgente;
+- algo que aprendiste y ahora haces de otra manera.
 
-- conflictos;
-- fracasos;
-- responsabilidad;
-- influencia sin autoridad;
-- priorización bajo presión; y
-- aprendizaje a partir de un error,
+Una buena historia puede responder a varias preguntas.
 
-sin sonar como si siguieras un guion.
+## Qué escucha el entrevistador
 
-## La habilidad que realmente evalúan
+- ¿Puedes describir la situación en dos o tres frases?
+- ¿Sabes qué era lo más importante en ese momento?
+- ¿Explicas tu decisión y no solo el resultado?
+- ¿Cuentas lo que salió mal o solo hablas de tus éxitos?
 
-Por lo general, los paneles se fijan en algunos aspectos:
+## Una estructura sencilla
 
-- ¿Puedes plantear la situación con claridad?
-- ¿Sabes qué era importante en ese momento?
-- ¿Puedes explicar cómo tomaste tu decisión?
-- ¿Demuestras reflexión y no solo autopromoción?
+Situación → qué hiciste → por qué → qué pasó → qué harías distinto.
 
-Por eso las respuestas conductuales mejoran con la repetición y las preguntas exigentes. Necesitas a alguien que interrumpa las partes imprecisas y te ayude a llegar a una versión más clara.
+La situación, breve. La mayor parte del tiempo, para lo que hiciste y por qué. Di «yo» cuando
+hablas de ti y «nosotros» cuando hablas del equipo.
 
-## Un ciclo de práctica mejor
+## Cómo practicar
 
-1. Prepara un pequeño repertorio de historias, no veinte.
-2. Practica contarlas desde distintos ángulos.
-3. Elimina los detalles pasivos y destaca tus decisiones.
-4. Pon a prueba las partes débiles con preguntas de seguimiento.
+1. Escribe cada historia en pocas líneas, no como un texto completo.
+2. Cuéntala en voz alta y mide el tiempo. Apunta a unos dos minutos.
+3. Quita los detalles que no ayudan a la idea principal.
+4. Pide a alguien que te interrumpa con preguntas: «¿Por qué no hiciste simplemente…?», «¿Qué
+   opinó tu responsable?». Ahí aparecen las partes débiles.
 
-Eso es lo que se les escapa a quienes solo ensayan mentalmente por su cuenta.
+Ese último paso es el que se salta quien solo ensaya mentalmente.
 
-Mentarika está diseñada principalmente para entrevistas técnicas simuladas, pero el principio general es el mismo: la práctica resulta útil cuando alguien cuestiona la respuesta con la que esperabas salir del paso.
+Las entrevistas de Mentarika son sobre todo técnicas, pero la idea es la misma: practicar sirve
+cuando alguien hace la pregunta de seguimiento que querías evitar.
