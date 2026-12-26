@@ -1,37 +1,30 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { Resvg } from '@resvg/resvg-js';
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { generateOpenGraphImage } from 'astro-og-canvas';
-import { SITE } from '../../consts';
-import { LOCALES, getDict, type Locale } from '../../i18n';
+import satori, { type Font } from 'satori';
+import { CARD, CARD_SCRIPTS, socialCard } from '../../features/social-card/card';
+import { LOCALES, type Locale } from '../../i18n';
 
-// One build-time social card per locale → /og/<locale>.png. Shared links render a
-// native-language card (SVG OG doesn't render on Slack/iMessage/LinkedIn/X).
+// One picture per language, drawn at build time: /og/<locale>.png. Slack, LinkedIn and the rest do
+// not show SVG.
 export const getStaticPaths: GetStaticPaths = () =>
   LOCALES.map((locale) => ({ params: { locale } }));
 
-export const GET: APIRoute = async ({ params }) => {
-  const locale = params.locale as Locale;
-  const t = getDict(locale).meta;
+const FONT_FILES = resolve('node_modules/@fontsource/geist/files');
+const fonts = CARD_SCRIPTS.flatMap((script) =>
+  ([400, 600] as const).map(
+    (weight): Font => ({
+      name: script,
+      weight,
+      data: readFileSync(`${FONT_FILES}/geist-${script}-${String(weight)}-normal.woff`),
+    }),
+  ),
+);
 
-  const png = await generateOpenGraphImage({
-    title: `${SITE.name} · ${t.tagline}`,
-    description: t.description,
-    bgGradient: [
-      [247, 248, 244],
-      [238, 241, 233],
-    ],
-    border: { color: [43, 97, 59], width: 10, side: 'inline-start' },
-    padding: 80,
-    font: {
-      title: { color: [24, 32, 25], size: 80, weight: 'Bold', lineHeight: 1.1 },
-      description: { color: [83, 95, 83], size: 32, lineHeight: 1.35 },
-    },
-    format: 'PNG',
-  });
+export const GET: APIRoute<never, { locale: Locale }> = async ({ params }) => {
+  const svg = await satori(socialCard(params.locale), { ...CARD, fonts });
+  const png = new Resvg(svg).render().asPng();
 
-  return new Response(png, {
-    headers: {
-      'Content-Type': 'image/png',
-      'Cache-Control': 'public, max-age=86400',
-    },
-  });
+  return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
 };

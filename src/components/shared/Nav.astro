@@ -1,76 +1,106 @@
 ---
 import { SITE } from '../../consts';
-import { getDict, resolveNavHref, type Locale } from '../../i18n';
-import { marketingLabels, marketingLanding, marketingLinks } from '../../marketing/content';
+import { getDict, localeHome, resolveNavHref, type Locale } from '../../i18n';
+import { landingContent, withFeature } from '../../marketing/content';
+import type { IMarketingLanding, MarketingEvent } from '../../marketing/types.generated';
 import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+import LanguageLinks from './LanguageLinks.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import StartLink from './StartLink.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   locale: Locale;
+  /** '#main' on the home page itself, the home page's address everywhere else. */
   homeHref?: string;
+  /** Where the language menu leads when this page does not exist in every language. */
+  languagePath?: string;
+  /** The home page as the CMS describes it. */
+  content?: IMarketingLanding;
 }
-const { locale, homeHref = '#main' } = Astro.props;
+const {
+  locale,
+  homeHref = localeHome(locale),
+  languagePath,
+  content = landingContent(locale),
+} = Astro.props;
 const t = getDict(locale);
-const content = marketingLanding(locale);
-const labels = marketingLabels(locale);
-const webAppUrl = (content?.links ?? marketingLinks(locale)).webAppUrl;
-const blogLink = t.nav.find((link) => link.href === '/blog');
-const nav = content
-  ? [
-      { label: labels.products, href: '#product' },
-      { label: t.pricing.eyebrow, href: '#pricing' },
-      ...(blogLink ? [blogLink] : []),
-    ]
-  : t.nav;
-const resolveHref = (href: string) => resolveNavHref(locale, homeHref, href);
-const eventFor = (href: string) =>
-  href === '#pricing'
-    ? 'pricing_cta'
-    : href.startsWith('/enterprise')
-      ? 'enterprise_cta'
-      : undefined;
+// The interview is a section of the home page and the teams page belongs to a feature: when the CMS
+// switches one of them off, its link goes too.
+const FEATURES: Record<string, IMarketingLanding['features'][number]['id']> = {
+  '#interview': 'mock-interviews',
+  '/sample-report': 'mock-interviews',
+  '/enterprise': 'enterprise',
+};
+const EVENTS: Record<string, MarketingEvent> = {
+  '#pricing': 'pricing_cta',
+  '/enterprise': 'enterprise_cta',
+};
+const links = withFeature(
+  t.nav.map((link) => ({ ...link, feature: FEATURES[link.href] })),
+  content,
+).map(({ label, href, feature }) => {
+  const target = resolveNavHref(locale, homeHref, href);
+
+  return {
+    label,
+    feature,
+    href: target,
+    event: EVENTS[href],
+    current: target === Astro.url.pathname ? ('page' as const) : undefined,
+  };
+});
 ---
 
 <header class="nav">
   <div class="container nav__row">
-    <a href={homeHref} class="brand" aria-label={`${SITE.name} home`}>
-      <span class="brand__mark">
-        <BrandMark />
-      </span>
-      <span>{SITE.name}</span>
+    <a href={homeHref} class="brand" aria-label={t.header.home}>
+      <span class="brand__mark"><BrandMark /></span>
+      {SITE.name}
     </a>
-    <nav class="links" aria-label="Primary">
-      {nav.map((link) => (
-        <a href={resolveHref(link.href)} data-marketing-event={eventFor(link.href)}>
-          {link.label}
-        </a>
+
+    <nav class="nav__links" aria-label={t.a11yMenu}>
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={link.current}
+          data-marketing-event={link.event}
+          data-feature={link.feature}>{link.label}</a
+        >
       ))}
     </nav>
-    <div class="nav__end">
-      <LanguageSwitcher locale={locale} />
-      {webAppUrl ? (
-        <a class="pill nav__launch" href={webAppUrl} data-marketing-event="web_app_cta">
-          <span class="dot" aria-hidden="true" />
-          {t.meta.launchLabel}
-        </a>
-      ) : (
-        <span class="pill nav__launch">
-          <span class="dot" aria-hidden="true" />
-          {t.meta.launchLabel}
-        </span>
-      )}
-      <details class="menu">
-        <summary class="menu__btn" aria-label={t.a11yMenu}>
-          <span class="menu__bars" aria-hidden="true"></span>
+
+    <div class="nav__tools">
+      <div class="nav__settings">
+        <LanguageSwitcher locale={locale} path={languagePath} />
+        <ThemeToggle locale={locale} />
+      </div>
+      <StartLink locale={locale} class="nav__start" />
+      <details class="nav__menu" data-menu>
+        <summary aria-label={t.a11yMenu}>
+          <Icon name="menu" class="nav__open" />
+          <Icon name="close" class="nav__close" />
         </summary>
-        <div class="menu__panel">
+        <div class="nav__panel">
           <nav aria-label={t.a11yMenu}>
-            {nav.map((link) => (
-              <a href={resolveHref(link.href)} data-marketing-event={eventFor(link.href)}>
-                {link.label}
-              </a>
+            {links.map((link) => (
+              <a
+                class="nav__panel-link"
+                href={link.href}
+                aria-current={link.current}
+                data-marketing-event={link.event}
+                data-feature={link.feature}>{link.label}</a
+              >
             ))}
           </nav>
+          <div class="nav__panel-settings">
+            <div>
+              <p class="small">{t.header.language}</p>
+              <LanguageLinks locale={locale} path={languagePath} />
+            </div>
+            <ThemeToggle locale={locale} />
+          </div>
         </div>
       </details>
     </div>
@@ -78,19 +108,7 @@ const eventFor = (href: string) =>
 </header>
 
 <script>
-  document.querySelectorAll<HTMLDetailsElement>('details.menu').forEach((menu) => {
-    menu.addEventListener('click', (event) => {
-      if ((event.target as HTMLElement).closest('.menu__panel a')) menu.open = false;
-    });
-    document.addEventListener('click', (event) => {
-      if (!menu.contains(event.target as Node)) menu.open = false;
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !menu.open) return;
-      menu.open = false;
-      menu.querySelector<HTMLElement>('summary')?.focus();
-    });
-  });
+  import './menus';
 </script>
 
 <style>
@@ -98,142 +116,138 @@ const eventFor = (href: string) =>
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--surface);
     border-bottom: 1px solid var(--line);
+    background: var(--surface);
   }
   .nav__row {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 2rem;
-    min-height: 5rem;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    min-height: 4rem;
   }
   .brand {
     display: inline-flex;
     flex: none;
     align-items: center;
-    gap: 0.55rem;
-    font-size: 1.55rem;
-    font-weight: 750;
-    letter-spacing: -0.065em;
+    gap: 0.6rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
   .brand__mark {
-    width: 1.8rem;
-    color: var(--accent-ink);
+    width: 1.75rem;
   }
-  .links {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(1rem, 2vw, 1.8rem);
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-  .links a {
-    padding-block: 0.8rem;
-    text-align: center;
-    line-height: 1.35;
-  }
-  .links a:hover {
-    color: var(--accent-ink);
-  }
-  .nav__end {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 1rem;
-  }
-  .nav__launch {
-    max-width: 13rem;
-  }
-  a.nav__launch {
-    text-decoration: none;
-    transition: border-color 0.15s ease;
-  }
-  a.nav__launch:hover {
-    border-color: var(--accent);
-  }
-  .menu {
+  .nav__links {
     display: none;
+    gap: 0.25rem;
+    font-size: 0.9375rem;
   }
-  .menu__btn {
-    list-style: none;
+  .nav__links a {
+    padding: 0.5rem 0.7rem;
+    border-radius: var(--radius-s);
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .nav__links a:hover {
+    background: var(--surface-subtle);
+    color: var(--text);
+  }
+  .nav__links a[aria-current] {
+    color: var(--text);
+    font-weight: 550;
+  }
+  .nav__tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+  .nav__settings {
+    display: none;
+    align-items: center;
+  }
+  .nav__tools :global(.nav__start) {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.9rem;
+    white-space: nowrap;
+  }
+  @media (max-width: 24rem) {
+    .nav__row {
+      gap: 0.5rem;
+    }
+    .nav__tools :global(.nav__start) {
+      padding-inline: 0.7rem;
+      font-size: 0.875rem;
+    }
+  }
+  /* No room for the longer languages. The same button is right below, at the top of the page. */
+  @media (max-width: 21.5rem) {
+    .nav__tools :global(.nav__start) {
+      display: none;
+    }
+  }
+  .nav__menu summary {
     display: grid;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    border: 1px solid var(--line);
-    border-radius: 50%;
+    margin-right: -0.6rem;
+    border-radius: var(--radius);
+    list-style: none;
     cursor: pointer;
   }
-  .menu__btn::-webkit-details-marker {
+  .nav__menu summary::-webkit-details-marker {
     display: none;
   }
-  .menu__bars,
-  .menu__bars::after {
+  .nav__menu :global(.nav__close),
+  .nav__menu[open] :global(.nav__open) {
+    display: none;
+  }
+  .nav__menu[open] :global(.nav__close) {
     display: block;
-    width: 1.1rem;
-    height: 1.5px;
-    background: var(--text);
   }
-  .menu__bars {
-    transform: translateY(-3px);
-  }
-  .menu__bars::after {
-    content: '';
-    transform: translateY(6px);
-  }
-  .menu[open] .menu__bars {
-    transform: rotate(45deg);
-  }
-  .menu[open] .menu__bars::after {
-    transform: rotate(-90deg);
-  }
-  .menu__panel {
+  .nav__panel {
     position: absolute;
-    top: calc(100% - 1px);
-    inset-inline: 0;
-    padding: 1.25rem var(--gutter) 1.5rem;
+    inset: 100% 0 auto;
+    display: grid;
+    gap: 1.5rem;
+    max-height: calc(100vh - 4rem);
+    padding: 0.75rem var(--gutter) 1.5rem;
+    border-block: 1px solid var(--line);
     background: var(--surface);
-    border-bottom: 1px solid var(--line-strong);
-    box-shadow: 0 24px 32px -24px #18201930;
+    overflow-y: auto;
   }
-  .menu:not([open]) > .menu__panel {
+  .nav__menu:not([open]) > .nav__panel {
     display: none;
   }
-  .menu__panel nav {
-    display: grid;
-    gap: 0.3rem;
-  }
-  .menu__panel a {
-    padding: 0.9rem 0;
+  .nav__panel-link {
+    display: flex;
+    align-items: center;
+    min-height: 3.25rem;
     border-bottom: 1px solid var(--line);
-    font-size: 1.15rem;
+    font-size: 1.0625rem;
     font-weight: 550;
   }
-  @media (max-width: 1200px) {
-    .nav__launch {
-      display: none;
-    }
+  .nav__panel-settings {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
   }
-  @media (max-width: 1000px) {
-    .links {
-      display: none;
-    }
-    .menu {
-      display: block;
-    }
+  .nav__panel-settings > div {
+    flex: 1;
   }
-  @media (max-width: 520px) {
-    .nav__row {
-      min-height: 4.5rem;
-      gap: 0.5rem;
+  .nav__panel-settings :global(.languages) {
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    margin-inline: -0.75rem;
+  }
+  @media (min-width: 64rem) {
+    .nav__links,
+    .nav__settings {
+      display: flex;
     }
-    .brand {
-      font-size: 1.35rem;
-    }
-    .nav__end {
-      gap: 0.4rem;
+    .nav__menu {
+      display: none;
     }
   }
 </style>

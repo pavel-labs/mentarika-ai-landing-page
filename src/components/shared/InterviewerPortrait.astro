@@ -1,0 +1,63 @@
+---
+import type { InterviewerId } from '../../product';
+import { PORTRAITS } from './portraits';
+
+interface Props {
+  interviewer?: InterviewerId;
+  /** Edge length in pixels. A small portrait is cropped to the head, as in the app. */
+  size?: number;
+}
+const { interviewer = 'google-style', size = 40 } = Astro.props;
+const face = PORTRAITS[interviewer];
+---
+
+{/* Decorative: the name always stands next to it. */}
+<svg
+  class="portrait"
+  width={size}
+  height={size}
+  viewBox={size <= 56 ? '15 9 66 66' : '0 0 96 96'}
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect width="96" height="96" fill={face.backdrop}></rect>
+  <path d={face.hairBackPath} fill={face.hair}></path>
+  <path d="M10 98 C10 80 24 72 40 69 L56 69 C72 72 86 80 86 98 Z" fill={face.clothes}></path>
+  <path d="M40 57 L56 57 L56 69 C56 77 40 77 40 69 Z" fill={face.skinShade}></path>
+  <path d={face.collarPath} fill={face.collar}></path>
+  <ellipse cx="31.6" cy="44.4" rx="3" ry="3.9" fill={face.skinShade}></ellipse>
+  <ellipse cx="64.4" cy="44.4" rx="3" ry="3.9" fill={face.skinShade}></ellipse>
+  <path
+    d="M32 38 C32 27 39 22 48 22 C57 22 64 27 64 38 C64 52 58 62.5 48 62.5 C38 62.5 32 52 32 38 Z"
+    fill={face.skin}></path>
+  <path d={face.hairFrontPath} fill={face.hair}></path>
+  <g fill="none" stroke-linecap="round">
+    <path
+      d="M37.4 37.8 Q41 35.8 44.2 37.4 M51.8 37.4 Q55 35.8 58.6 37.8"
+      stroke={face.brows}
+      stroke-width="1.7"></path>
+    <path
+      d="M48 44 C47.5 46.6 46.7 48 48.5 48.6"
+      stroke={face.skinShade}
+      stroke-width="1.5"></path>
+    <path d="M43 53 Q48 56.6 53 53" stroke={face.lips} stroke-width="1.7"></path>
+    {face.glasses && (
+      <path
+        d="M35.2 43 a5.8 5.2 0 1 0 11.6 0 a5.8 5.2 0 1 0 -11.6 0 M49.2 43 a5.8 5.2 0 1 0 11.6 0 a5.8 5.2 0 1 0 -11.6 0 M46.8 42.4 Q48 41.4 49.2 42.4"
+        stroke={face.glasses}
+        stroke-width="1.4"
+      />
+    )}
+  </g>
+  <g fill="#241c18">
+    <ellipse cx="41" cy="43" rx="1.9" ry="2.2"></ellipse>
+    <ellipse cx="55" cy="43" rx="1.9" ry="2.2"></ellipse>
+  </g>
+</svg>
+
+<style>
+  .portrait {
+    flex: none;
+    border-radius: 50%;
+  }
+</style>

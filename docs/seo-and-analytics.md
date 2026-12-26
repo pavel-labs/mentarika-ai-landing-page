@@ -8,23 +8,22 @@ self-canonical, Open Graph/Twitter image alt text, language alternates and JSON-
 descriptions are editorial inputs, not keyword-stuffing templates. The favicon and generated PNG
 icon set use the same Mentarika mark and colors as the main app. Icon URLs use a content hash
 from the source SVG, including icons in the generated web manifest, so a changed icon
-automatically gets fresh cache keys at build time. The visible roles section
-supports the broader topic.
+automatically gets fresh cache keys at build time. The roles are named above the heading and in
+the interview setup of the home page.
 
 Keyword framework (intent hypotheses, not measured search-volume claims):
 
 | Audience | Primary intent | Supporting terms | Destination |
 | --- | --- | --- | --- |
-| Shared | AI skills practice | AI tutor, professional skills assessment, evidence-based feedback | Home and multi-profession article |
+| Shared | AI interview practice | mock interview, interview feedback, practice for one job posting | Home, sample report |
 | Developer | AI technical interview practice | system design, code review, algorithms | Interview section and existing technical guides |
 | QA | QA interview practice | test scenarios, API testing, bug reporting, automation strategy | QA practice guide |
-| Business/finance | business consultant interview practice | cash flow, KPIs, unit economics, business translation | Multi-profession article, consulting scenario section |
+| DevOps, analysts, product managers | interview practice for the role | incident response, SQL and metrics, prioritization | Multi-profession article |
 
-The English article `ai-skills-practice-for-developers-qa-and-consultants` includes role-specific
-H2/H3 sections, internal links and a CTA to the configured access options. The blog template
-supplies the single H1. Existing single-language canonical handling applies to localized wrappers;
-translate and publish distinct CMS articles before advertising translated article content.
-CMS overrides already published may retain older SEO text: review them in Marketing → Landing.
+The article `ai-skills-practice-for-developers-qa-and-consultants` ("Interview practice beyond
+coding") includes role-specific H2/H3 sections, internal links and a CTA to the app. The blog
+template supplies the single H1. CMS overrides already published may retain older SEO text: review
+them in Website → Landing page → Search & sharing of the admin console.
 
 Validate production canonical origin, robots, sitemap and rendered article metadata after deploy.
 Submit the sitemap to Search Console and use actual impressions/queries to refine the framework;
@@ -60,14 +59,14 @@ site-wide analytics opt-in. Before consent, the page does not request the tracki
 send events. The consent UI is a small entry point; internal and provider analytics are separate
 dynamic imports and are not downloaded until consent is granted. The choice is stored as
 `mentarika.analytics-consent.v1` in local storage so it can be remembered on later visits; a
-persistent privacy-settings button lets visitors change it.
+privacy-settings button in the footer of every page lets visitors change it.
 Rejecting after previously allowing analytics records the choice and reloads the page so loaded
 third-party code does not continue on that document. DNT/GPC still disables analytics even after
 consent. This is a technical consent control, not a substitute for jurisdiction-specific legal
 review.
 
-The language switcher stores an explicit selection as `mentarika.locale` in local storage.
-Neither value is a cookie. Internal event requests contain only the event name and locale in
+The language menu stores an explicit selection as `mentarika.locale` and the theme button as
+`mentarika.theme` in local storage. None of these values is a cookie. Internal event requests contain only the event name and locale in
 their JSON body and use `credentials: omit`; available names are defined in
 `src/marketing/types.generated.ts`. This does not establish what cookies or server-side logs
 may be used by hosting, the API, or a third-party analytics provider. The privacy notice should
@@ -98,6 +97,10 @@ admin explicitly. Old landing bundles cannot honor the new switch. Changes apply
 page loads after normal backend runtime-cache refresh. Removing a script element cannot undo
 listeners or requests from already executed vendor code, so there is no claim of live shutdown.
 CMS preview pages keep analytics disabled. API CORS must allow the landing origin as before.
+
+The Content-Security-Policy lists the hosts of both providers
+(`scripts/content-security-policy.mjs`). A new provider, or a new host of these two, has to be added
+there, or the browser blocks it.
 
 References: [Umami configuration](https://docs.umami.is/docs/tracker-configuration),
 [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/).

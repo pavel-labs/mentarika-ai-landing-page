@@ -3,6 +3,7 @@ import { en } from './en';
 import { es } from './es';
 import { pl } from './pl';
 import { ru } from './ru';
+import { typesetAll } from './typeset';
 import type { Dict } from './types';
 
 export type { Dict } from './types';
@@ -12,7 +13,13 @@ export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = 'en';
 
-const dictionaries: Record<Locale, Dict> = { en, de, es, ru, pl };
+const dictionaries: Record<Locale, Dict> = {
+  en: typesetAll(en, 'en'),
+  de: typesetAll(de, 'de'),
+  es: typesetAll(es, 'es'),
+  ru: typesetAll(ru, 'ru'),
+  pl: typesetAll(pl, 'pl'),
+};
 
 export function isLocale(value: string): value is Locale {
   return (LOCALES as readonly string[]).includes(value);
@@ -22,10 +29,17 @@ export function getDict(locale: Locale): Dict {
   return dictionaries[locale];
 }
 
+// Puts values into the `{name}` places of a translated string.
+export function fill(text: string, values: Readonly<Record<string, string | number>>): string {
+  return text.replace(/\{(\w+)\}/g, (place, name: string) => String(values[name] ?? place));
+}
+
 // localStorage key holding an explicit language choice (written by the language
 // switcher). Its presence is what stops the browser-language auto-redirect from
 // overriding a decision the visitor already made.
 export const LOCALE_STORAGE_KEY = 'mentarika.locale';
+// The same for the light or dark theme. Without it the page follows the system setting.
+export const THEME_STORAGE_KEY = 'mentarika.theme';
 
 // Picks the best supported locale for a browser's language list ("ru-RU", "de-AT", …).
 // Region subtags are ignored, order is honoured, and an unsupported list yields null so

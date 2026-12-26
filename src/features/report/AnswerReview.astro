@@ -1,0 +1,91 @@
+---
+import BandLabel from '../../components/shared/BandLabel.astro';
+import { getDict, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+  /** Also the follow-up question and the second attempt. */
+  full?: boolean;
+}
+const { locale, full = false } = Astro.props;
+const r = getDict(locale).report;
+const { review } = r;
+---
+
+<div class="review">
+  <h3 class="h3">{r.reviewTitle}</h3>
+  <p class="review__question">{review.question}</p>
+  <blockquote>{review.answer}</blockquote>
+  <p class="review__verdict">
+    <BandLabel locale={locale} band={review.band} />
+    {review.note}
+  </p>
+  <div>
+    <h4 class="review__title">{review.strongerTitle}</h4>
+    <ul>
+      {review.stronger.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+  {full && (
+    <>
+      <div class="review__part">
+        <h4 class="review__title">{review.followUpTitle}</h4>
+        <p class="review__question">{review.followUp}</p>
+        <blockquote>{review.followUpAnswer}</blockquote>
+        <p class="review__verdict">
+          <BandLabel locale={locale} band={review.followUpBand} />
+          {review.followUpNote}
+        </p>
+      </div>
+      <div class="review__part">
+        <h4 class="review__title">{review.retryTitle}</h4>
+        <blockquote>{review.retry}</blockquote>
+        <p class="review__verdict">
+          <BandLabel locale={locale} band={review.retryBand} />
+        </p>
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .review,
+  .review__part {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .review {
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  .review__part {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .review__question {
+    font-weight: 550;
+  }
+  .review blockquote {
+    padding-left: 1rem;
+    border-left: 2px solid var(--line-strong);
+    color: var(--text-muted);
+  }
+  .review__verdict {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.75rem;
+  }
+  .review__title {
+    color: var(--text-soft);
+    font-size: 0.875rem;
+    font-weight: 550;
+  }
+  .review ul {
+    margin-top: 0.35rem;
+    padding-left: 1.15rem;
+    list-style: disc;
+  }
+  .review li + li {
+    margin-top: 0.25rem;
+  }
+</style>

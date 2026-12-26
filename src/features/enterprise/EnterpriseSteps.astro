@@ -1,0 +1,56 @@
+---
+import SectionHead from '../../components/shared/SectionHead.astro';
+import { getDict, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { steps } = getDict(locale).enterprise;
+---
+
+<section class="section" aria-labelledby="steps-title">
+  <div class="container">
+    <SectionHead id="steps-title" heading={steps.heading} />
+    <ol class="steps">
+      {steps.items.map((step) => (
+        <li>
+          <h3 class="h3">{step.title}</h3>
+          <p>{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    border-bottom: 1px solid var(--line);
+    counter-reset: step;
+  }
+  .steps li {
+    position: relative;
+    display: grid;
+    gap: 0.25rem 2rem;
+    padding: 1.1rem 0 1.1rem 2.5rem;
+    border-top: 1px solid var(--line);
+    counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 1.1rem;
+    left: 0;
+    color: var(--text-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .steps p {
+    color: var(--text-muted);
+  }
+  @media (min-width: 60rem) {
+    .steps li {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+      align-items: baseline;
+    }
+  }
+</style>

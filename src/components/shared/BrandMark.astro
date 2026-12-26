@@ -1,9 +1,24 @@
-<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  <rect class="brand-mark__tile" width="48" height="48" rx="11"></rect>
   <path
-    d="M5 25V7l11 11L27 7v18M5 7l11 18L27 7"
-    stroke="currentColor"
-    stroke-width="3.2"
+    d="M12 34V15l12 13 12-13"
+    fill="none"
+    stroke="#c4d9a4"
+    stroke-width="4.5"
     stroke-linecap="round"
-    stroke-linejoin="round"
-  />
+    stroke-linejoin="round"></path>
+  <circle cx="36" cy="33" r="3" fill="#c4d9a4"></circle>
 </svg>
+
+<style>
+  .brand-mark {
+    width: 100%;
+    height: auto;
+  }
+  .brand-mark__tile {
+    fill: #193629;
+  }
+  :global([data-theme='dark']) .brand-mark__tile {
+    fill: #232a22;
+  }
+</style>

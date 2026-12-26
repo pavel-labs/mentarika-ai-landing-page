@@ -1,0 +1,81 @@
+---
+import { getDict, localePath, type Locale } from '../../i18n';
+import type { IMarketingFeature } from '../../marketing/types.generated';
+import FeatureImage from './FeatureImage.astro';
+
+interface Props {
+  locale: Locale;
+  feature: IMarketingFeature;
+}
+const { locale, feature } = Astro.props;
+const b = getDict(locale).teamsBand;
+---
+
+<section class="section teams" id="teams" aria-labelledby="teams-title">
+  <div class="container teams__grid">
+    <div class="teams__copy">
+      <p class="teams__status">{b.status}</p>
+      <h2 class="h2" id="teams-title" data-preview={`features.${feature.id}.title`}>
+        {feature.title}
+      </h2>
+      <p class="lede" data-preview={`features.${feature.id}.description`}>{feature.description}</p>
+      <a
+        class="btn btn--quiet"
+        href={localePath(locale, 'enterprise')}
+        data-marketing-event="enterprise_cta">{b.cta}</a
+      >
+    </div>
+    <FeatureImage feature={feature}>
+      <dl class="teams__points">
+        {b.points.map((point) => (
+          <div>
+            <dt>{point.title}</dt>
+            <dd>{point.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </FeatureImage>
+  </div>
+</section>
+
+<style>
+  .teams__grid {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .teams__copy {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 1.1rem;
+  }
+  .teams__status {
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius-s);
+    background: var(--warn-soft);
+    color: var(--warn);
+    font-size: 0.8125rem;
+    font-weight: 550;
+  }
+  .teams__points > div {
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+  .teams__points > div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .teams__points dt {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+  .teams__points dd {
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  @media (min-width: 60rem) {
+    .teams__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(3rem, 7vw, 6rem);
+    }
+  }
+</style>

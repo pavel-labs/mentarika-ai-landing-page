@@ -1,0 +1,36 @@
+---
+import PageHead from '../../components/shared/PageHead.astro';
+import { formatPostDate } from '../../content/post-date';
+import { fill, getDict, localePath, type Locale } from '../../i18n';
+import { typeset } from '../../i18n/typeset';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  summary: string;
+  date: Date;
+  minutes: number;
+  author?: string;
+}
+const { locale, title, summary, date, minutes, author } = Astro.props;
+const { blog } = getDict(locale).contentHub;
+---
+
+<PageHead
+  title={typeset(title, locale)}
+  titleField="title"
+  lede={typeset(summary, locale)}
+  ledeField="excerpt"
+>
+  <a slot="before" class="link" href={localePath(locale, 'blog')}>{blog.label}</a>
+  <p class="small">
+    {author && (
+      <>
+        <span data-preview="author">{author}</span> ·
+      </>
+    )}
+    <time datetime={date.toISOString()} data-preview="date">{formatPostDate(date, locale)}</time>
+    · <span data-preview="minutes">{fill(blog.minutes, { n: minutes })}</span>
+  </p>
+  <slot />
+</PageHead>

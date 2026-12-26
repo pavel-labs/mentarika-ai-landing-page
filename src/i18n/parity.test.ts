@@ -53,7 +53,11 @@ function shapeDiffs(ref: unknown, cand: unknown, path = ''): string[] {
 
 describe('translation parity (vs English reference)', () => {
   it.each(TRANSLATED)('%s matches the English dictionary shape exactly', (locale) => {
-    expect(shapeDiffs(en, getDict(locale))).toEqual([]);
+    // Technologies that keep their name in a language are not listed there; the type knows the rest.
+    const { technologies: _, ...translation } = getDict(locale);
+    const { technologies: __, ...reference } = en;
+
+    expect(shapeDiffs(reference, translation)).toEqual([]);
   });
 
   it.each(TRANSLATED)('%s does not leave key headline fields in English', (locale) => {

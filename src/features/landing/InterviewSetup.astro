@@ -1,0 +1,441 @@
+---
+import InterviewerPortrait from '../../components/shared/InterviewerPortrait.astro';
+import { fill, getDict, localeHome, type Locale } from '../../i18n';
+import { marketingLinks } from '../../marketing/content';
+import {
+  DEFAULT_SETUP,
+  INTERVIEWERS,
+  LENGTHS,
+  LEVELS,
+  ROLES,
+  stageMinutes,
+} from '../../product';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDict(locale);
+const i = t.interview;
+const { plan } = i;
+
+// The names of the fields are the app's own: its setup screen opens with these choices made.
+const webAppUrl = marketingLinks(locale).webAppUrl;
+const action = webAppUrl
+  ? new URL('/interview/setup', webAppUrl).href
+  : `${localeHome(locale)}#waitlist`;
+
+const minutes = (n: number) => fill(i.minutes, { n });
+const stageTimes = (length: (typeof LENGTHS)[number]) => {
+  const stage = stageMinutes(length);
+
+  return [
+    plan.firstAnswer,
+    fill(plan.until, { n: stage.technical }),
+    fill(plan.until, { n: stage.deepDive }),
+    fill(plan.last, { n: stage.closing }),
+  ];
+};
+// Everything the plan can say is on the page; the script shows the parts that match the choice.
+// Without scripts it could not follow the choice, so only the button is left.
+const when = (field: string, value: string, chosen: string) => ({
+  'data-when': `${field}=${value}`,
+  hidden: value !== chosen,
+});
+---
+
+<interview-setup>
+  <form class="setup panel" method="get" action={action}>
+    <div class="setup__choices">
+      <fieldset>
+        <legend class="setup__legend">{i.role}</legend>
+        <div class="setup__chips">
+          {ROLES.map((role) => (
+            <label class="chip">
+              <input
+                type="radio"
+                name="prefillRole"
+                value={role.id}
+                checked={role.id === DEFAULT_SETUP.role}
+              />
+              <span>{t.roles[role.id]}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="setup__pair">
+        <fieldset>
+          <legend class="setup__legend">{i.level}</legend>
+          <div class="setup__chips">
+            {LEVELS.map((level) => (
+              <label class="chip">
+                <input
+                  type="radio"
+                  name="prefillLevel"
+                  value={level}
+                  checked={level === DEFAULT_SETUP.level}
+                />
+                <span>
+                  {t.levels[level].label}
+                  <small>{t.levels[level].years}</small>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="setup__legend">{i.length}</legend>
+          <div class="setup__chips">
+            {LENGTHS.map((length) => (
+              <label class="chip">
+                <input
+                  type="radio"
+                  name="prefillDuration"
+                  value={length.id}
+                  checked={length.id === DEFAULT_SETUP.length}
+                />
+                <span>{minutes(length.minutes)}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <fieldset>
+        <legend class="setup__legend">{i.interviewer}</legend>
+        <div class="setup__people">
+          {INTERVIEWERS.map((id) => (
+            <label class="person">
+              <input
+                type="radio"
+                name="prefillPersona"
+                value={id}
+                checked={id === DEFAULT_SETUP.interviewer}
+              />
+              <span class="person__card">
+                <InterviewerPortrait interviewer={id} size={48} />
+                <span>
+                  <strong>{t.interviewers[id].name}</strong>
+                  <span class="person__manner">{t.interviewers[id].manner}</span>
+                  <span class="small">{t.interviewers[id].style}</span>
+                </span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="setup__plan">
+      <div class="needs-script" aria-live="polite">
+        <p class="small">{plan.heading}</p>
+        <h3 class="setup__title">
+          {ROLES.map((role) => (
+            <span {...when('prefillRole', role.id, DEFAULT_SETUP.role)}>{t.roles[role.id]}</span>
+          ))}
+          <span aria-hidden="true">·</span>
+          {LEVELS.map((level) => (
+            <span {...when('prefillLevel', level, DEFAULT_SETUP.level)}>
+              {t.levels[level].label}
+            </span>
+          ))}
+        </h3>
+        <p class="setup__with">
+          {LENGTHS.map((length) => (
+            <span {...when('prefillDuration', length.id, DEFAULT_SETUP.length)}>
+              {minutes(length.minutes)}
+            </span>
+          ))}
+          <span aria-hidden="true">·</span>
+          {INTERVIEWERS.map((id) => (
+            <span {...when('prefillPersona', id, DEFAULT_SETUP.interviewer)}>
+              {t.interviewers[id].name}
+            </span>
+          ))}
+        </p>
+      </div>
+
+      {LENGTHS.map((length) => (
+        <ol class="stages needs-script" {...when('prefillDuration', length.id, DEFAULT_SETUP.length)}>
+          {plan.stages.map((stage, index) => (
+            <li>
+              <span class="stages__name">
+                <strong>{stage.title}</strong>
+                <span class="stages__time">{stageTimes(length)[index]}</span>
+              </span>
+              <span class="small">{stage.body}</span>
+            </li>
+          ))}
+        </ol>
+      ))}
+
+      <dl class="setup__facts needs-script">
+        <div>
+          <dt>{plan.stack}</dt>
+          {ROLES.map((role) => (
+            <dd {...when('prefillRole', role.id, DEFAULT_SETUP.role)}>
+              {role.stack.map((name) => t.technologies[name] ?? name).join(', ')}
+            </dd>
+          ))}
+        </div>
+        <div>
+          <dt>{plan.topics}</dt>
+          {LENGTHS.map((length) => (
+            <dd {...when('prefillDuration', length.id, DEFAULT_SETUP.length)}>
+              {fill(plan.atLeast, { n: length.topics })}
+            </dd>
+          ))}
+        </div>
+        <div>
+          <dt>{plan.hints}</dt>
+          <dd>{plan.upToThree}</dd>
+        </div>
+        <div>
+          <dt>{plan.language}</dt>
+          {ROLES.map((role) => (
+            <dd {...when('prefillRole', role.id, DEFAULT_SETUP.role)}>
+              {role.id === 'qa' ? plan.qaLanguages : plan.languages}
+            </dd>
+          ))}
+        </div>
+      </dl>
+
+      {webAppUrl ? (
+        <button class="btn setup__submit" data-marketing-event="web_app_cta">{i.submit}</button>
+      ) : (
+        <a class="btn setup__submit" href={action}>{t.header.start}</a>
+      )}
+      <p class="small">{i.account}</p>
+    </div>
+
+    <div class="setup__tailored">
+      <h3 class="h3">{i.tailored.heading}</h3>
+      {i.tailored.items.map((item) => (
+        <div>
+          <h4 class="setup__legend">{item.title}</h4>
+          <p class="small">{item.body}</p>
+        </div>
+      ))}
+    </div>
+  </form>
+</interview-setup>
+
+<script>
+  class InterviewSetup extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form');
+      if (!form) return;
+
+      const parts = [...this.querySelectorAll<HTMLElement>('[data-when]')];
+      const update = () => {
+        const chosen = new FormData(form);
+
+        for (const part of parts) {
+          const [field = '', value] = (part.dataset.when ?? '').split('=');
+          part.hidden = chosen.get(field) !== value;
+        }
+      };
+
+      form.addEventListener('change', update);
+      // The browser brings earlier choices back after a reload or the Back button, by the time of
+      // this event.
+      window.addEventListener('pageshow', update);
+    }
+  }
+
+  if (!customElements.get('interview-setup'))
+    customElements.define('interview-setup', InterviewSetup);
+</script>
+
+<style>
+  .setup {
+    display: grid;
+    overflow: hidden;
+  }
+  .setup__choices {
+    display: grid;
+    align-content: start;
+    gap: 1.75rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  .setup__pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem 2.5rem;
+  }
+  .setup__legend {
+    margin-bottom: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .setup__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip,
+  .person {
+    position: relative;
+    cursor: pointer;
+  }
+  /* The radio button covers its label, so the browser scrolls and points to the right place. */
+  .chip input,
+  .person input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  .chip small {
+    color: var(--text-soft);
+    font-size: 0.8125rem;
+  }
+  .chip:hover span,
+  .person:hover .person__card {
+    background: var(--surface-subtle);
+  }
+  .chip input:checked + span,
+  .person input:checked + .person__card {
+    border-color: var(--accent-ink);
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px var(--accent-ink);
+  }
+  .chip input:checked + span small {
+    color: var(--text-muted);
+  }
+  .chip input:focus-visible + span,
+  .person input:focus-visible + .person__card {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+  .setup__people {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .person__card {
+    display: flex;
+    gap: 0.9rem;
+    height: 100%;
+    padding: 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .person__card strong,
+  .person__manner,
+  .person__card .small {
+    display: block;
+  }
+  .person__card strong {
+    font-weight: 600;
+  }
+  .person__card .small {
+    margin-top: 0.35rem;
+  }
+  .setup__plan {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-top: 1px solid var(--line);
+    background: var(--surface-subtle);
+  }
+  .setup__title {
+    margin-block: 0.15rem 0.25rem;
+    font-size: 1.375rem;
+    line-height: 1.3;
+  }
+  .setup__with {
+    color: var(--text-muted);
+  }
+  .stages {
+    border-top: 1px solid var(--line-strong);
+  }
+  .stages li {
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--line-strong);
+    font-size: 0.9375rem;
+  }
+  .stages__name {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .stages strong {
+    font-weight: 600;
+  }
+  .stages__time {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    text-align: right;
+  }
+  .setup__facts {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .setup__facts > div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .setup__facts dt {
+    color: var(--text-soft);
+  }
+  .setup__submit {
+    width: 100%;
+  }
+  .setup__tailored {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem 2.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-top: 1px solid var(--line);
+  }
+  .setup__tailored .setup__legend {
+    margin-bottom: 0.25rem;
+  }
+  @media (min-width: 48rem) {
+    .setup__people {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .person__card {
+      flex-direction: column;
+    }
+    .setup__tailored {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .setup__tailored .h3 {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 64rem) {
+    .setup {
+      grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+      grid-template-rows: auto 1fr;
+    }
+    .setup__plan {
+      grid-row: 1 / 3;
+      grid-column: 2;
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
+  }
+</style>

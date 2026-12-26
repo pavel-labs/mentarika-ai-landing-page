@@ -1,0 +1,9 @@
+---
+import { createHash } from 'node:crypto';
+import script from './before-paint.js?raw';
+
+const hash = createHash('sha256').update(script).digest('base64');
+Astro.csp?.insertScriptHash(`sha256-${hash}`);
+---
+
+<script is:inline set:html={script} />

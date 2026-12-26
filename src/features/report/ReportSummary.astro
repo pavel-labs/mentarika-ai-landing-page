@@ -1,0 +1,146 @@
+---
+import BandLabel from '../../components/shared/BandLabel.astro';
+import { fill, getDict, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDict(locale);
+const r = t.report;
+const score = new Intl.NumberFormat(locale, { minimumFractionDigits: 1 }).format(5.8);
+---
+
+<div class="summary">
+  <div class="summary__top">
+    <div>
+      <p class="small">
+        {t.roles.backend} · {t.levels.middle.label} · {fill(r.duration, { n: 24 })}
+      </p>
+      <h3 class="summary__title">{r.title}</h3>
+    </div>
+    <p class="summary__example small">{r.example}</p>
+  </div>
+
+  <div class="summary__verdict">
+    <p class="summary__score">
+      <span class="visually-hidden">{r.overall}:</span>
+      {score}
+    </p>
+    <div>
+      <BandLabel locale={locale} band="close" />
+      <p>{r.summary}</p>
+    </div>
+  </div>
+
+  <h4 class="summary__heading">{r.competenciesTitle}</h4>
+  <ul>
+    {r.competencies.map((skill) => (
+      <li class="skill">
+        <div class="skill__name">
+          <p>
+            <strong>{skill.name}</strong>
+            <span class="skill__score">{skill.score}</span>
+          </p>
+          <BandLabel locale={locale} band={skill.band} />
+        </div>
+        <div>
+          <p>{skill.good}</p>
+          {skill.improve && (
+            <p class="skill__improve">
+              <span>{r.improve}:</span>
+              {skill.improve}
+            </p>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .summary {
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  .summary__top,
+  .summary__verdict {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+  .summary__title {
+    font-size: 1.375rem;
+    line-height: 1.35;
+  }
+  .summary__example {
+    flex: none;
+    align-self: flex-start;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+  }
+  .summary__verdict {
+    align-items: center;
+    justify-content: flex-start;
+    margin-block: 1.25rem 1.75rem;
+  }
+  .summary__verdict .band {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+  }
+  .summary__score {
+    font-size: 3.25rem;
+    font-weight: 550;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .summary__heading {
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line-strong);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .skill {
+    display: grid;
+    gap: 0.4rem 1.5rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .skill:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .skill__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    align-items: center;
+    gap: 0.3rem 0.6rem;
+  }
+  .skill__name strong {
+    font-weight: 600;
+  }
+  .skill__score {
+    margin-left: 0.25rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .skill__improve {
+    margin-top: 0.2rem;
+    color: var(--text-muted);
+  }
+  .skill__improve span {
+    color: var(--text-soft);
+  }
+  @media (min-width: 48rem) {
+    .skill {
+      grid-template-columns: 13.5rem minmax(0, 1fr);
+    }
+    .skill__name p {
+      flex-basis: 100%;
+    }
+  }
+</style>

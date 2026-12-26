@@ -1,32 +1,19 @@
-import { API } from '../consts';
 import { getDict, LOCALES, type Locale } from '../i18n';
+import { typesetAll } from '../i18n/typeset';
 import snapshot from './snapshot.generated.json';
-import type { IMarketingLanding, IMarketingLinks, IMarketingSnapshot } from './types.generated';
+import type {
+  IMarketingFeature,
+  IMarketingLanding,
+  IMarketingLinks,
+  IMarketingSnapshot,
+} from './types.generated';
+import { safeUrl, storeUrl } from './urls';
 
 export type MarketingSnapshot = Omit<IMarketingSnapshot, 'pricing'> & {
   pricing: IMarketingSnapshot['pricing'] | null;
 };
 // The prebuild fetch validates this JSON against the generated shared contract.
 export const marketingSnapshot = snapshot as MarketingSnapshot;
-export const safeUrl = (value: string | undefined): string | null => {
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
-  } catch {
-    return null;
-  }
-};
-export const storeUrl = (value: string | undefined, store: 'apple' | 'google'): string | null => {
-  const url = safeUrl(value);
-  if (!url) return null;
-  return (store === 'apple'
-    ? /^https:\/\/apps\.apple\.com\/(?:[a-z]{2}\/)?app\/(?:[^/?#]+\/)?id\d+(?:[/?#].*)?$/
-    : /^https:\/\/play\.google\.com\/store\/apps\/details\?(?:[^#]*&)?id=[a-zA-Z0-9._-]+(?:[&#].*)?$/
-  ).test(url)
-    ? url
-    : null;
-};
 export const marketingLinks = (locale: Locale): IMarketingLinks =>
   marketingSnapshot.landing.find((page) => page.locale === locale)?.links ?? {
     webAppUrl: safeUrl(import.meta.env.PUBLIC_WEB_APP_URL),
@@ -43,81 +30,37 @@ export const marketingLanding = (locale: Locale) =>
   hasLocalizedLanding
     ? (marketingSnapshot.landing.find((page) => page.locale === locale) ?? null)
     : null;
-const quickPractice = {
-  en: {
-    title: 'Quick Practice',
-    description:
-      'Short developer exercises with immediate explanations. Practice a focused topic between mock interviews.',
-  },
-  de: {
-    title: 'Quick Practice',
-    description:
-      'Kurze Entwickleraufgaben mit direkten Erklärungen. Übe einzelne Themen zwischen Probeinterviews.',
-  },
-  es: {
-    title: 'Quick Practice',
-    description:
-      'Ejercicios breves con explicaciones inmediatas. Practica un tema entre simulaciones de entrevistas.',
-  },
-  ru: {
-    title: 'Quick Practice',
-    description:
-      'Короткие задания для разработчиков с пояснениями. Тренируйте отдельные темы между пробными интервью.',
-  },
-  pl: {
-    title: 'Quick Practice',
-    description:
-      'Krótkie zadania z natychmiastowym wyjaśnieniem. Ćwicz wybrany temat między próbnymi rozmowami.',
-  },
-};
+// The page as it is written in this repository. The console starts from it, and the site shows it
+// until the CMS has a page for every language.
 export const defaultLanding = (locale: Locale): IMarketingLanding => {
   const t = getDict(locale);
+  const feature = (
+    id: IMarketingFeature['id'],
+    { heading, lede }: { heading: string; lede: string },
+  ): IMarketingFeature => ({ id, title: heading, description: lede, enabled: true, image: null });
+
   return {
     locale,
     hero: {
       eyebrow: t.hero.eyebrow,
-      heading: `${t.hero.titleLead} ${t.hero.titleAccent}`,
+      heading: t.hero.title,
       description: t.hero.lede,
-      ctaLabel: marketingLabels(locale).open,
+      ctaLabel: t.header.start,
       image: null,
     },
     features: [
-      {
-        id: 'mock-interviews',
-        title: t.interview.heading,
-        description: t.interview.lede,
-        enabled: true,
-        image: null,
-      },
-      { id: 'quick-practice', ...quickPractice[locale], enabled: true, image: null },
-      {
-        id: 'coding-assessments',
-        title: t.assessment.heading,
-        description: t.assessment.lede,
-        enabled: true,
-        image: null,
-      },
-      {
-        id: 'progress',
-        title: t.progress.heading,
-        description: t.progress.lede,
-        enabled: true,
-        image: null,
-      },
-      {
-        id: 'enterprise',
-        title: t.teamsBand.heading,
-        description: t.teamsBand.lede,
-        enabled: true,
-        image: null,
-      },
+      feature('mock-interviews', t.interview),
+      feature('coding-assessments', t.assessment),
+      feature('quick-practice', t.quickPractice),
+      feature('progress', t.progress),
+      feature('enterprise', t.teamsBand),
     ],
     pricing: {
       heading: t.pricing.heading,
       description: t.pricing.foot,
-      freeDescription: t.pricing.tiers[0]?.blurb ?? '',
-      proDescription: t.pricing.tiers[1]?.blurb ?? '',
-      enterpriseDescription: t.pricing.tiers[2]?.blurb ?? '',
+      freeDescription: t.pricing.blurb,
+      proDescription: t.pricing.proBlurb,
+      enterpriseDescription: t.pricing.enterpriseBlurb,
     },
     faq: t.faq.items.map((item) => ({ question: item.q, answer: item.a, enabled: true })),
     links: marketingLinks(locale),
@@ -125,61 +68,21 @@ export const defaultLanding = (locale: Locale): IMarketingLanding => {
     footerDescription: t.footer.blurb,
   };
 };
-const labels = {
-  en: {
-    open: 'Open web app',
-    prices: 'See prices in the app',
-    contact: 'Talk to us',
-    month: '/ month · USD reference',
-    coming: 'Coming soon',
-    available: 'Open now on',
-    products: 'Build your next step',
-    faq: 'Questions, answered',
-  },
-  de: {
-    open: 'Web-App öffnen',
-    prices: 'Preise in der App',
-    contact: 'Kontakt aufnehmen',
-    month: '/ Monat · USD-Richtpreis',
-    coming: 'Demnächst',
-    available: 'Jetzt verfügbar:',
-    products: 'Dein nächster Schritt',
-    faq: 'Fragen und Antworten',
-  },
-  es: {
-    open: 'Abrir aplicación web',
-    prices: 'Ver precios en la app',
-    contact: 'Contactar',
-    month: '/ mes · referencia USD',
-    coming: 'Próximamente',
-    available: 'Ya disponible en',
-    products: 'Tu próximo paso',
-    faq: 'Preguntas frecuentes',
-  },
-  ru: {
-    open: 'Открыть веб-приложение',
-    prices: 'Цены в приложении',
-    contact: 'Связаться с нами',
-    month: '/ месяц · цена в USD',
-    coming: 'Скоро',
-    available: 'Уже открыто в',
-    products: 'Следующий шаг в развитии',
-    faq: 'Вопросы и ответы',
-  },
-  pl: {
-    open: 'Otwórz aplikację web',
-    prices: 'Ceny w aplikacji',
-    contact: 'Porozmawiaj z nami',
-    month: '/ miesiąc · cena w USD',
-    coming: 'Wkrótce',
-    available: 'Już dostępne w',
-    products: 'Twój następny krok',
-    faq: 'Pytania i odpowiedzi',
-  },
+// What the home page shows. The header and the footer read it too, so that they never link to a
+// section that is switched off.
+export const landingContent = (locale: Locale): IMarketingLanding =>
+  typesetAll(marketingLanding(locale) ?? defaultLanding(locale), locale);
+export const enabledFeatures = (content: IMarketingLanding): IMarketingFeature[] =>
+  content.features.filter((feature) => feature.enabled);
+/** Links into a feature that is switched off lead nowhere, so they go with it. */
+export const withFeature = <T extends { feature?: string | undefined }>(
+  links: readonly T[],
+  content: IMarketingLanding,
+): T[] => {
+  const enabled = enabledFeatures(content).map((feature): string => feature.id);
+  return links.filter((link) => !link.feature || enabled.includes(link.feature));
 };
-export const marketingLabels = (locale: Locale) => labels[locale];
 export const publishedArticles = (locale: Locale) =>
   marketingSnapshot.articles
     .filter((article) => article.locale === locale)
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-export { API };

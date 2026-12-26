@@ -1,0 +1,52 @@
+---
+import { getDict, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const r = getDict(locale).report;
+---
+
+<div class="plan">
+  <h3 class="h3">{r.planTitle}</h3>
+  <ol>
+    {r.plan.map((item) => (
+      <li>
+        <div>
+          <strong>{item.topic}</strong>
+          <p class="small">{item.reason}</p>
+        </div>
+        <span class="plan__time">{item.time}</span>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .plan {
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  .plan ol {
+    margin-top: 0.5rem;
+  }
+  .plan li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .plan li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .plan strong {
+    font-weight: 550;
+  }
+  .plan__time {
+    flex: none;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

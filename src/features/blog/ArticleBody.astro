@@ -1,0 +1,70 @@
+---
+import LongRead from '../../components/shared/LongRead.astro';
+import { articleText, readingMinutes } from '../../content/reading-time';
+import { getDict } from '../../i18n';
+import type { IMarketingPublishedArticle } from '../../marketing/types.generated';
+import ArticleBlocks from './ArticleBlocks.astro';
+import ArticleHead from './ArticleHead.astro';
+import { articleContents } from './article-contents';
+
+interface Props {
+  article: IMarketingPublishedArticle;
+}
+const { article } = Astro.props;
+---
+
+<ArticleHead
+  locale={article.locale}
+  title={article.title}
+  summary={article.excerpt}
+  date={new Date(article.publishedAt)}
+  minutes={readingMinutes(articleText(article.blocks))}
+  author={article.author}
+>
+  {article.tags.length > 0 && (
+    <ul class="tags" data-preview-list="tags">
+      {article.tags.map((tag) => (
+        <li>{tag}</li>
+      ))}
+    </ul>
+  )}
+</ArticleHead>
+<div class="cover" data-preview-image="cover">
+  {article.cover && (
+    <img
+      src={article.cover.url}
+      alt={article.cover.alt}
+      width="960"
+      height="540"
+      fetchpriority="high"
+    />
+  )}
+</div>
+<LongRead
+  contentsTitle={getDict(article.locale).contentHub.blog.contents}
+  contents={articleContents(article.blocks)}
+>
+  <ArticleBlocks blocks={article.blocks} />
+</LongRead>
+
+<style is:global>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tags li {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+  .cover > img {
+    width: 100%;
+    max-width: 60rem;
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+  }
+</style>

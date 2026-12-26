@@ -1,0 +1,156 @@
+---
+import SectionHead from '../../components/shared/SectionHead.astro';
+import { getDict, type Locale } from '../../i18n';
+import type { IMarketingFeature } from '../../marketing/types.generated';
+import FeatureImage from './FeatureImage.astro';
+import { EXERCISES } from './exercises';
+
+interface Props {
+  locale: Locale;
+  feature: IMarketingFeature;
+}
+const { locale, feature } = Astro.props;
+const q = getDict(locale).quickPractice;
+// The answer is quoted in English inside a sentence of the page's language.
+const [beforeAnswer = '', afterAnswer = ''] = q.wrong.split('{answer}');
+---
+
+<section class="section" id="quick-practice" aria-labelledby="quick-practice-title">
+  <div class="container">
+    <SectionHead
+      id="quick-practice-title"
+      heading={feature.title}
+      headingField={`features.${feature.id}.title`}
+      lede={feature.description}
+      ledeField={`features.${feature.id}.description`}
+    />
+    <FeatureImage feature={feature}>
+      <div class="panel exercises">
+        {EXERCISES.map((exercise, index) => (
+          <div
+            class="exercise"
+            role="radiogroup"
+            aria-labelledby={`exercise-${String(index)}`}
+            aria-describedby={`exercise-${String(index)}-hint`}
+          >
+            <p class="small" lang="en">{exercise.topic}</p>
+            <h3 class="exercise__question" id={`exercise-${String(index)}`} lang="en">
+              {exercise.question}
+            </h3>
+            <p class="visually-hidden" id={`exercise-${String(index)}-hint`}>{q.answers}</p>
+            {/* Inputs and labels side by side: the choice then styles the answers and the result
+                without a script. */}
+            {exercise.options.map((option, position) => {
+              const id = `exercise-${String(index)}-${String(position)}`;
+              const correct = position === exercise.correct ? '' : undefined;
+
+              return (
+                <>
+                  <input
+                    class="exercise__pick visually-hidden"
+                    type="radio"
+                    name={`exercise-${String(index)}`}
+                    id={id}
+                    data-correct={correct}
+                  />
+                  <label for={id} data-correct={correct} lang="en">
+                    {option}
+                  </label>
+                </>
+              );
+            })}
+            <div class="exercise__result" aria-live="polite">
+              <p class="exercise__right">
+                <strong>{q.correct}</strong>
+                <span lang="en">{exercise.explanation}</span>
+              </p>
+              <p class="exercise__wrong">
+                <strong>
+                  {beforeAnswer}
+                  <span lang="en">{exercise.options[exercise.correct]}</span>
+                  {afterAnswer}
+                </strong>
+                <span lang="en">{exercise.explanation}</span>
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </FeatureImage>
+    {q.englishNote && <p class="small exercises__note">{q.englishNote}</p>}
+  </div>
+</section>
+
+<style>
+  .exercises {
+    display: grid;
+  }
+  .exercise {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+  }
+  .exercise + .exercise {
+    border-top: 1px solid var(--line);
+  }
+  .exercise__question {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    font-weight: 550;
+    line-height: 1.45;
+    letter-spacing: 0;
+    text-wrap: wrap;
+  }
+  .exercise label {
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+  .exercise label:hover {
+    background: var(--surface-subtle);
+  }
+  .exercise__pick:focus-visible + label {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+  .exercise__pick:checked ~ label[data-correct] {
+    border-color: var(--good);
+    background: var(--good-soft);
+    color: var(--good);
+  }
+  .exercise__pick:not([data-correct]):checked + label {
+    border-color: var(--bad);
+    background: var(--bad-soft);
+    color: var(--bad);
+  }
+  .exercise__result p {
+    display: none;
+    padding-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .exercise__result strong {
+    display: block;
+    font-weight: 600;
+  }
+  .exercise__pick[data-correct]:checked ~ .exercise__result .exercise__right,
+  .exercise__pick:not([data-correct]):checked ~ .exercise__result .exercise__wrong {
+    display: block;
+  }
+  .exercises__note {
+    margin-top: 0.75rem;
+  }
+  @media (min-width: 60rem) {
+    .exercises {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .exercise + .exercise {
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
+  }
+</style>

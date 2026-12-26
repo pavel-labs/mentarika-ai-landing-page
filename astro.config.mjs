@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
+import { loadEnv } from 'vite';
+import { contentSecurityPolicy } from './scripts/content-security-policy.mjs';
 
 // Hosting config is env-overridable so pointing at a different domain is a one-liner —
 // no code change.
@@ -18,6 +21,12 @@ import { defineConfig } from 'astro/config';
 // fall back to the default, otherwise an unconfigured deploy would break.
 const SITE_URL = process.env.SITE_URL || 'https://mentarika.app';
 const BASE_PATH = process.env.BASE_PATH || '/';
+
+// The app's address comes from the environment or, per language, from the CMS.
+const env = loadEnv('production', process.cwd(), 'PUBLIC_');
+const { landing } = JSON.parse(
+  readFileSync(new URL('./src/marketing/snapshot.generated.json', import.meta.url), 'utf8'),
+);
 
 export default defineConfig({
   site: SITE_URL,
@@ -47,12 +56,23 @@ export default defineConfig({
       },
     }),
   ],
+  security: {
+    csp: contentSecurityPolicy({
+      apiUrl: env.PUBLIC_API_URL,
+      webAppUrls: [env.PUBLIC_WEB_APP_URL, ...landing.map((page) => page.links.webAppUrl)],
+    }),
+  },
+  // Highlighted code would need inline styles, which the policy above does not allow.
+  markdown: { syntaxHighlight: false },
   build: {
     inlineStylesheets: 'auto',
   },
   vite: {
     build: {
       target: ['chrome86', 'edge86', 'firefox78', 'safari13.1'],
+      // Small fonts stay files: a browser loads only the scripts a page uses, and the policy
+      // above does not allow fonts inside a stylesheet.
+      assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
     },
   },
   compressHTML: true,

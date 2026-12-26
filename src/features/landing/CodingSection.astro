@@ -1,0 +1,330 @@
+---
+import Icon from '../../components/shared/Icon.astro';
+import SectionHead from '../../components/shared/SectionHead.astro';
+import Tabs from '../../components/shared/Tabs.astro';
+import { fill, getDict, type Locale } from '../../i18n';
+import type { IMarketingFeature } from '../../marketing/types.generated';
+import CodeBlock from './CodeBlock.astro';
+import FeatureImage from './FeatureImage.astro';
+import { PROBLEM, SOLUTIONS } from './problem';
+
+interface Props {
+  locale: Locale;
+  feature: IMarketingFeature;
+}
+const { locale, feature } = Astro.props;
+const a = getDict(locale).assessment;
+const parts = PROBLEM.review.map((value, index) => ({ label: a.parts[index], value }));
+---
+
+<section class="section" id="assessments" aria-labelledby="assessments-title">
+  <div class="container">
+    <SectionHead
+      id="assessments-title"
+      heading={feature.title}
+      headingField={`features.${feature.id}.title`}
+      lede={feature.description}
+      ledeField={`features.${feature.id}.description`}
+    />
+    <FeatureImage feature={feature}>
+      <div class="panel theme--dark workspace">
+        <div class="problem">
+          <p class="problem__meta">
+            <span class="band band--good">{a.difficulty}</span>
+            <span class="small" lang="en">{PROBLEM.topic}</span>
+          </p>
+          <h3 class="problem__title" lang="en">{PROBLEM.title}</h3>
+          <p lang="en">{PROBLEM.statement}</p>
+          <p class="problem__code">{PROBLEM.signature}</p>
+          <ul class="problem__limits">
+            {PROBLEM.constraints.map((constraint) => <li>{constraint}</li>)}
+          </ul>
+          {a.englishNote && <p class="small">{a.englishNote}</p>}
+          <dl class="problem__facts">
+            {a.facts.map((fact) => (
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="workspace__work">
+          <Tabs
+            name="code"
+            class="workspace__editor"
+            legend={a.language}
+            labels={SOLUTIONS.map((solution) => solution.language)}
+          >
+            {SOLUTIONS.map((solution, index) => (
+              <div data-tab={index}>
+                <CodeBlock code={solution.code} label={solution.language} />
+              </div>
+            ))}
+          </Tabs>
+
+          <Tabs name="results" legend={a.submitted} labels={[a.examples, a.submitted]}>
+            <div data-tab="0">
+              <table class="examples">
+                <thead>
+                  <tr>
+                    <th scope="col">{a.input}</th>
+                    <th scope="col">{a.expected}</th>
+                    <th scope="col">{a.received}</th>
+                    <th scope="col"><span class="visually-hidden">{a.result}</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {PROBLEM.examples.map((example) => (
+                    <tr>
+                      <td data-label={a.input}>{example.input}</td>
+                      <td data-label={a.expected}>{example.output}</td>
+                      <td data-label={a.received}>{example.output}</td>
+                      <td class="examples__status">
+                        <Icon name="check" />
+                        <span>{a.passed}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div data-tab="1">
+              <div class="review">
+                <div>
+                  <p class="review__tests">
+                    <Icon name="check" />
+                    <strong>{a.hiddenTests}:</strong>
+                    {fill(a.hiddenPassed, {
+                      passed: PROBLEM.hiddenTests,
+                      total: PROBLEM.hiddenTests,
+                    })}
+                  </p>
+                  <p class="small">{a.hiddenNote}</p>
+                  <dl class="review__notes">
+                    <div>
+                      <dt>{a.worksTitle}</dt>
+                      <dd>{a.works}</dd>
+                    </div>
+                    <div>
+                      <dt>{a.improveTitle}</dt>
+                      <dd>{a.improve}</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div>
+                  <p class="small">{a.score}</p>
+                  <p class="review__score">{a.outOf}</p>
+                  <dl class="review__parts">
+                    {parts.map((part) => (
+                      <div>
+                        <dt>{part.label}</dt>
+                        <dd>{part.value}</dd>
+                        <dd class="review__bar" aria-hidden="true">
+                          <svg viewBox="0 0 100 4" preserveAspectRatio="none">
+                            <rect width={part.value} height="4" />
+                          </svg>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </Tabs>
+        </div>
+      </div>
+    </FeatureImage>
+  </div>
+</section>
+
+<style>
+  .workspace {
+    display: grid;
+    overflow: hidden;
+  }
+  .problem {
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .problem__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .problem__title {
+    font-size: 1.375rem;
+    line-height: 1.3;
+  }
+  .problem__code {
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-s);
+    background: var(--surface-subtle);
+    font: 400 0.8125rem/1.6 var(--font-mono);
+    font-variant-ligatures: none;
+    overflow-wrap: anywhere;
+  }
+  .problem__limits {
+    color: var(--text-muted);
+    font: 400 0.8125rem/1.8 var(--font-mono);
+    font-variant-ligatures: none;
+  }
+  .problem__facts {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .problem__facts dt,
+  .review__notes dt {
+    color: var(--text-soft);
+  }
+  .workspace__work {
+    min-width: 0;
+  }
+  .workspace__work :global(.workspace__editor) {
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-raised);
+  }
+  .examples {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    text-align: left;
+  }
+  .examples th,
+  .examples td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .examples tbody tr:last-child > td {
+    border-bottom: 0;
+  }
+  .examples th {
+    color: var(--text-soft);
+    font-weight: 400;
+  }
+  .examples :is(th, td):first-child {
+    padding-left: 1.4rem;
+  }
+  .examples td[data-label] {
+    font-family: var(--font-mono);
+  }
+  .examples__status {
+    color: var(--good);
+    white-space: nowrap;
+  }
+  .examples__status :global(svg),
+  .review__tests :global(svg) {
+    display: inline-block;
+    width: 1.1rem;
+    height: 1.1rem;
+    vertical-align: -0.2rem;
+  }
+  .review {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.25rem 1.4rem 1.5rem;
+    font-size: 0.9375rem;
+  }
+  .review__tests :global(svg) {
+    color: var(--good);
+  }
+  .review__tests strong {
+    font-weight: 600;
+  }
+  .review__notes {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    line-height: 1.5;
+  }
+  .review__notes dt {
+    font-size: 0.875rem;
+  }
+  .review__score {
+    margin-bottom: 0.75rem;
+    font-size: 1.375rem;
+    font-weight: 550;
+    letter-spacing: -0.02em;
+  }
+  .review__parts {
+    display: grid;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+  }
+  .review__parts > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.15rem 1rem;
+  }
+  .review__parts dd {
+    font-variant-numeric: tabular-nums;
+  }
+  .review__bar {
+    grid-column: 1 / -1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--surface-subtle);
+    overflow: hidden;
+  }
+  .review__bar svg {
+    width: 100%;
+    height: 100%;
+    fill: var(--accent-ink);
+  }
+  @media (max-width: 40rem) {
+    .examples thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .examples tr {
+      display: grid;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .examples tr:last-child {
+      border-bottom: 0;
+    }
+    .examples td,
+    .examples td:first-child {
+      display: grid;
+      grid-template-columns: 6rem minmax(0, 1fr);
+      padding: 0.15rem 0;
+      border: 0;
+    }
+    .examples td::before {
+      content: attr(data-label);
+      color: var(--text-soft);
+      font-family: var(--font-body);
+    }
+    .examples td.examples__status {
+      display: block;
+    }
+  }
+  @media (min-width: 48rem) {
+    .review {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .workspace {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    }
+    .problem {
+      border-right: 1px solid var(--line);
+      border-bottom: 0;
+    }
+  }
+</style>

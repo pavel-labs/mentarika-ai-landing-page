@@ -1,0 +1,73 @@
+---
+import {
+  LOCALES,
+  LOCALE_STORAGE_KEY,
+  getDict,
+  localePath,
+  pathWithoutLocale,
+  type Locale,
+} from '../../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  /** The page to open in the other language, when this one does not exist there. */
+  path?: string | undefined;
+}
+const { locale, path = pathWithoutLocale(Astro.url.pathname) } = Astro.props;
+---
+
+<ul class="languages" data-languages={LOCALE_STORAGE_KEY}>
+  {LOCALES.map((code) => (
+    <li>
+      <a
+        href={localePath(code, path)}
+        hreflang={code}
+        lang={code}
+        aria-current={code === locale ? 'true' : undefined}
+      >
+        {getDict(code).langName}
+        {code === locale && <Icon name="check" />}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<script>
+  // Remembers the choice, so the home page opens in this language next time.
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('[data-languages] a');
+    const key = link?.closest<HTMLElement>('[data-languages]')?.dataset.languages;
+    if (!link || !key) return;
+    try {
+      localStorage.setItem(key, link.hreflang);
+    } catch {
+      // Storage can be switched off; the link works all the same.
+    }
+  });
+</script>
+
+<style>
+  .languages {
+    display: grid;
+  }
+  .languages a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-s);
+    font-size: 0.9375rem;
+  }
+  .languages a:hover {
+    background: var(--surface-subtle);
+  }
+  .languages a[aria-current] {
+    font-weight: 550;
+  }
+  .languages :global(svg) {
+    color: var(--accent-ink);
+  }
+</style>

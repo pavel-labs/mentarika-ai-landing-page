@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { en } from './en';
 import {
   DEFAULT_LOCALE,
   LOCALES,
@@ -29,7 +28,7 @@ describe('isLocale', () => {
 
 describe('getDict', () => {
   it('returns the matching dictionary', () => {
-    expect(getDict('en')).toBe(en);
+    expect(getDict('en').langName).toBe('English');
     expect(getDict('de').langName).toBe('Deutsch');
     expect(getDict('ru').langName).toBe('Русский');
   });

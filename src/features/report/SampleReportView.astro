@@ -1,0 +1,79 @@
+---
+import ClosingPanel from '../../components/shared/ClosingPanel.astro';
+import Footer from '../../components/shared/Footer.astro';
+import Nav from '../../components/shared/Nav.astro';
+import PageHead from '../../components/shared/PageHead.astro';
+import StartLink from '../../components/shared/StartLink.astro';
+import { getDict, type Locale } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AnswerReview from './AnswerReview.astro';
+import InterviewerNotes from './InterviewerNotes.astro';
+import PracticePlan from './PracticePlan.astro';
+import ReportSummary from './ReportSummary.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { report, sampleReport: page } = getDict(locale);
+---
+
+<BaseLayout locale={locale} title={page.metaTitle} description={page.metaDescription}>
+  <Nav locale={locale} />
+  <main id="main" class="container">
+    <PageHead title={page.title} lede={page.lede} />
+    <div class="sample">
+      <section class="panel sample__report" aria-labelledby="sample-title">
+        <h2 class="visually-hidden" id="sample-title">{report.example}</h2>
+        <ReportSummary locale={locale} />
+        <InterviewerNotes locale={locale} />
+        <AnswerReview locale={locale} full />
+        <PracticePlan locale={locale} />
+      </section>
+      <section class="sample__guide" aria-labelledby="guide-title">
+        <h2 class="h3" id="guide-title">{page.guideTitle}</h2>
+        <dl>
+          {page.guide.map((point) => (
+            <div>
+              <dt>{point.title}</dt>
+              <dd class="small">{point.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+    <ClosingPanel id="start" heading={page.ctaTitle}>
+      <StartLink locale={locale} />
+    </ClosingPanel>
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>
+
+<style>
+  .sample {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .sample__report > :global(* + * + *) {
+    border-top: 1px solid var(--line);
+  }
+  .sample__guide div {
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .sample__guide dt {
+    margin-bottom: 0.2rem;
+    font-weight: 550;
+  }
+  @media (min-width: 64rem) {
+    .sample {
+      grid-template-columns: minmax(0, 1fr) 19rem;
+      align-items: start;
+      gap: 4rem;
+    }
+    .sample__guide {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+</style>

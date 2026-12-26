@@ -2,7 +2,7 @@
   "name": "mentarika-landing-page",
   "version": "0.1.0",
   "private": true,
-  "description": "Marketing landing page for Mentarika \u2013 AI mock technical interviews for software engineers.",
+  "description": "Marketing landing page for Mentarika – AI mock technical interviews for software engineers.",
   "type": "module",
   "scripts": {
     "astro": "astro",
@@ -22,19 +22,21 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.11",
     "@astrojs/sitemap": "^3.2.1",
-    "@fontsource-variable/hanken-grotesk": "^5.1.0",
+    "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.1.1",
     "astro": "6.1.10",
-    "astro-og-canvas": "^0.13.1",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@emnapi/runtime": "^1.11.3",
+    "@fontsource/geist": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "cross-env": "^7.0.3",
+    "happy-dom": "^21.0.4",
+    "satori": "^0.67.1",
     "vitest": "^4.1.12"
   },
   "engines": {

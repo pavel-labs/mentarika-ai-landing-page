@@ -1,0 +1,13 @@
+---
+import { getDict, type Locale } from '../../i18n';
+import { bandTone, type Band } from '../../product';
+
+interface Props {
+  locale: Locale;
+  band?: Band;
+}
+const { locale, band = 'none' } = Astro.props;
+const tone = bandTone[band];
+---
+
+<span class:list={['band', tone && `band--${tone}`]}>{getDict(locale).bands[band]}</span>

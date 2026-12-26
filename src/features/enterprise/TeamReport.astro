@@ -1,0 +1,153 @@
+---
+// The app's team report with made-up people: activity by name, scores only as an average.
+import { getDict, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDict(locale);
+const r = t.enterprise.teamReport;
+---
+
+<div class="panel team">
+  <div class="team__top">
+    <div>
+      <p class="team__title">{r.title}</p>
+      <p class="small">{r.period}</p>
+    </div>
+    <p class="team__example small">{t.report.example}</p>
+  </div>
+  <dl class="team__figures">
+    {r.figures.map((figure) => (
+      <div>
+        <dt class="small">{figure.label}</dt>
+        <dd>{figure.value}</dd>
+      </div>
+    ))}
+  </dl>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{r.member}</th>
+        <th scope="col" class="team__number">{r.interviews}</th>
+        <th scope="col">{r.lastActive}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {r.members.map((member) => (
+        <tr>
+          <td>{member.name}</td>
+          <td class="team__number">{member.interviews}</td>
+          <td>{member.lastActive}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <div class="team__averages">
+    <p class="team__title">{r.averages}</p>
+    <dl>
+      {r.skills.map((skill) => (
+        <div>
+          <dt>{skill.label}</dt>
+          <dd>{skill.value}</dd>
+          <dd class="team__bar" aria-hidden="true">
+            <svg viewBox="0 0 10 1" preserveAspectRatio="none">
+              <rect width={Number.parseFloat(skill.value.replace(',', '.'))} height="1" />
+            </svg>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="small">{r.averagesNote}</p>
+  </div>
+</div>
+
+<style>
+  .team {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    font-size: 0.9375rem;
+  }
+  .team__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .team__title {
+    font-weight: 600;
+  }
+  .team__example {
+    align-self: flex-start;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+  }
+  .team__figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.25rem;
+  }
+  .team__figures dd {
+    font-size: 1.375rem;
+    font-weight: 550;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  th,
+  td {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    border-bottom-color: var(--line-strong);
+    color: var(--text-soft);
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+  .team__number {
+    padding-right: 2.5rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .team__averages {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .team__averages dl {
+    display: grid;
+    gap: 0.75rem 2rem;
+    font-size: 0.875rem;
+  }
+  .team__averages dl > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 1rem;
+  }
+  .team__averages dd {
+    font-variant-numeric: tabular-nums;
+  }
+  .team__bar {
+    grid-column: 1 / -1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--surface-subtle);
+    overflow: hidden;
+  }
+  .team__bar svg {
+    width: 100%;
+    height: 100%;
+    fill: var(--accent-ink);
+  }
+  @media (min-width: 30rem) {
+    .team__averages dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

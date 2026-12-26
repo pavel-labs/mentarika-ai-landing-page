@@ -1,21 +1,27 @@
 ---
-import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/geist/wght.css';
 import '@fontsource/jetbrains-mono/400.css';
+import geistCyrillic from '@fontsource-variable/geist/files/geist-cyrillic-wght-normal.woff2?url';
+import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import BeforePaint from '../components/shared/BeforePaint.astro';
 import { SITE } from '../consts';
-import { ICON_VERSION } from '../icon-version';
 import AnalyticsConsent from '../features/analytics/AnalyticsConsent.astro';
-import LocaleAuto from '../components/shared/LocaleAuto.astro';
 import {
   DEFAULT_LOCALE,
   LOCALES,
+  LOCALE_STORAGE_KEY,
+  THEME_STORAGE_KEY,
   getDict,
+  localeHome,
   localePath,
   localeUrl,
   pathWithoutLocale,
   withBase,
   type Locale,
 } from '../i18n';
+import { plainSpaces } from '../i18n/typeset';
+import { ICON_VERSION } from '../icon-version';
 
 interface Props {
   locale: Locale;
@@ -57,8 +63,8 @@ const {
   robots = 'index,follow,max-image-preview:large',
 } = Astro.props;
 const t = getDict(locale);
-const pageTitle = title ?? t.meta.title;
-const pageDesc = description ?? t.meta.description;
+const pageTitle = plainSpaces(title ?? t.meta.title);
+const pageDesc = plainSpaces(description ?? t.meta.description);
 
 // All asset paths go through the single `withBase` joiner – no ad-hoc base math here.
 const origin = Astro.site ?? new URL(SITE.domain);
@@ -67,14 +73,12 @@ const canonical = new URL(
   singleLanguage ? localePath(DEFAULT_LOCALE, pagePath) : Astro.url.pathname,
   origin,
 ).href;
-const iconVersion = ICON_VERSION;
-const favicon = `${withBase('favicon.svg')}?v=${iconVersion}`;
-const brandIcon = `${withBase('icon-512.png')}?v=${iconVersion}`;
+const versioned = (file: string) => `${withBase(file)}?v=${ICON_VERSION}`;
 const ogImage = ogImageUrl ?? new URL(withBase(`og/${locale}.png`), origin).href;
-const sitemapHref = withBase('sitemap-index.xml');
-const rssHref = withBase('rss.xml');
-const manifestHref = `${withBase('site.webmanifest')}?v=${iconVersion}`;
-const appleIcon = `${withBase('apple-touch-icon.png')}?v=${iconVersion}`;
+
+// The text of the page is in one of these two files. Everything else (accented letters, code)
+// may arrive a moment later.
+const fonts = locale === 'ru' ? [geistLatin, geistCyrillic] : [geistLatin];
 
 // hreflang alternates: the same page in every locale, x-default → its English version.
 // Every localized route exists in all locales (the parity test and the per-locale page
@@ -105,7 +109,7 @@ const jsonLd = {
       '@id': `${origin.origin}/#org`,
       name: SITE.name,
       url: SITE.domain,
-      logo: new URL(brandIcon, origin).href,
+      logo: new URL(versioned('icon-512.png'), origin).href,
     },
     {
       '@type': 'WebSite',
@@ -125,10 +129,10 @@ const jsonLd = {
       // The public release is free and has one plan.
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', name: 'Free' },
       featureList: [
-        t.interview.eyebrow,
-        t.assessment.eyebrow,
-        t.report.eyebrow,
-        t.progress.eyebrow,
+        t.interview.heading,
+        t.report.heading,
+        t.assessment.heading,
+        t.quickPractice.heading,
       ],
     },
     ...(includeFaq ? [faqNode] : []),
@@ -138,13 +142,20 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html
+  lang={locale}
+  data-theme="light"
+  data-theme-key={THEME_STORAGE_KEY}
+  data-locale-key={LOCALE_STORAGE_KEY}
+  data-homes={autoLocale
+    ? JSON.stringify(Object.fromEntries(LOCALES.map((l) => [l, localeHome(l)])))
+    : undefined}
+  data-default-home={autoLocale && locale === DEFAULT_LOCALE ? 'true' : undefined}
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    {/* Before paint, so a redirected visitor never sees the wrong language flash. */}
-    {autoLocale && <LocaleAuto locale={locale} />}
+    <BeforePaint />
 
     <slot name="head" />
     <title>{pageTitle}</title>
@@ -158,15 +169,24 @@ const jsonLd = {
     {!singleLanguage && !suppressAlternates && (
       <link rel="alternate" hreflang="x-default" href={alternateHref(DEFAULT_LOCALE)} />
     )}
-    <meta name="theme-color" content="#f7f8f4" />
-    <meta name="color-scheme" content="light" />
+    {fonts.map((href) => (
+      <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+    ))}
+    <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151815" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
 
-    <link rel="icon" href={favicon} type="image/svg+xml" />
-    <link rel="icon" href={`${withBase('favicon-32.png')}?v=${iconVersion}`} type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href={appleIcon} />
-    <link rel="manifest" href={manifestHref} />
-    <link rel="sitemap" href={sitemapHref} />
-    <link rel="alternate" type="application/rss+xml" title="Mentarika Blog" href={rssHref} />
+    <link rel="icon" href={versioned('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={versioned('favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={versioned('apple-touch-icon.png')} />
+    <link rel="manifest" href={versioned('site.webmanifest')} />
+    <link rel="sitemap" href={withBase('sitemap-index.xml')} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Mentarika Blog"
+      href={withBase('rss.xml')}
+    />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />
@@ -188,30 +208,23 @@ const jsonLd = {
     <script
       type="application/ld+json"
       is:inline
-      set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+      set:html={plainSpaces(JSON.stringify(jsonLd)).replace(/</g, '\\u003c')}
     />
   </head>
   <body>
-    <a href="#main" class="skip">
-      {t.a11ySkip}
-    </a>
+    <a href="#main" class="skip btn">{t.a11ySkip}</a>
     <slot />
     {analytics && <AnalyticsConsent locale={locale} />}
     <style>
       .skip {
-        position: absolute;
-        left: -999px;
+        position: fixed;
         top: 0.75rem;
+        left: 0.75rem;
         z-index: 100;
-        background: var(--accent-ink);
-        color: var(--surface);
-        padding: 0.6rem 1rem;
-        border-radius: 0 0 10px 0;
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
+        transform: translateY(-5rem);
       }
       .skip:focus {
-        left: 0;
+        transform: none;
       }
     </style>
   </body>

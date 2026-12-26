@@ -1,51 +1,42 @@
 ---
 import { render } from 'astro:content';
-import type { Locale } from '../../i18n/index';
-import { getDict, localePath, localeHome, resolveNavHref } from '../../i18n/index';
-import { SITE } from '../../consts';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import '../../styles/reading.css';
-import Nav from '../../components/shared/Nav.astro';
 import Footer from '../../components/shared/Footer.astro';
+import LongRead from '../../components/shared/LongRead.astro';
+import Nav from '../../components/shared/Nav.astro';
+import { SITE } from '../../consts';
+import { getPostSlug, getPublishedPosts, type BlogPost } from '../../content/blog';
 import { findClusterBySlug } from '../../content/blog-clusters';
+import { readingMinutes } from '../../content/reading-time';
+import { getDict, localeHome, localePath, resolveNavHref, type Locale } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { marketingLinks } from '../../marketing/content';
-import {
-  getPublishedPosts,
-  getPostSlug,
-  formatPostDate,
-  type BlogPost,
-} from '../../content/blog';
+import ArticleHead from './ArticleHead.astro';
+import PostRow from './PostRow.astro';
 
 interface Props {
   locale: Locale;
   post: BlogPost;
 }
 const { locale, post } = Astro.props;
-const { Content } = await render(post);
-const t = getDict(locale);
-const blogLabel = t.nav.find((link) => link.href === '/blog')?.label ?? 'Blog';
+const { Content, headings = [] } = await render(post);
+const { blog } = getDict(locale).contentHub;
 const postSlug = getPostSlug(post);
 const cluster = findClusterBySlug(postSlug);
-const publishedPosts = await getPublishedPosts(locale);
-const relatedPosts =
-  cluster == null
-    ? []
-    : publishedPosts
-        .filter(
-          (candidate) =>
-            cluster.slugs.includes(getPostSlug(candidate)) &&
-            getPostSlug(candidate) !== postSlug,
-        )
-        .sort(
-          (a, b) =>
-            cluster.slugs.indexOf(getPostSlug(a)) - cluster.slugs.indexOf(getPostSlug(b)),
-        )
-        .slice(0, 4);
-const clusterCopy = cluster ? t.contentHub.blog.clusters[cluster.id] : null;
-const fmt = formatPostDate(post.data.date, 'long', locale);
+const relatedPosts = cluster
+  ? (await getPublishedPosts(locale))
+      .filter((other) => {
+        const slug = getPostSlug(other);
+        return slug !== postSlug && cluster.slugs.includes(slug);
+      })
+      .sort(
+        (a, b) => cluster.slugs.indexOf(getPostSlug(a)) - cluster.slugs.indexOf(getPostSlug(b)),
+      )
+      .slice(0, 3)
+  : [];
+const cta = cluster && blog.clusters[cluster.id].cta;
 // Cluster CTAs point at site routes ('/enterprise#contact'); resolve them under the reader's
-// locale so a Russian reader lands on the Russian page. 'app' opens the web app, or the home
-// page's start section when the build has no app address, as the hero does.
+// locale so a Russian reader lands on the Russian page. 'app' opens the web app, or the end of
+// the home page when the build has no app address, as "Start free" does.
 const webAppUrl = marketingLinks(locale).webAppUrl;
 const ctaHref = (href: string) =>
   href === 'app'
@@ -78,7 +69,7 @@ const jsonLd = [
       {
         '@type': 'ListItem',
         position: 2,
-        name: blogLabel,
+        name: blog.label,
         item: new URL(localePath(locale, 'blog'), origin).href,
       },
       { '@type': 'ListItem', position: 3, name: post.data.title, item: postUrl },
@@ -94,207 +85,88 @@ const jsonLd = [
   ogType="article"
   jsonLd={jsonLd}
 >
-  <Nav locale={locale} homeHref={localeHome(locale)} />
-  <main id="main" class="post">
-    <article class="reading-shell post__inner">
-      <header class="reading-header">
-        <a class="post__back" href={localePath(locale, 'blog')}>
-          ← {blogLabel}
-        </a>
-        <time class="post__date mono" datetime={post.data.date.toISOString()}>
-          {fmt}
-        </time>
-        <h1 class="reading-title">{post.data.title}</h1>
-        <p class="reading-summary">{post.data.summary}</p>
-      </header>
-      <div class="prose reading-body">
+  <Nav locale={locale} />
+  <main id="main" class="container">
+    <article>
+      <ArticleHead
+        locale={locale}
+        title={post.data.title}
+        summary={post.data.summary}
+        date={post.data.date}
+        minutes={readingMinutes(post.body ?? '')}
+      />
+      <LongRead
+        contentsTitle={blog.contents}
+        contents={headings
+          .filter((heading) => heading.depth === 2)
+          .map((heading) => ({ id: heading.slug, text: heading.text }))}
+      >
         <Content />
-      </div>
-      {relatedPosts.length > 0 && (
-        <aside class="related reading-body">
-          <p class="related__eyebrow mono">{t.contentHub.blog.relatedReading}</p>
-          {clusterCopy && <h2 class="related__title">{clusterCopy.title}</h2>}
-          <ul class="related__list">
-            {relatedPosts.map((relatedPost) => (
-              <li>
-                <a href={localePath(locale, `blog/${getPostSlug(relatedPost)}`)}>
-                  {relatedPost.data.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      )}
-      {cluster && clusterCopy && (
-        <section class="article-cta reading-body">
-          <p class="article-cta__eyebrow">{clusterCopy.cta.eyebrow}</p>
-          <h2 class="article-cta__title">{clusterCopy.cta.title}</h2>
-          <p class="article-cta__body">{clusterCopy.cta.body}</p>
-          <div class="article-cta__actions">
-            <a class="article-cta__primary" href={ctaHref(cluster.cta.primaryHref)}>
-              {clusterCopy.cta.primaryLabel}
-            </a>
-            {clusterCopy.cta.secondaryLabel && cluster.cta.secondaryHref && (
-              <a
-                class="article-cta__secondary"
-                href={ctaHref(cluster.cta.secondaryHref)}
-              >
-                {clusterCopy.cta.secondaryLabel}
-              </a>
-            )}
-          </div>
-        </section>
-      )}
+      </LongRead>
     </article>
+
+    {cluster && cta && (
+      <section class="panel next" aria-labelledby="next-title">
+        <h2 class="next__title" id="next-title">{cta.title}</h2>
+        <p>{cta.body}</p>
+        <div class="next__actions">
+          <a class="btn" href={ctaHref(cluster.cta.primaryHref)}>
+            {cta.primaryLabel}
+          </a>
+          <a class="btn btn--quiet" href={ctaHref(cluster.cta.secondaryHref)}>
+            {cta.secondaryLabel}
+          </a>
+        </div>
+      </section>
+    )}
+    {relatedPosts.length > 0 && (
+      <section class="related" aria-labelledby="related-title">
+        <h2 class="h3" id="related-title">{blog.relatedReading}</h2>
+        <ul>
+          {relatedPosts.map((related) => (
+            <PostRow
+              locale={locale}
+              title={related.data.title}
+              summary={related.data.summary}
+              date={related.data.date}
+              href={localePath(locale, `blog/${getPostSlug(related)}`)}
+            />
+          ))}
+        </ul>
+      </section>
+    )}
   </main>
   <Footer locale={locale} />
 </BaseLayout>
 
 <style>
-  .post {
-    padding-block: clamp(3rem, 7vw, 6rem);
+  main {
+    padding-bottom: var(--section-space);
   }
-  .post__inner {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-  .post__back {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    align-self: flex-start;
-  }
-  .post__back:hover {
-    color: var(--accent-ink);
-  }
-  .post__date {
-    color: var(--accent-ink);
-  }
-  .prose {
-    margin-top: 1rem;
-    color: var(--text-muted);
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
-  }
-  .prose :global(h2) {
-    font-family: var(--font-heading);
-    font-size: clamp(1.5rem, 2.5vw, 1.875rem);
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: -0.02em;
-    margin-top: 1rem;
-  }
-  .prose :global(ul),
-  .prose :global(ol) {
-    padding-left: 1.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .prose :global(a) {
-    color: var(--accent-ink);
-    text-decoration: underline;
-  }
-  .prose :global(strong) {
-    color: var(--text);
-  }
-  /* Comparison tables: block + overflow so a wide table scrolls inside itself on a phone
-     instead of widening the whole page. */
-  .prose :global(table) {
-    display: block;
-    overflow-x: auto;
-    border-collapse: collapse;
-    font-size: 0.92rem;
-  }
-  .prose :global(th),
-  .prose :global(td) {
-    padding: 0.6rem 0.8rem;
-    border: 1px solid var(--line-strong);
-    text-align: left;
-    vertical-align: top;
-    min-width: 10rem;
-  }
-  .prose :global(th) {
-    color: var(--text);
-    font-weight: 600;
-    background: var(--surface-raised);
-  }
-  .prose :global(hr) {
-    border: 0;
-    border-top: 1px solid var(--line);
-  }
+  .next,
   .related {
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
+    max-width: 44rem;
+    margin-top: 3rem;
   }
-  .related__eyebrow {
-    color: var(--accent-ink);
-    font-size: 0.78rem;
+  .next {
+    display: grid;
+    gap: 0.75rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
   }
-  .related__title {
-    margin-top: 0.35rem;
-    font-family: var(--font-heading);
-    font-size: 1.2rem;
-    letter-spacing: -0.02em;
+  .next__title {
+    font-size: 1.375rem;
+    line-height: 1.25;
   }
-  .related__list {
-    margin-top: 0.8rem;
-    padding-left: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
+  .next p {
     color: var(--text-muted);
   }
-  .related__list a:hover {
-    color: var(--accent-ink);
-  }
-  .article-cta {
-    margin-top: 1.6rem;
-    padding: 1.4rem;
-    border: 1px solid var(--line-strong);
-    border-left: 2px solid var(--accent-ink);
-    background: color-mix(in oklab, var(--surface-subtle) 58%, transparent);
-  }
-  .article-cta__eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--accent-ink);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .article-cta__title {
-    margin-top: 0.4rem;
-    font-family: var(--font-heading);
-    font-size: 1.35rem;
-    letter-spacing: -0.02em;
-  }
-  .article-cta__body {
-    margin-top: 0.55rem;
-    color: var(--text-muted);
-    line-height: 1.65;
-  }
-  .article-cta__actions {
-    margin-top: 0.95rem;
+  .next__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.8rem;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
   }
-  .article-cta__primary,
-  .article-cta__secondary {
-    font-family: var(--font-mono);
-    font-size: 0.84rem;
-    padding: 0.78rem 0.95rem;
-    border: 1px solid var(--line-strong);
-  }
-  .article-cta__primary {
-    background: var(--accent-ink);
-    color: var(--surface);
-    border-color: color-mix(in oklab, var(--accent-ink) 70%, transparent);
-  }
-  .article-cta__secondary {
-    color: var(--text);
+  .related ul {
+    margin-top: 0.75rem;
   }
 </style>
