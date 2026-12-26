@@ -1,0 +1,30 @@
+---
+import { getDict, localeHome, type Locale } from '../../i18n';
+import { marketingLinks } from '../../marketing/content';
+
+interface Props {
+  locale: Locale;
+  label?: string;
+  class?: string;
+  event?: 'web_app_cta' | 'pricing_cta';
+  /** The CMS field shown here, for the preview in the admin console. */
+  field?: string;
+}
+const {
+  locale,
+  label = getDict(locale).header.start,
+  class: className,
+  event = 'web_app_cta',
+  field,
+} = Astro.props;
+// Until the app has an address, the button leads to the end of the home page.
+const webAppUrl = marketingLinks(locale).webAppUrl;
+---
+
+<a
+  class:list={['btn', className]}
+  href={webAppUrl ?? `${localeHome(locale)}#waitlist`}
+  data-marketing-event={webAppUrl ? event : undefined}
+  data-start-link
+  data-preview={field}>{label}</a
+>

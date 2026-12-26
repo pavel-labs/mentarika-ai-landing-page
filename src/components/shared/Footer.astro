@@ -1,126 +1,172 @@
 ---
-import { marketingLanding, marketingLinks, marketingLabels } from '../../marketing/content';
-import StoreBadges from './StoreBadges.astro';
 import { SITE } from '../../consts';
-import { getDict, localeHome, localePath, resolveNavHref, type Locale } from '../../i18n';
+import { getDict, localeHome, localePath, type Locale } from '../../i18n';
+import { landingContent, withFeature } from '../../marketing/content';
+import type { IMarketingLanding } from '../../marketing/types.generated';
+import BrandMark from './BrandMark.astro';
+import StoreLinks from './StoreLinks.astro';
 
 interface Props {
   locale: Locale;
+  /** The home page as the CMS describes it. */
+  content?: IMarketingLanding;
 }
-const { locale } = Astro.props;
+const { locale, content = landingContent(locale) } = Astro.props;
 const t = getDict(locale);
-const content = marketingLanding(locale);
-const links = marketingLinks(locale);
-const labels = marketingLabels(locale);
-const blogLink = t.nav.find((link) => link.href === '/blog');
-const year = new Date().getFullYear();
-// Footer is shared by the landing AND the legal pages, so section links must point at the
-// localized home + anchor (not a bare #anchor that 404s the scroll off-page).
 const home = localeHome(locale);
+const label = (href: string) => t.nav.find((link) => link.href === href)?.label ?? href;
+const year = new Date().getFullYear();
+
+const product = withFeature(
+  [
+    { label: label('#interview'), href: `${home}#interview`, feature: 'mock-interviews' },
+    {
+      label: label('/sample-report'),
+      href: localePath(locale, 'sample-report'),
+      feature: 'mock-interviews',
+    },
+    { label: t.footer.assessments, href: `${home}#assessments`, feature: 'coding-assessments' },
+    { label: t.footer.quickPractice, href: `${home}#quick-practice`, feature: 'quick-practice' },
+    { label: label('#pricing'), href: `${home}#pricing` },
+  ],
+  content,
+);
+const company = withFeature(
+  [
+    {
+      label: label('/enterprise'),
+      href: localePath(locale, 'enterprise'),
+      feature: 'enterprise',
+      event: 'enterprise_cta',
+    },
+    { label: t.footer.contact, href: `mailto:${SITE.supportEmail}` },
+  ],
+  content,
+);
+const learn = [
+  { label: t.contentHub.blog.label, href: localePath(locale, 'blog') },
+  { label: t.contentHub.compare.label, href: localePath(locale, 'compare') },
+  { label: t.contentHub.resources.label, href: localePath(locale, 'resources') },
+];
 ---
 
-<footer class="foot theme theme--dark">
-  <div class="container foot__grid">
-    <div class="foot__brand">
-      <a href={home} class="foot__word">
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href={home} class="footer__name" aria-label={t.header.home}>
+        <span class="footer__mark"><BrandMark /></span>
         {SITE.name}
       </a>
-      <p class="mono">{content?.footerDescription ?? t.footer.blurb}</p>
-      <StoreBadges locale={locale} />
+      <p class="small" data-preview="footerDescription">{content.footerDescription}</p>
+      <StoreLinks locale={locale} links={content.links} />
     </div>
 
-    <nav class="foot__nav" aria-label="Footer">
-      <span class="foot__label">{t.footer.explore}</span>
-      {content ? (
-        <>
-          <a href={`${home}#product`}>{labels.products}</a>
-          <a href={`${home}#pricing`}>{content.pricing.heading}</a>
-        </>
-      ) : (
-        t.nav.map((l) => <a href={resolveNavHref(locale, home, l.href)}>{l.label}</a>)
-      )}
-      {content && blogLink && <a href={localePath(locale, 'blog')}>{blogLink.label}</a>}
-      {links.social.map((link) => (
-        <a href={link.url} rel="noopener noreferrer">
-          {link.label}
-        </a>
-      ))}
+    <nav aria-labelledby="footer-product">
+      <h2 class="footer__title" id="footer-product">{t.footer.product}</h2>
+      <ul>
+        {product.map((link) => (
+          <li data-feature={link.feature}><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
     </nav>
-
-    <nav class="foot__nav" aria-label="Legal">
-      <span class="foot__label">{t.footer.legal}</span>
-      <a href={localePath(locale, 'privacy')}>{t.footer.privacy}</a>
-      <a href={localePath(locale, 'terms')}>{t.footer.terms}</a>
+    <nav aria-labelledby="footer-learn">
+      <h2 class="footer__title" id="footer-learn">{t.footer.learn}</h2>
+      <ul>
+        {learn.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-company">
+      <h2 class="footer__title" id="footer-company">{t.footer.company}</h2>
+      <ul>
+        {company.map((link) => (
+          <li data-feature={link.feature}>
+            <a href={link.href} data-marketing-event={link.event}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+      <ul data-preview-list="social" hidden={content.links.social.length === 0}>
+        {content.links.social.map((link) => (
+          <li>
+            <a href={link.url} rel="noopener noreferrer">{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <nav aria-labelledby="footer-legal">
+      <h2 class="footer__title" id="footer-legal">{t.footer.legal}</h2>
+      <ul>
+        <li><a href={localePath(locale, 'privacy')}>{t.footer.privacy}</a></li>
+        <li><a href={localePath(locale, 'terms')}>{t.footer.terms}</a></li>
+        {/* AnalyticsConsent.astro opens its panel from here once its script has loaded. */}
+        <li><button type="button" data-consent-settings hidden>{t.analyticsConsent.settings}</button></li>
+      </ul>
     </nav>
   </div>
-
-  <div class="container foot__base">
-    <span class="mono">
-      © {year} {SITE.name}
-    </span>
-    <span class="mono">{t.meta.launchLabel}</span>
-  </div>
+  <p class="container footer__base small">© {year} {SITE.name}</p>
 </footer>
 
 <style>
-  .foot {
-    padding-block: clamp(3rem, 6vw, 5rem) 2rem;
-    background: #14251a;
-  }
-  .foot__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 0.7fr);
-    gap: 3rem;
-    padding-bottom: 3rem;
-  }
-  .foot__word {
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: 700;
-    letter-spacing: -0.06em;
-    line-height: 1;
-  }
-  .foot__brand .mono {
-    max-width: 36ch;
-    margin-top: 1.25rem;
-  }
-  .foot__brand :global(.badges) {
-    margin-top: 1.5rem;
-  }
-  .foot__nav {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-    min-width: 0;
-    color: var(--text-muted);
-    font-size: 0.875rem;
-  }
-  .foot__nav a:hover {
-    color: var(--accent-ink);
-  }
-  .foot__label {
-    margin-bottom: 0.6rem;
-    color: var(--text);
-    font-weight: 600;
-  }
-  .foot__base {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    padding-top: 1.5rem;
+  .footer {
+    padding-block: clamp(2.5rem, 5vw, 4rem) 2rem;
     border-top: 1px solid var(--line);
   }
-  @media (max-width: 800px) {
-    .foot__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2.5rem 1.5rem;
+  .footer__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+  }
+  .footer__brand {
+    display: grid;
+    grid-column: 1 / -1;
+    justify-items: start;
+    align-content: start;
+    gap: 1rem;
+    max-width: 24rem;
+  }
+  .footer__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .footer__mark {
+    width: 1.5rem;
+  }
+  .footer__title {
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+  .footer li a,
+  .footer button {
+    display: inline-block;
+    max-width: 100%;
+    padding: 0.35rem 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+  }
+  .footer li a:hover,
+  .footer button:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+  .footer__base {
+    margin-top: 2.5rem;
+  }
+  @media (min-width: 60rem) {
+    .footer__grid {
+      grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
     }
-    .foot__brand {
-      grid-column: 1 / -1;
-    }
-    .foot__brand :global(.badges) {
-      max-width: 30rem;
+    .footer__brand {
+      grid-column: auto;
+      padding-right: 2rem;
     }
   }
 </style>

@@ -48,7 +48,7 @@ if (/^\/(en|de|es|ru|pl)?\/?$/.test(window.location.pathname))
 document.addEventListener('click', (event) => {
   const element =
     event.target instanceof Element
-      ? event.target.closest<HTMLAnchorElement>('a[data-marketing-event]')
+      ? event.target.closest<HTMLElement>('[data-marketing-event]')
       : null;
   const name = element?.dataset.marketingEvent;
   const supported = MARKETING_EVENTS.find((value) => value === name);

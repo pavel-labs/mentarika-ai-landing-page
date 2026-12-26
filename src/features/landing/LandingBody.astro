@@ -1,0 +1,51 @@
+---
+import type { Locale } from '../../i18n';
+import { enabledFeatures } from '../../marketing/content';
+import type { IMarketingLanding } from '../../marketing/types.generated';
+import BlogTeaser from '../blog/BlogTeaser.astro';
+import CTA from './CTA.astro';
+import CodingSection from './CodingSection.astro';
+import FAQ from './FAQ.astro';
+import Hero from './Hero.astro';
+import InterviewDemo from './InterviewDemo.astro';
+import InterviewSection from './InterviewSection.astro';
+import Pricing from './Pricing.astro';
+import ProgressSection from './ProgressSection.astro';
+import QuickPracticeSection from './QuickPracticeSection.astro';
+import ReportSection from './ReportSection.astro';
+import TeamsSection from './TeamsSection.astro';
+import WhySection from './WhySection.astro';
+
+interface Props {
+  locale: Locale;
+  content: IMarketingLanding;
+}
+const { locale, content } = Astro.props;
+---
+
+<Hero locale={locale} content={content} />
+<InterviewDemo locale={locale} />
+<WhySection locale={locale} />
+{/* In the order the CMS puts them. Each one is a section of its own, built for what it shows. */}
+<div data-preview-section="features">
+  {enabledFeatures(content).map((feature) => (
+    <div data-preview-feature={feature.id}>
+      {feature.id === 'mock-interviews' && (
+        <>
+          <InterviewSection locale={locale} feature={feature} />
+          <ReportSection locale={locale} />
+        </>
+      )}
+      {feature.id === 'coding-assessments' && <CodingSection locale={locale} feature={feature} />}
+      {feature.id === 'quick-practice' && (
+        <QuickPracticeSection locale={locale} feature={feature} />
+      )}
+      {feature.id === 'progress' && <ProgressSection locale={locale} feature={feature} />}
+      {feature.id === 'enterprise' && <TeamsSection locale={locale} feature={feature} />}
+    </div>
+  ))}
+</div>
+<Pricing locale={locale} content={content} />
+<FAQ locale={locale} items={content.faq.filter((item) => item.enabled)} />
+<BlogTeaser locale={locale} />
+<CTA locale={locale} />

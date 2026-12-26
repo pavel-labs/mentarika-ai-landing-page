@@ -1,0 +1,51 @@
+---
+import { highlight } from './problem';
+
+interface Props {
+  code?: string;
+  label?: string;
+}
+const { code = '', label } = Astro.props;
+const lines = code.split('\n').map((line) => highlight(`${line}\n`));
+---
+
+<pre class="code" tabindex="0" role="region" aria-label={label}><code>{lines.map((parts) => <span class="code__line">{parts.map((part) => <span class={part.kind ? `code__${part.kind}` : undefined}>{part.text}</span>)}</span>)}</code></pre>
+
+<style>
+  .code {
+    padding: 1.1rem 0;
+    font: 400 0.8125rem/1.7 var(--font-mono);
+    /* `<=` and `->` are two characters in an editor, too. */
+    font-variant-ligatures: none;
+    overflow-x: auto;
+    counter-reset: line;
+  }
+  .code code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    font: inherit;
+  }
+  .code__line {
+    display: block;
+    padding-right: 1.25rem;
+  }
+  .code__line::before {
+    content: counter(line);
+    counter-increment: line;
+    display: inline-block;
+    width: 3rem;
+    padding-right: 1.1rem;
+    color: var(--text-soft);
+    text-align: right;
+  }
+  .code__keyword {
+    color: #c9b8f0;
+  }
+  .code__call {
+    color: #c4d9a4;
+  }
+  .code__number {
+    color: #e8c388;
+  }
+</style>

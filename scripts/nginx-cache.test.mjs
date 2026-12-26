@@ -35,6 +35,12 @@ describe('nginx cache headers', () => {
     expect(block).not.toContain('add_header');
   });
 
+  it('names the type of the web app manifest and revalidates it', () => {
+    const block = locationBlock('~ \\.webmanifest$');
+    expect(block).toContain('default_type application/manifest+json;');
+    expect(block).toContain('expires -1;');
+  });
+
   it('keeps live previews uncached', () => {
     const block = locationBlock('^~ /preview/');
     expect(block).toContain('Cache-Control "no-store"');

@@ -1,0 +1,75 @@
+---
+// A page to read: the text, and beside it a list of its parts that stays in view.
+import '../../styles/reading.css';
+
+interface Props {
+  /** Heading of the list of parts. */
+  contentsTitle: string;
+  contents: { id: string; text: string }[];
+}
+const { contentsTitle, contents = [] } = Astro.props;
+---
+
+<div class="long-read">
+  {contents.length > 1 && (
+    <nav class="long-read__contents" aria-labelledby="contents-title">
+      <h2 id="contents-title">{contentsTitle}</h2>
+      <ol data-preview-list="contents">
+        {contents.map((part) => (
+          <li>
+            <a href={`#${part.id}`}>{part.text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
+  <div class="long-read__text prose" data-preview-text>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .long-read__contents {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .long-read {
+      display: grid;
+      grid-template-columns: minmax(0, 44rem) minmax(0, 17rem);
+      align-items: start;
+      justify-content: space-between;
+      gap: 4rem;
+    }
+    .long-read__contents {
+      position: sticky;
+      top: 6rem;
+      display: block;
+      grid-row: 1;
+      grid-column: 2;
+      max-height: calc(100vh - 8rem);
+      padding-left: 1.25rem;
+      border-left: 1px solid var(--line);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      overflow-y: auto;
+    }
+    .long-read__contents h2 {
+      margin-bottom: 0.4rem;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      letter-spacing: 0;
+    }
+    .long-read__contents a {
+      display: block;
+      padding-block: 0.3rem;
+      color: var(--text-muted);
+    }
+    .long-read__contents a:hover {
+      color: var(--accent-ink);
+    }
+    .long-read__text {
+      grid-row: 1;
+      grid-column: 1;
+    }
+  }
+</style>

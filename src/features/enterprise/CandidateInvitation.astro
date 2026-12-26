@@ -1,0 +1,78 @@
+---
+// What a candidate reads before the interview starts. The app shows the same three points; the
+// buttons here are only drawn.
+import { getDict, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDict(locale);
+const v = t.enterprise.invitation;
+---
+
+<div class="panel invitation">
+  <div class="invitation__top">
+    <p class="small">{v.from}</p>
+    <p class="invitation__example small">{t.report.example}</p>
+  </div>
+  <div>
+    <p class="invitation__title">{v.title}</p>
+    <p class="small">{v.until}</p>
+  </div>
+  <div>
+    <p class="invitation__heading">{v.seesTitle}</p>
+    <ul>
+      {v.sees.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </div>
+  <div class="invitation__answers" aria-hidden="true">
+    <span class="btn">{v.accept}</span>
+    <span class="btn btn--quiet">{v.decline}</span>
+  </div>
+</div>
+
+<style>
+  .invitation {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+  }
+  .invitation__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .invitation__example {
+    flex: none;
+    align-self: flex-start;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+  }
+  .invitation__title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+  .invitation__heading {
+    font-weight: 600;
+  }
+  .invitation li {
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .invitation__answers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .invitation__answers .btn {
+    pointer-events: none;
+  }
+</style>

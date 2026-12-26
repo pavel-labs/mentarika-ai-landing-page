@@ -1,0 +1,44 @@
+---
+// The dark panel that ends a page: what to do next, and one button in the slot.
+interface Props {
+  /** Unique on the page; links may lead here. */
+  id: string;
+  heading: string;
+  lede?: string;
+}
+const { id, heading, lede } = Astro.props;
+---
+
+<section class="closing" id={id} aria-labelledby={`${id}-title`}>
+  <div class="panel theme--dark closing__panel">
+    <div>
+      <h2 class="h2" id={`${id}-title`}>{heading}</h2>
+      {lede && <p class="lede">{lede}</p>}
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .closing {
+    padding-block: calc(var(--section-space) / 2) var(--section-space);
+  }
+  .closing__panel {
+    display: grid;
+    justify-items: start;
+    gap: 1.75rem;
+    padding: clamp(1.75rem, 5vw, 4rem);
+  }
+  .closing__panel > div {
+    display: grid;
+    gap: 0.9rem;
+  }
+  @media (min-width: 60rem) {
+    .closing__panel {
+      grid-template-columns: minmax(0, 40rem) auto;
+      align-items: end;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+  }
+</style>

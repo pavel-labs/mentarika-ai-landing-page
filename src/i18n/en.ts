@@ -5,6 +5,14 @@ export const en: Dict = {
   ogLocale: 'en_US',
   a11ySkip: 'Skip to content',
   a11yMenu: 'Menu',
+
+  header: {
+    home: 'Mentarika home',
+    language: 'Language',
+    theme: 'Switch between light and dark',
+    start: 'Start free',
+  },
+
   analyticsConsent: {
     heading: 'Your privacy choices',
     description:
@@ -17,336 +25,421 @@ export const en: Dict = {
 
   meta: {
     title: 'Mentarika – AI interview practice for developers, QA, DevOps and analysts',
-    description: 'Practice a structured AI interview for your role, stack and level – or for one job posting. Speak or type, solve coding assessments graded by hidden tests, and get a report that shows what to fix next.',
+    description:
+      'Practice a structured AI interview for your role, stack and level – or for one job posting. Speak or type, solve coding assessments graded by hidden tests, and get a report that shows what to fix next.',
     tagline: 'Practice the interview, not just the questions.',
-    launchLabel: 'Open on the web · Free',
   },
 
   nav: [
     { label: 'Interviews', href: '#interview' },
-    { label: 'Assessments', href: '#assessments' },
+    { label: 'Sample report', href: '/sample-report' },
     { label: 'Pricing', href: '#pricing' },
+    { label: 'For teams', href: '/enterprise' },
     { label: 'Blog', href: '/blog' },
   ],
 
-  hero: {
-    eyebrow: 'Interview practice for developers and teams',
-    titleLead: 'Practice the technical interview,',
-    titleAccent: 'not just the questions.',
-    lede: 'Mentarika runs a structured interview for your role and stack, follows up on what you actually said, grades your code against hidden tests, and gives you a report that points to your weak areas – so the next session targets them.',
-    availability: 'Open on the web · Free · iOS and Android later',
-    teamsLink: 'For engineering teams',
+  bands: {
+    above: 'Above the bar',
+    at: 'At the bar',
+    close: 'Close to the bar',
+    below: 'Below the bar',
+    none: 'Not assessed',
+  },
+  roles: {
+    frontend: 'Frontend',
+    backend: 'Backend',
+    algorithms: 'Algorithms',
+    qa: 'QA',
+    devops: 'DevOps',
+    'business-analyst': 'Business analyst',
+    'data-analyst': 'Data analyst',
+    'product-manager': 'Product manager',
+  },
+  levels: {
+    junior: { label: 'Junior', years: '0–2 years' },
+    middle: { label: 'Middle', years: '2–5 years' },
+    senior: { label: 'Senior', years: '5+ years' },
+  },
+  technologies: {},
+  interviewers: {
+    'google-style': {
+      name: 'Alex',
+      manner: 'Calm, structured',
+      style: 'Asks why, and goes one step deeper as soon as an answer is good.',
+    },
+    'startup-cto': {
+      name: 'Jordan',
+      manner: 'Practical, direct',
+      style: 'Cares what you would actually do and what it costs, not the textbook answer.',
+    },
+    'faang-strict': {
+      name: 'Morgan',
+      manner: 'Demanding, exact',
+      style: 'Checks every assumption and looks for the edge of what you know.',
+    },
   },
 
-  proof: [
-    'Developers · QA · DevOps · Analysts · PM',
-    '24 developer technologies',
-    'Junior to Senior',
-    '15, 30 or 60 minutes',
-    'Type, dictate or speak',
-    '5 interview languages',
-  ],
+  hero: {
+    eyebrow: 'Interview practice for developers, QA, DevOps, analysts and product managers',
+    title: 'Practice the technical interview, not just the questions.',
+    lede: 'Mentarika interviews you for your role, stack and level, and follows up on what you actually said. Afterwards you see which answers fell short and why, so you know what to practice next.',
+    sample: 'See a sample report',
+    free: 'Free on the web, no card needed.',
+    appsLater: 'iOS and Android apps come later.',
+    facts: [
+      {
+        label: 'Roles',
+        value: 'Frontend, backend, algorithms, QA, DevOps, business and data analysis, product',
+      },
+      { label: 'Levels', value: 'Junior, middle, senior' },
+      { label: 'Length', value: '15, 30 or 60 minutes' },
+      { label: 'Answers', value: 'Typed, dictated or spoken' },
+      { label: 'Languages', value: 'English, German, Spanish, Russian, Polish' },
+      { label: 'Coding', value: 'Separate assessments, graded by hidden tests' },
+    ],
+  },
 
-  why: {
-    eyebrow: 'Why practice here',
-    heading: 'Reading answers is not the same as giving them.',
-    lede: 'Most prep ends with a list of questions you have read. An interview asks you to explain, gets specific about the weak part, and moves on whether you are ready or not. That is the part Mentarika lets you practice.',
-    them: {
-      label: 'Question lists and a general chatbot',
-      points: [
-        'You pick the questions, so you pick the easy ones',
-        'Nobody asks "why?" after a vague answer',
-        'Code is never run, so "looks right" counts as right',
-        'You grade yourself, and every session starts from zero',
-      ],
-    },
-    us: {
-      label: 'A Mentarika session',
-      points: [
-        'A timed interview for your role, level and stack, with a fixed structure',
-        'Follow-up questions built on your own answer',
-        'Coding assessments graded by tests you cannot see',
-        'A report with evidence, and weak areas that shape your next session',
-      ],
-    },
+  demo: {
+    heading: 'One question, two answers.',
+    lede: 'Open an answer to see what the interviewer asks next and what the report keeps.',
+    role: 'Role',
+    question: 'Question',
+    answers: 'What would you say?',
+    followUp: '{name} asks next',
+    report: 'In the report',
+    note: 'A scripted example. In an interview you answer in your own words.',
+    tracks: [
+      {
+        role: 'frontend',
+        level: 'senior',
+        interviewer: 'google-style',
+        question:
+          'Your list re-renders on every keystroke in the search box. How would you find out why?',
+        answers: [
+          {
+            text: 'I’d wrap the rows in React.memo.',
+            followUp:
+              'That might help. How would you know the rows are the problem before you change them?',
+            skill: 'Web performance',
+            band: 'close',
+            note: 'Went for a fix before measuring anything.',
+          },
+          {
+            text: 'I’d record one keystroke in the React Profiler and see which components rendered, and why.',
+            followUp:
+              'Say it shows the whole list re-rendering. What are the two most likely causes?',
+            skill: 'Web performance',
+            band: 'at',
+            note: 'Started from a measurement. Next step: name the likely causes without being asked.',
+          },
+        ],
+      },
+      {
+        role: 'devops',
+        level: 'middle',
+        interviewer: 'faang-strict',
+        question:
+          'A release went out ten minutes ago and the error rate is climbing. What do you do first?',
+        answers: [
+          {
+            text: 'I’d read through the changes and look for the bug.',
+            followUp:
+              'The errors keep growing while you read. What would stop the damage right now?',
+            skill: 'Incident response',
+            band: 'below',
+            note: 'Looked for the cause while users were still affected.',
+          },
+          {
+            text: 'I’d roll back to the previous version, check that the errors drop, and only then look for the cause.',
+            followUp:
+              'The rollback fails, because the release included a database migration. What now?',
+            skill: 'Incident response',
+            band: 'at',
+            note: 'Stopped the damage first and checked that it worked.',
+          },
+        ],
+      },
+      {
+        role: 'product-manager',
+        level: 'middle',
+        interviewer: 'startup-cto',
+        question: 'Sign-ups grew by 20% last month, but revenue did not move. Where do you look?',
+        answers: [
+          {
+            text: 'I’d ask marketing to bring in better leads.',
+            followUp:
+              'Maybe. What would you check first, so that you know it is the leads and not the product?',
+            skill: 'Metrics & KPIs',
+            band: 'below',
+            note: 'Named a fix before finding out where people drop off.',
+          },
+          {
+            text: 'I’d split the new users by channel and compare how far each group gets, from sign-up to the first payment.',
+            followUp:
+              'One channel brings half of the sign-ups and none of them pay. Do you switch it off?',
+            skill: 'Metrics & KPIs',
+            band: 'at',
+            note: 'Went from the total to segments, with a clear funnel.',
+          },
+        ],
+      },
+    ],
   },
 
   interview: {
-    eyebrow: 'AI interviews',
-    heading: 'A structured interview that reacts to your answers.',
-    lede: 'Each interview moves through warm-up, technical questions, a deep dive and a wrap-up. The interviewer asks follow-ups on what you said, narrows the question when you stall, and pushes further when an answer is strong.',
-    steps: [
-      {
-        title: 'Choose your role',
-        body: 'Frontend, backend, algorithms, QA, DevOps, analytics or product – junior, middle or senior. Or let your résumé or a job posting choose.',
-      },
-      {
-        title: 'Pick your stack',
-        body: 'Up to six technologies – React, TypeScript, Node.js, Python, Java, Go, system design and more.',
-      },
-      {
-        title: 'Set the interview',
-        body: '15, 30 or 60 minutes, one of three interviewers, strict or supportive feedback, in one of five languages.',
-      },
-      {
-        title: 'Answer out loud or in text',
-        body: 'In a voice interview the interviewer speaks and you answer aloud. In a text interview, type or dictate. Up to three hints if you get stuck.',
-      },
-      {
-        title: 'Get your report',
-        body: 'Scores, evidence and a learning path the moment the interview ends.',
-      },
-    ],
+    heading: 'Set up the interview you are preparing for.',
+    lede: 'Choose a role, a level, a length and an interviewer. Every interview has the same four stages and runs on a clock, so you practice the pace as well as the answers.',
+    role: 'Role',
+    level: 'Level',
+    length: 'Length',
+    interviewer: 'Interviewer',
+    minutes: '{n} min',
+    plan: {
+      heading: 'Your interview',
+      stages: [
+        { title: 'Warm-up', body: 'An easy opening question' },
+        { title: 'Technical', body: 'Questions on your role and stack' },
+        { title: 'Deep dive', body: 'Follow-ups that go further into your answers' },
+        { title: 'Wrap-up', body: 'Your questions to the interviewer' },
+      ],
+      firstAnswer: 'first answer',
+      until: 'to minute {n}',
+      last: 'last {n} minutes',
+      topics: 'Topics',
+      atLeast: 'at least {n}',
+      hints: 'Hints',
+      upToThree: 'up to 3',
+      stack: 'Starts with',
+      language: 'Language',
+      languages: 'English, German, Spanish, Russian or Polish',
+      qaLanguages: 'English or Russian',
+    },
+    submit: 'Set it up in the app',
+    account:
+      'You need a free account. In the app you can change the technologies and choose to answer out loud.',
     tailored: {
-      heading: 'Or practice for one specific job.',
+      heading: 'Preparing for one particular job?',
       items: [
         {
-          title: 'From your résumé',
-          body: 'Upload a PDF or paste the text. Mentarika picks the track and level from your experience, and builds a custom interview when your role is not one of ours. Contact details are removed before it is read; neither the file nor its text is stored.',
+          title: 'Start from your résumé',
+          body: 'Upload a PDF or paste the text. Mentarika picks the track and the level from your experience, and builds a custom interview when your role is not on the list. Contact details are removed before it is read; neither the file nor its text is stored.',
         },
         {
-          title: 'From a job posting',
+          title: 'Start from the job posting',
           body: 'Paste a frontend or backend engineering posting. The interview follows its stack, its level and what it emphasizes. The posting is read once and never stored.',
         },
-      ],
-    },
-    honesty:
-      'It is an AI interviewer, not a person. It is built to run a consistent, structured technical interview – and your last sessions shape what it asks next.',
-    mock: {
-      label: 'Interview · Frontend · Senior · 30 min',
-      phases: ['Warm-up', 'Technical', 'Deep dive', 'Wrap-up'],
-      interviewer: 'Interviewer',
-      you: 'You',
-      q: 'Your list re-renders on every keystroke in the search box. How would you find out why?',
-      a: 'I’d open the React Profiler, record a keystroke, and check which components rendered and why…',
-      followUp:
-        'Say the profiler shows the whole list re-rendering. What are the two most likely causes?',
-      hints: 'Hints 2 of 3 left',
-      voice: 'Tap to answer',
-    },
-  },
-
-  roles: {
-    eyebrow: 'Roles',
-    heading: 'One interview format, six roles.',
-    lede: 'Every role gets the same structured interview, the same follow-ups and the same evidence-based report, from junior to senior.',
-    items: [
-      {
-        title: 'Software engineer',
-        body: 'Frontend, backend and algorithms across 24 technologies, from React and Node.js to Go, Java and system design.',
-      },
-      {
-        title: 'QA engineer',
-        body: 'Test design, API testing, bug investigation, test automation and quality strategy.',
-      },
-      {
-        title: 'DevOps engineer',
-        body: 'CI/CD, containers, Kubernetes, infrastructure as code, cloud platforms, observability, incident response, networking and secrets.',
-      },
-      {
-        title: 'Business analyst',
-        body: 'Requirements elicitation, user stories and acceptance criteria, process modelling, UML, stakeholder management, SQL and the business case.',
-      },
-      {
-        title: 'Data analyst',
-        body: 'SQL, statistics, A/B testing, metrics and KPIs, data visualization, data quality, Python and pandas.',
-      },
-      {
-        title: 'Product manager',
-        body: 'Product discovery, prioritization, metrics, roadmapping, A/B testing, stakeholder management and go-to-market.',
-      },
-    ],
-    guide: 'Read the practice guide',
-  },
-
-  assessment: {
-    eyebrow: 'Coding assessments',
-    heading: 'Write the code. Hidden tests grade it.',
-    lede: 'Coding has its own place in Mentarika: a separate, timed assessment with an editor, runnable examples and a real submission. The interview stays a conversation; the assessment checks the code.',
-    steps: [
-      {
-        title: 'Read the problem',
-        body: 'One to five problems, with examples. A timer, when the assessment has one, is enforced by the server.',
-      },
-      {
-        title: 'Write your solution',
-        body: 'JavaScript, TypeScript, Python, Java, Go or C++. You can switch language mid-attempt.',
-      },
-      {
-        title: 'Run the examples',
-        body: 'Run the visible examples or your own input as often as you like before you commit.',
-      },
-      {
-        title: 'Submit',
-        body: 'Your code is graded against hidden tests that never leave the server.',
-      },
-      {
-        title: 'Read the review',
-        body: 'An AI review of code quality, efficiency and readability, per problem, with strengths and weak areas.',
-      },
-    ],
-    separate:
-      'Why separate? Talking through a design and writing working code are different skills. Mixing them in one chat hides which one needs the work.',
-    mock: {
-      label: 'Coding assessment · 2 problems',
-      timer: '38:12 left',
-      problem: 'Merge overlapping intervals',
-      run: 'Run examples',
-      submit: 'Submit',
-      examples: 'Examples',
-      passed: '3 / 3 passed',
-      review: 'Review',
-      reviewLines: [
-        'Correct on edge cases: empty input, touching intervals',
-        'O(n log n) – the sort dominates',
-        'Consider naming the accumulator',
       ],
     },
   },
 
   report: {
-    eyebrow: 'Feedback',
-    heading: 'Know exactly what to fix next.',
-    lede: 'The interview ends with a report, not a pat on the back. Every score is tied to something you actually said, and the gaps become your next practice plan.',
-    points: [
+    heading: 'A report that shows its evidence.',
+    lede: 'Each skill is compared with the bar for your level, and each rating points to something you said. Where you said too little, the report says “not assessed” instead of guessing.',
+    link: 'Open the full sample report',
+    example: 'Example',
+    title: 'Your report',
+    duration: '{n} min',
+    overall: 'Overall',
+    summary: 'Good foundations. Concurrency is what holds you back.',
+    competenciesTitle: 'By competency',
+    competencies: [
       {
-        title: 'Scores you can trace',
-        body: 'Overall, plus technical depth, communication, edge cases and problem solving. Scores come from evidence in your answers, not a number the model made up.',
+        name: 'Caching',
+        score: '7.5',
+        band: 'at',
+        good: 'Separated the read path from the write path before choosing a cache.',
+        improve: 'Say how stale a read may get.',
       },
       {
-        title: 'Per-competency results',
-        body: 'Each skill the interview covered is marked strong, solid, developing or needs work – or "not assessed" when there was not enough evidence.',
+        name: 'API design',
+        score: '6.0',
+        band: 'close',
+        good: 'Made the retry safe with an idempotency key.',
+        improve: 'Name what the client sees when the second request arrives first.',
       },
       {
-        title: 'Strengths and weak areas',
-        body: 'What went well, what to improve, and quotes from your own answers that show why.',
+        name: 'Concurrency',
+        score: '4.0',
+        band: 'below',
+        good: 'Named the race between clearing the cache and filling it again.',
+        improve: 'Offer a fix beyond “add a lock”.',
       },
       {
-        title: 'A learning path',
-        body: 'Prioritised topics with a time estimate. Your next interview picks up your weak areas.',
-      },
-      {
-        title: 'Answer review',
-        body: 'Each question set against the bar for your level, with what a strong answer would add. Answer it again and get the new answer checked.',
-      },
-      {
-        title: 'An AI coach',
-        body: 'Talk the report through with a coach that has read your interview, and ask what to practice first.',
+        name: 'Testing',
+        score: '–',
+        band: 'none',
+        good: 'The interview did not get to it.',
+        improve: '',
       },
     ],
-    mock: {
-      label: 'Your report',
-      overall: 'Overall',
-      categories: ['Technical', 'Communication', 'Edge cases', 'Problem solving'],
-      competencyTitle: 'By competency',
-      competencies: [
-        { name: 'React rendering', band: 'Strong' },
-        { name: 'State management', band: 'Solid' },
-        { name: 'Web performance', band: 'Developing' },
+    improve: 'To improve',
+    notesTitle: 'Interviewer’s notes',
+    notes: [
+      'You reason about caches like someone who has run one in production, and you explain your choices clearly.',
+      'What keeps you below the bar for this level is concurrency: practice clearing a cache while writes keep coming.',
+    ],
+    reviewTitle: 'Answer review',
+    review: {
+      question:
+        'A product page reads the same row thousands of times a second. How would you cache it?',
+      answer:
+        'I would put Redis in front of the database and cache the row by id with a TTL of a few minutes.',
+      band: 'close',
+      note: 'Chose a read-through cache, but did not say how long a price may stay out of date.',
+      strongerTitle: 'A strong answer also says',
+      stronger: [
+        'how a write clears or updates the cached row;',
+        'what happens when many requests miss the cache at once.',
       ],
-      evidenceTitle: 'Evidence from your answers',
-      evidence:
-        '“I’d memoize the row component” – correct fix, but the cause (a new callback each render) was never named.',
-      nextTitle: 'Next focus',
-      next: 'Web performance · ~3 h',
+      followUpTitle: 'Follow-up',
+      followUp: 'And when the price changes?',
+      followUpAnswer: 'The TTL takes care of it.',
+      followUpBand: 'below',
+      followUpNote: 'Relied on the TTL alone. Until it runs out, customers see the old price.',
+      retryTitle: 'Answered again',
+      retry:
+        'Redis in front of the database. When the price changes, the writer deletes the cached row, so the next read fills it again.',
+      retryBand: 'at',
     },
+    planTitle: 'Practice next',
+    plan: [
+      {
+        topic: 'Clearing a cache under concurrent writes',
+        reason: 'The one topic below the bar for this level.',
+        time: '3 h',
+      },
+      {
+        topic: 'Idempotent requests and retries',
+        reason: 'Close to the bar: the ordering of requests is missing.',
+        time: '2 h',
+      },
+    ],
+  },
+
+  sampleReport: {
+    metaTitle: 'Sample interview report – Mentarika',
+    metaDescription:
+      'See what you get after a Mentarika interview: a rating per skill with the evidence behind it, a review of every answer, and what to practice next.',
+    title: 'What you get after an interview',
+    lede: 'This is the report from a 24-minute backend interview at middle level. The person and the answers are made up. The parts are the ones you get after every interview.',
+    guideTitle: 'How to read it',
+    guide: [
+      {
+        title: 'The bar is the bar for your level',
+        body: 'The same answer can be above the bar for a junior and close to it for a senior.',
+      },
+      {
+        title: 'Every rating has a reason',
+        body: 'It quotes or sums up what you said. A skill with too little evidence stays “not assessed”.',
+      },
+      {
+        title: 'You can answer again',
+        body: 'Each question can be answered a second time, and the new answer is compared with the same bar.',
+      },
+      {
+        title: 'The next interview remembers',
+        body: 'Weak areas from your last sessions shape what the interviewer asks next.',
+      },
+    ],
+    ctaTitle: 'Get a report on your own answers',
+  },
+
+  assessment: {
+    heading: 'Write the code. Hidden tests grade it.',
+    lede: 'Coding is separate from the interview: one assessment, a real editor, and tests that stay on the server. Run the examples as often as you like. After you submit, the hidden tests decide, and a review explains how the code reads and how fast it is.',
+    facts: [
+      { label: 'Languages', value: 'JavaScript, TypeScript, Python, Java, Go, C++' },
+      { label: 'Size', value: '1 to 5 problems' },
+      { label: 'Timer', value: 'Kept by the server, when there is one' },
+    ],
+    englishNote: '',
+    difficulty: 'Easy',
+    language: 'Code language',
+    examples: 'Examples',
+    submitted: 'After you submit',
+    input: 'Input',
+    expected: 'Expected',
+    received: 'Received',
+    result: 'Result',
+    passed: 'Passed',
+    hiddenTests: 'Hidden tests',
+    hiddenPassed: '{passed} of {total} passed',
+    hiddenNote: 'You see how many passed, never the tests themselves.',
+    score: 'Assessment score',
+    outOf: '96 out of 100',
+    parts: ['Code quality', 'Efficiency', 'Readability'],
+    worksTitle: 'What works well',
+    works: 'One pass over the array and no extra comparisons: O(n) time.',
+    improveTitle: 'Worth improving',
+    improve: 'Say in a comment or a test what an empty array returns.',
+  },
+
+  quickPractice: {
+    heading: 'Ten questions, a few minutes.',
+    lede: 'Quick practice is for the days without an interview: short exercises on 15 topics, with an explanation after every answer. What you got wrong comes back later. Here are three exercises from the app.',
+    englishNote: '',
+    answers: 'Choose an answer',
+    correct: 'Correct.',
+    wrong: 'Not quite. The answer is: {answer}',
   },
 
   progress: {
-    eyebrow: 'Keep going',
-    heading: 'A reason to come back tomorrow.',
-    lede: 'Interview skill fades without practice. Daily challenges give you a small, concrete task each day, based on your own history.',
+    heading: 'See whether you are getting better.',
+    lede: 'Every report stays in your history, with your score trend and the weak areas that keep coming back. Daily challenges are picked from that history.',
+    trend: 'Overall score, last eight interviews',
+    trendSummary: 'From {first} to {last}',
+    challengesTitle: 'Today’s challenges',
+    challenges: [
+      { title: 'Complete one interview', xp: '+30 XP', done: true },
+      { title: 'Finish without hints', xp: '+50 XP', done: false },
+      { title: 'Revisit concurrency', xp: '+80 XP', done: false },
+    ],
+    done: 'Done',
     points: [
       {
-        title: 'Daily challenges',
-        body: 'Up to three a day: finish without hints, beat your last score, revisit a weak area, practice a technology.',
-      },
-      {
         title: 'Streaks and levels',
-        body: 'XP moves you from Intern to CTO. A streak freeze covers the odd missed day.',
+        body: 'Practice earns XP, from Intern to CTO. A streak freeze covers the odd missed day.',
       },
       {
-        title: 'Achievements',
-        body: 'Tracks for consistency, improvement, roles and technologies – earned by practicing, not by opening the app.',
-      },
-      {
-        title: 'Progress over time',
-        body: 'Your score trend, your recurring weak areas and every past report in one place.',
+        title: 'AI coach',
+        body: 'Talk a report through with a coach that has read your interview.',
       },
     ],
-    mock: {
-      label: 'Today’s challenge',
-      challenges: [
-        { title: 'Complete one interview', xp: '+30 XP', done: true },
-        { title: 'Finish without hints', xp: '+50 XP', done: false },
-        { title: 'Revisit Web performance', xp: '+80 XP', done: false },
-      ],
-      streak: '12-day streak',
-      level: 'Level · Mid',
-    },
   },
 
-  pricing: {
-    eyebrow: 'Pricing',
-    heading: 'Free to use. No card, no trial.',
-    flag: 'For active job searches',
-    foot: 'Limits renew every 30 days.',
-    tiers: [
+  why: {
+    heading: 'Reading answers is not the same as giving them.',
+    lede: 'An interview asks you to explain, gets specific about the weak part, and moves on whether you are ready or not.',
+    topic: 'What happens',
+    them: 'Question list or chatbot',
+    us: 'Mentarika',
+    rows: [
       {
-        tier: 'Free',
-        price: '$0',
-        cadence: 'forever',
-        blurb: 'Everything you need to practice regularly.',
-        features: [
-          '5 text interviews every 30 days',
-          '3 voice interviews every 30 days',
-          'Full report after every interview',
-          'All roles, levels and technologies',
-          '3 coding assessments every 30 days',
-          '1 AI coach session every 30 days',
-          'Daily challenges and achievements',
-        ],
-        featured: false,
-        cta: 'Start free',
-        href: '#waitlist',
+        topic: 'Choosing the questions',
+        them: 'You choose them, so you choose the easy ones',
+        us: 'The interviewer chooses, for your role, stack and level',
       },
       {
-        tier: 'Pro',
-        price: 'Price not set',
-        cadence: '',
-        blurb: 'For the weeks when you are interviewing for real.',
-        features: [
-          'Everything in Free',
-          'Unlimited text interviews',
-          'Unlimited voice interviews',
-          'Realistic mode: shows where you got stuck and what the session was worth without outside help',
-        ],
-        featured: true,
-        cta: 'Launch details',
-        href: '#waitlist',
+        topic: 'After a vague answer',
+        them: 'Nobody asks “why?”',
+        us: 'A follow-up on what you just said',
       },
       {
-        tier: 'Enterprise',
-        price: 'Custom',
-        cadence: 'per seat',
-        blurb: 'For engineering teams and hiring.',
-        features: [
-          'Pro for every seat',
-          'Company interviews on your stack',
-          'Candidate assignments with consent',
-          'Privacy-first team report',
-          '14-day trial with 5 seats',
-        ],
-        featured: false,
-        cta: 'Talk to us',
-        href: '/enterprise#contact',
+        topic: 'Your code',
+        them: 'Never run, so “looks right” counts as right',
+        us: 'Run against tests you cannot see',
+      },
+      {
+        topic: 'Afterwards',
+        them: 'You grade yourself, and the next session starts from zero',
+        us: 'A report with evidence, and weak areas that shape the next interview',
       },
     ],
   },
 
   teamsBand: {
-    eyebrow: 'Mentarika for teams',
-    heading: 'Consistent interview practice and screening for engineering teams.',
+    status: 'In development',
+    heading: 'For engineering teams: the same interview for everyone.',
     lede: 'Give engineers structured practice on your stack, and give candidates the same interview every time – without turning practice into surveillance.',
     points: [
       {
@@ -365,9 +458,32 @@ export const en: Dict = {
     cta: 'See Mentarika for teams',
   },
 
+  pricing: {
+    heading: 'Free to use. No card, no trial.',
+    plan: 'Free',
+    price: '$0',
+    blurb: 'Everything you need to practice regularly.',
+    limitsTitle: 'Every 30 days',
+    limits: [
+      { label: 'Text interviews', value: '5' },
+      { label: 'Voice interviews', value: '3' },
+      { label: 'Coding assessments', value: '3' },
+      { label: 'AI coach sessions', value: '1' },
+    ],
+    includedTitle: 'Always included',
+    included: [
+      'The full report after every interview',
+      'All roles, levels, technologies and interviewers',
+      'Quick practice, daily challenges and achievements',
+      'Your history and progress',
+    ],
+    foot: 'Limits renew every 30 days. Free is the only plan today.',
+    proBlurb: 'For the weeks when you are interviewing for real.',
+    enterpriseBlurb: 'For engineering teams and hiring.',
+  },
+
   faq: {
-    eyebrow: 'FAQ',
-    heading: 'Straight answers.',
+    heading: 'Questions and answers',
     items: [
       {
         q: 'How is this different from asking ChatGPT for interview questions?',
@@ -393,34 +509,34 @@ export const en: Dict = {
         q: 'When can I use it?',
         a: 'Now. Mentarika is open on the web and free to use. iOS and Android apps come later.',
       },
+      {
+        q: 'What happens to my answers?',
+        a: 'They are stored with your account, so you can open old reports, and they are deleted when you delete the account. Before an answer goes to the AI model, we remove email addresses, phone numbers and links. The provider does not train its models on it.',
+      },
     ],
   },
 
   cta: {
-    eyebrow: 'Open on the web',
-    titleLead: 'Your next interview is coming.',
-    titleAccent: 'Practice before it does.',
+    heading: 'Your next interview is coming. Practice before it does.',
     lede: 'Mentarika is free on the web. Sign up and run your first interview today.',
   },
 
   enterprise: {
     status: {
-      label: "In development",
-      body: "Mentarika for teams is in active testing and is not open yet. It will become available later, together with paid plans.",
-      contact: "Want to hear when it opens, or to talk about a pilot? Write to us:",
+      label: 'In development',
+      body: 'Mentarika for teams is in active testing and is not open yet. It will become available later, together with paid plans.',
+      contact: 'Want to hear when it opens, or to talk about a pilot? Write to us:',
     },
     metaTitle: 'Mentarika for teams – technical interview practice and candidate screening',
     metaDescription:
       'Structured AI interview practice and coding assessments for engineering teams: company interviews on your stack, candidate assignments with consent, and a team report that never exposes individual transcripts.',
     hero: {
-      eyebrow: 'Mentarika for teams',
       title: 'Structured technical interviews for your whole team.',
       lede: 'Help engineers stay sharp and screen candidates the same way every time. Mentarika gives your organization company-specific interviews, coding assessments and reporting – with clear limits on what managers can see.',
       primary: 'Talk to us',
       secondary: 'Read: how teams use AI interview practice',
     },
     useCases: {
-      eyebrow: 'Two ways teams use it',
       heading: 'Grow your engineers. Screen candidates consistently.',
       items: [
         {
@@ -445,8 +561,45 @@ export const en: Dict = {
         },
       ],
     },
+    teamReport: {
+      title: 'Team report',
+      period: 'Last 30 days',
+      figures: [
+        { label: 'Active members', value: '9 of 14' },
+        { label: 'Interviews', value: '37' },
+        { label: 'Candidates finished', value: '6' },
+      ],
+      member: 'Member',
+      interviews: 'Interviews',
+      lastActive: 'Last active',
+      members: [
+        { name: 'Anna', interviews: '8', lastActive: 'today' },
+        { name: 'Marek', interviews: '5', lastActive: 'yesterday' },
+        { name: 'Lena', interviews: '3', lastActive: '4 days ago' },
+      ],
+      averages: 'Team skill averages',
+      skills: [
+        { label: 'Technical', value: '7.1' },
+        { label: 'Problem solving', value: '6.9' },
+        { label: 'Communication', value: '6.4' },
+        { label: 'Edge cases', value: '5.9' },
+      ],
+      averagesNote: 'From nine people. With fewer than five, no average is shown.',
+    },
+    invitation: {
+      from: 'Acme invites you to a mock interview',
+      title: 'Senior frontend interview',
+      until: 'Open for 7 days',
+      seesTitle: 'What Acme will see',
+      sees: [
+        'The report on this interview: your scores, your strengths, what to improve and the written feedback.',
+        'Not the transcript of the interview.',
+        'Nothing of your other practice on Mentarika.',
+      ],
+      accept: 'I agree, continue',
+      decline: 'Not now',
+    },
     steps: {
-      eyebrow: 'How it works',
       heading: 'From first call to first interview.',
       items: [
         {
@@ -472,7 +625,6 @@ export const en: Dict = {
       ],
     },
     privacy: {
-      eyebrow: 'Privacy by design',
       heading: 'Practice only works if people are not being watched.',
       lede: 'Engineers practice honestly when mistakes stay private. So the limits are built into the product, not left to policy.',
       sees: {
@@ -493,10 +645,12 @@ export const en: Dict = {
       },
     },
     roles: {
-      eyebrow: 'Roles',
       heading: 'Four roles, each with a clear job.',
       items: [
-        { role: 'Owner', body: 'Everything, including managing other owners.' },
+        {
+          role: 'Owner',
+          body: 'Everything, including managing other owners.',
+        },
         {
           role: 'Admin',
           body: 'Members and invites, company interviews, candidate assignments and the team report.',
@@ -505,7 +659,10 @@ export const en: Dict = {
           role: 'Recruiter',
           body: 'Uses company interviews to send and manage candidate assignments.',
         },
-        { role: 'Member', body: 'Practices, including your company interviews.' },
+        {
+          role: 'Member',
+          body: 'Practices, including your company interviews.',
+        },
       ],
     },
     notYet: {
@@ -519,13 +676,7 @@ export const en: Dict = {
         'Self-serve checkout – contracts are set up with us',
       ],
     },
-    article: {
-      eyebrow: 'Further reading',
-      title: 'AI interview practice for engineering teams: what it can and can’t do',
-      cta: 'Read the article',
-    },
     form: {
-      eyebrow: 'Talk to us',
       heading: 'Tell us about your team.',
       sub: 'We reply by email, usually within two business days.',
       name: 'Your name',
@@ -553,31 +704,34 @@ export const en: Dict = {
 
   contentHub: {
     compare: {
-      eyebrow: 'Compare',
+      label: 'Compare',
       title: 'Pick the prep method you actually need.',
-      lede: 'Comparison pages for candidates deciding between solo drills, peer mocks, voice practice, AI tools, and coaching.',
-      primary: 'Explore compare pages',
-      secondary: 'Browse all resources',
+      lede: 'Comparisons for candidates deciding between solo drills, peer mocks, voice practice, AI tools and coaching.',
     },
     resources: {
-      eyebrow: 'Resources',
-      title: 'Structured reading paths for technical interview prep.',
-      lede: 'Grouped entry points for candidates comparing tools, practicing system design, tightening behavioral answers, preparing for senior and staff loops – and for teams.',
+      label: 'Reading paths',
+      title: 'What to read, by what you are preparing for.',
+      lede: 'Start here if you are comparing tools, practicing system design, working on behavioral answers, preparing for a senior or staff loop, or running interviews for a team.',
     },
     blog: {
-      eyebrow: 'Blog',
-      title: 'Interview prep guides, comparisons and product updates.',
-      lede: 'Practical guides to technical interview prep, plus ways teams can practice at scale.',
-      primary: 'Visit the blog',
-      pathsEyebrow: 'Reading paths',
-      pathsTitle: 'Grouped by what you are preparing for.',
+      label: 'Blog',
+      title: 'Guides to technical interview prep',
+      lede: 'Practical guides, comparisons and product updates.',
+      latest: 'From the blog',
+      all: 'All posts',
+      search: 'Search the posts',
+      topics: 'Topic',
+      allTopics: 'All topics',
+      found: 'Posts found: {n}',
+      nothing: 'No post matches. Try another word or topic.',
+      minutes: '{n} min read',
+      contents: 'On this page',
       relatedReading: 'Related reading',
       clusters: {
         compare: {
           title: 'Comparison pages',
           lede: 'For readers comparing interview-prep methods, formats, and tools.',
           cta: {
-            eyebrow: 'Where Mentarika fits',
             title: 'Move from comparing prep tools to practicing under pressure.',
             body: 'If you need realistic interview practice rather than more reading, Mentarika is free on the web.',
             primaryLabel: 'Start free',
@@ -588,7 +742,6 @@ export const en: Dict = {
           title: 'System design and technical rounds',
           lede: 'For candidates who need focused technical practice, not a random volume of questions.',
           cta: {
-            eyebrow: 'Practice the conversation',
             title: 'Turn solo preparation into a technical conversation you can defend.',
             body: 'Mentarika is for candidates who need realistic follow-up questions, not just another set of prompts or solved examples.',
             primaryLabel: 'Start free',
@@ -599,7 +752,6 @@ export const en: Dict = {
           title: 'Behavioral interviews and positioning',
           lede: 'For candidates who want to communicate more clearly, not just present stronger solutions.',
           cta: {
-            eyebrow: 'Clearer communication',
             title: 'Practice answers until they sound clear, not rehearsed.',
             body: 'A useful practice loop tests structure, ownership, and follow-up answers before the real interview.',
             primaryLabel: 'Start free',
@@ -610,7 +762,6 @@ export const en: Dict = {
           title: 'Senior and staff preparation',
           lede: 'For engineers preparing for interviews where judgment and impact matter most.',
           cta: {
-            eyebrow: 'For higher-stakes interviews',
             title: 'Prepare for judgment-heavy interviews, not just harder coding screens.',
             body: 'Mentarika helps make trade-offs, communication, and composure visible in practice, which matters in senior and staff interviews.',
             primaryLabel: 'Start free',
@@ -621,9 +772,8 @@ export const en: Dict = {
           title: 'For engineering teams',
           lede: 'For engineering leaders and recruiters running interview practice or first-round screening across a team.',
           cta: {
-            eyebrow: 'Mentarika for teams',
             title: 'Consistent interview practice and screening, without surveillance.',
-            body: 'In development: company interviews on your stack, candidate assignments with consent, and team reports based on aggregates — never individual transcripts.',
+            body: 'In development: company interviews on your stack, candidate assignments with consent, and team reports based on aggregates – never individual transcripts.',
             primaryLabel: 'Talk to us',
             secondaryLabel: 'See Mentarika for teams',
           },
@@ -632,19 +782,22 @@ export const en: Dict = {
     },
   },
 
-  badges: {
-    comingSoon: 'Coming soon to',
+  stores: {
     ios: 'App Store',
     android: 'Google Play',
-    web: 'the Web',
   },
 
   footer: {
     blurb: 'Technical interview practice and coding assessments for developers and teams.',
-    explore: 'Explore',
+    product: 'Product',
+    learn: 'Learn',
+    company: 'Company',
     legal: 'Legal',
-    privacy: 'Privacy',
-    terms: 'Terms',
+    assessments: 'Coding assessments',
+    quickPractice: 'Quick practice',
+    contact: 'Contact',
+    privacy: 'Privacy policy',
+    terms: 'Terms of service',
   },
 
   legal: {
@@ -652,12 +805,11 @@ export const en: Dict = {
     termsTitle: 'Terms of Service',
     notice: 'The English version of this page is the authoritative one.',
     updated: 'Last updated',
-    back: 'Back to home',
   },
 
   notFound: {
-    eyebrow: 'Error',
-    message: "This page doesn't exist – or hasn't been published yet.",
-    back: 'Back to home',
+    title: 'This page does not exist.',
+    message: 'The address may be mistyped, or the page has moved.',
+    back: 'Back to the home page',
   },
 };

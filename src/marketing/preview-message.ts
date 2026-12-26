@@ -21,8 +21,13 @@ export const previewOrigin = (value: string): string | null => {
   }
 };
 
-export type PreviewMessage =
-  { kind: 'article'; content: IMarketingArticle } | { kind: 'landing'; content: IMarketingLanding };
+export type PreviewMessage = {
+  /** The part of the form that is open in the console, if it says so. */
+  section: string | null;
+} & (
+  | { kind: 'article'; content: IMarketingArticle }
+  | { kind: 'landing'; content: IMarketingLanding }
+);
 
 export const parsePreviewMessage = (message: unknown): PreviewMessage | null => {
   if (
@@ -34,9 +39,12 @@ export const parsePreviewMessage = (message: unknown): PreviewMessage | null => 
     !('content' in message)
   )
     return null;
+  const section =
+    'section' in message && typeof message.section === 'string' ? message.section : null;
+
   if (message.kind === 'article' && isArticle(message.content))
-    return { kind: 'article', content: message.content };
+    return { section, kind: 'article', content: message.content };
   if (message.kind === 'landing' && isLanding(message.content))
-    return { kind: 'landing', content: message.content };
+    return { section, kind: 'landing', content: message.content };
   return null;
 };

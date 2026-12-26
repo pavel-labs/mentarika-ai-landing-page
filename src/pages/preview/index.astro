@@ -1,6 +1,48 @@
 ---
+// The admin console shows this page in a frame and sends it a draft with every change. The draft is
+// drawn on the pages as they are published, one copy per language, and never leaves the frame.
+import Footer from '../../components/shared/Footer.astro';
+import Nav from '../../components/shared/Nav.astro';
+import ArticleBody from '../../features/blog/ArticleBody.astro';
+import LandingBody from '../../features/landing/LandingBody.astro';
+import { LOCALES, getDict, type Locale } from '../../i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import '../../marketing/styles.css';
+import { defaultLanding } from '../../marketing/content';
+import type { IMarketingLanding, IMarketingPublishedArticle } from '../../marketing/types.generated';
+
+// Every part that a draft can fill is there: each list comes with one entry, which is copied, and
+// both stores have an address.
+const landing = (locale: Locale): IMarketingLanding => {
+  const page = defaultLanding(locale);
+
+  return {
+    ...page,
+    links: {
+      ...page.links,
+      appStoreUrl: 'https://apps.apple.com/app/id0',
+      googlePlayUrl: 'https://play.google.com/store/apps/details?id=preview',
+      social: [{ label: '…', url: 'https://mentarika.app/' }],
+    },
+  };
+};
+// The drafts are checked against the CMS contract by code that Ajv writes on the fly.
+Astro.csp?.insertScriptResource("'unsafe-eval'");
+
+const article = (locale: Locale): IMarketingPublishedArticle => ({
+  locale,
+  slug: 'preview',
+  title: '…',
+  excerpt: '…',
+  cover: null,
+  author: '…',
+  tags: ['…'],
+  blocks: [
+    { type: 'heading', text: '…' },
+    { type: 'heading', text: '…' },
+  ],
+  seo: { title: '…', description: '…', image: null },
+  publishedAt: new Date().toISOString(),
+});
 ---
 
 <BaseLayout
@@ -10,24 +52,118 @@ import '../../marketing/styles.css';
   analytics={false}
   robots="noindex,nofollow"
 >
-  <main id="main" class="container cms-section" aria-live="polite">
-    <p>Load a draft from the Marketing editor.</p>
-  </main>
-  <script>
-    import { renderPreview } from '../../marketing/preview';
-    import { previewOrigin } from '../../marketing/preview-message';
-    const allowed = (import.meta.env.PUBLIC_ADMIN_ORIGINS ?? '')
-      .split(',')
-      .map(previewOrigin)
-      .filter((origin: string | null): origin is string => origin !== null);
-    window.addEventListener('message', (event: MessageEvent<unknown>) => {
-      if (
-        event.source !== window.parent ||
-        event.source === window ||
-        !allowed.includes(event.origin)
-      )
-        return;
-      renderPreview(document.getElementById('main'), event.data);
-    });
-  </script>
+  <div id="page">
+    <main id="main" class="container section">
+      <p class="lede">Open a page in the Website section of the admin console to see it here.</p>
+    </main>
+  </div>
+  {LOCALES.map((locale) => (
+    <>
+      <template data-page={`landing-${locale}`}>
+        <Nav locale={locale} homeHref="#main" content={landing(locale)} />
+        <main id="main">
+          <LandingBody locale={locale} content={landing(locale)} />
+        </main>
+        <Footer locale={locale} content={landing(locale)} />
+      </template>
+      <template
+        data-page={`article-${locale}`}
+        data-minutes={getDict(locale).contentHub.blog.minutes}
+      >
+        <Nav locale={locale} languagePath="blog" />
+        <main id="main" class="container article">
+          <ArticleBody article={article(locale)} />
+        </main>
+        <Footer locale={locale} />
+      </template>
+    </>
+  ))}
 </BaseLayout>
+
+<script>
+  import { formatPostDate } from '../../content/post-date';
+  import { articleText, readingMinutes } from '../../content/reading-time';
+  import { drawArticle, drawLanding } from '../../marketing/preview';
+  import {
+    parsePreviewMessage,
+    previewOrigin,
+    type PreviewMessage,
+  } from '../../marketing/preview-message';
+
+  const consoles = (import.meta.env.PUBLIC_ADMIN_ORIGINS ?? '')
+    .split(',')
+    .map(previewOrigin)
+    .filter((origin: string | null): origin is string => origin !== null);
+  const frame = document.querySelector<HTMLElement>('#page');
+  const pages = new Map(
+    [...document.querySelectorAll<HTMLTemplateElement>('template[data-page]')].map((page) => [
+      page.dataset.page,
+      page,
+    ]),
+  );
+  let shown = '';
+  let place: string | null = null;
+
+  // Astro puts a component's script next to its first use, which is inside one of the copies. They
+  // listen on the whole document or define custom elements, so each one runs once, right away.
+  for (const page of pages.values())
+    for (const script of page.content.querySelectorAll('script')) {
+      script.remove();
+      document.head.append(document.importNode(script, true));
+    }
+
+  // Not scrollIntoView(): that one moves the console around the frame as well.
+  const scrollTo = (section: string | null) => {
+    const part =
+      section === 'links'
+        ? document.querySelector('footer')
+        : document.querySelector(`[data-preview-section="${CSS.escape(section ?? '')}"]`);
+    if (!part) return;
+
+    const header = document.querySelector('header')?.offsetHeight ?? 0;
+    window.scrollTo({ top: part.getBoundingClientRect().top + window.scrollY - header });
+  };
+
+  const draw = ({ kind, content, section }: PreviewMessage) => {
+    const name = `${kind}-${content.locale}`;
+    const page = pages.get(name);
+    if (!frame || !page) return;
+
+    if (name !== shown) {
+      frame.replaceChildren(document.importNode(page.content, true));
+      document.documentElement.lang = content.locale;
+      shown = name;
+      place = null;
+    }
+    if (kind === 'landing') drawLanding(frame, content);
+    else {
+      const minutes = String(readingMinutes(articleText(content.blocks)));
+      drawArticle(frame, content, {
+        date: formatPostDate(new Date(), content.locale),
+        minutes: (page.dataset.minutes ?? '').replace('{n}', minutes),
+      });
+    }
+    if (section !== place) scrollTo(section);
+    place = section;
+  };
+
+  window.addEventListener('message', (event: MessageEvent<unknown>) => {
+    if (event.source !== window.parent || event.source === window) return;
+    if (!consoles.includes(event.origin)) return;
+    const message = parsePreviewMessage(event.data);
+    if (message) draw(message);
+  });
+
+  // A click on a link would replace the draft with a real page. Links within the page work.
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a');
+    if (link && !link.getAttribute('href')?.startsWith('#')) event.preventDefault();
+  });
+  document.addEventListener('submit', (event) => event.preventDefault());
+</script>
+
+<style>
+  .article {
+    padding-bottom: var(--section-space);
+  }
+</style>

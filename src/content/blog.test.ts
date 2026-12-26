@@ -49,6 +49,10 @@ describe('editorial archive', () => {
           title: 'Localized guide',
           excerpt: 'A CMS article.',
           publishedAt: '2099-06-01T00:00:00.000Z',
+          blocks: [
+            { type: 'paragraph', text: 'word '.repeat(300) },
+            { type: 'list', items: ['word '.repeat(290), 'ten more words '], ordered: false },
+          ],
         },
       ],
       'ru',
@@ -59,8 +63,14 @@ describe('editorial archive', () => {
       href: '/ru/articles/localized-guide/',
       title: 'Localized guide',
       summary: 'A CMS article.',
+      minutes: 3,
+      topics: [],
     });
-    expect(entries[1].href).toBe(`/ru/blog/${getPostSlug(blogPost)}/`);
+    expect(entries[1]).toMatchObject({
+      href: `/ru/blog/${getPostSlug(blogPost)}/`,
+      minutes: 1,
+      topics: ['compare'],
+    });
   });
 
   it('has a translated Markdown post for every English slug in each locale', async () => {

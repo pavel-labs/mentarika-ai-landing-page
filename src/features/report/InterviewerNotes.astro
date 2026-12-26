@@ -1,0 +1,36 @@
+---
+import InterviewerPortrait from '../../components/shared/InterviewerPortrait.astro';
+import { getDict, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDict(locale);
+const r = t.report;
+---
+
+<div class="notes">
+  <div class="notes__from">
+    <InterviewerPortrait interviewer="google-style" size={40} />
+    <div>
+      <h3 class="h3">{r.notesTitle}</h3>
+      <p class="small">{t.interviewers['google-style'].name}</p>
+    </div>
+  </div>
+  {r.notes.map((note) => <p>{note}</p>)}
+</div>
+
+<style>
+  .notes {
+    display: grid;
+    gap: 0.9rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    line-height: 1.6;
+  }
+  .notes__from {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+</style>

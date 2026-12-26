@@ -3,6 +3,7 @@ import { localePath, type Locale } from '../i18n';
 import { publishedArticles } from '../marketing/content';
 import type { IMarketingPublishedArticle } from '../marketing/types.generated';
 import { BLOG_CLUSTERS, type BlogClusterDefinition } from './blog-clusters';
+import { articleText, readingMinutes } from './reading-time';
 
 export type BlogPost = CollectionEntry<'blog'>;
 
@@ -11,6 +12,10 @@ export interface EditorialEntry {
   href: string;
   title: string;
   summary: string;
+  /** Reading time. */
+  minutes: number;
+  /** The topics it is listed under; articles from the CMS have none. */
+  topics: BlogClusterDefinition['id'][];
 }
 
 export function getPostSlug(post: BlogPost): string {
@@ -33,7 +38,7 @@ export function mergeEditorialEntries(
   posts: readonly BlogPost[],
   articles: readonly Pick<
     IMarketingPublishedArticle,
-    'slug' | 'title' | 'excerpt' | 'publishedAt'
+    'slug' | 'title' | 'excerpt' | 'publishedAt' | 'blocks'
   >[],
   locale: Locale,
 ): EditorialEntry[] {
@@ -43,30 +48,21 @@ export function mergeEditorialEntries(
       href: localePath(locale, `blog/${getPostSlug(post)}`),
       title: post.data.title,
       summary: post.data.summary,
+      minutes: readingMinutes(post.body ?? ''),
+      topics: BLOG_CLUSTERS.filter((cluster) => cluster.slugs.includes(getPostSlug(post))).map(
+        (cluster) => cluster.id,
+      ),
     })),
     ...articles.map((article) => ({
       date: new Date(article.publishedAt),
       href: localePath(locale, `articles/${article.slug}`),
       title: article.title,
       summary: article.excerpt,
+      minutes: readingMinutes(articleText(article.blocks)),
+      topics: [],
     })),
   ];
   return entries.sort((a, b) => b.date.getTime() - a.date.getTime());
-}
-
-export function formatPostDate(
-  date: Date,
-  month: 'short' | 'long' = 'short',
-  locale: Locale = 'en',
-): string {
-  const dateLocales: Record<Locale, string> = {
-    en: 'en-US',
-    de: 'de-DE',
-    es: 'es-ES',
-    ru: 'ru-RU',
-    pl: 'pl-PL',
-  };
-  return date.toLocaleDateString(dateLocales[locale], { year: 'numeric', month, day: 'numeric' });
 }
 
 export function postsForSlugs(posts: BlogPost[], slugs: readonly string[]): BlogPost[] {

@@ -1,216 +1,171 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Nav from '../../components/shared/Nav.astro';
 import Footer from '../../components/shared/Footer.astro';
-import type { Locale } from '../../i18n/index';
-import { getDict } from '../../i18n/index';
-import {
-  getPublishedPosts,
-  getEditorialEntries,
-  formatPostDate,
-  clustersWithPosts,
-  getPostSlug,
-} from '../../content/blog';
-import { localePath, localeHome } from '../../i18n/index';
+import Icon from '../../components/shared/Icon.astro';
+import Nav from '../../components/shared/Nav.astro';
+import PageHead from '../../components/shared/PageHead.astro';
+import { getEditorialEntries } from '../../content/blog';
+import { BLOG_CLUSTERS } from '../../content/blog-clusters';
+import { getDict, localePath, type Locale } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostRow from './PostRow.astro';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const t = getDict(locale);
-
-const [posts, entries] = await Promise.all([
-  getPublishedPosts(locale),
-  getEditorialEntries(locale),
-]);
-const readingPaths = clustersWithPosts(posts);
+const { blog, compare, resources } = getDict(locale).contentHub;
+const entries = await getEditorialEntries(locale);
 ---
 
-<BaseLayout
-  locale={locale}
-  title={`${t.contentHub.blog.eyebrow} – Mentarika`}
-  description={t.contentHub.blog.lede}
->
-  <Nav locale={locale} homeHref={localeHome(locale)} />
-  <main id="main" class="blog">
-    <div class="container blog__inner">
-      <p class="eyebrow">{t.contentHub.blog.eyebrow}</p>
-      <h1 class="h2">{t.contentHub.blog.title}</h1>
-      <p class="blog__intro">{t.contentHub.blog.lede}</p>
-      <div class="blog__links">
-        <a href={localePath(locale, 'resources')} class="blog__hub">
-          {t.contentHub.compare.secondary} →
-        </a>
-        <a href={localePath(locale, 'compare')} class="blog__hub">
-          {t.contentHub.compare.primary}
-        </a>
-      </div>
+<BaseLayout locale={locale} title={`${blog.label} – Mentarika`} description={blog.lede}>
+  <Nav locale={locale} />
+  <main id="main" class="container">
+    <PageHead title={blog.title} lede={blog.lede}>
+      <p class="hubs">
+        <a class="link" href={localePath(locale, 'resources')}>{resources.label}</a>
+        <a class="link" href={localePath(locale, 'compare')}>{compare.label}</a>
+      </p>
+    </PageHead>
 
-      <section class="paths" aria-labelledby="paths-title">
-        <div class="paths__head">
-          <p class="eyebrow">{t.contentHub.blog.pathsEyebrow}</p>
-          <h2 id="paths-title" class="h3">
-            {t.contentHub.blog.pathsTitle}
-          </h2>
-        </div>
-
-        <div class="paths__grid">
-          {readingPaths.map((path) => {
-            const copy = t.contentHub.blog.clusters[path.id];
-            return (
-              <section class="path">
-                <h3 class="path__title">{copy.title}</h3>
-                <p class="path__lede">{copy.lede}</p>
-                <ul class="path__list">
-                  {path.posts.map((post) => (
-                    <li>
-                      <a href={localePath(locale, `blog/${getPostSlug(post)}`)}>
-                        {post.data.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
-        </div>
-      </section>
-
-      <ul class="posts">
+    <post-list>
+      <form class="filter needs-script" role="search">
+        <label class="filter__search">
+          <span class="visually-hidden">{blog.search}</span>
+          <Icon name="search" />
+          <input type="search" name="q" placeholder={blog.search} autocomplete="off" />
+        </label>
+        <label class="filter__topic">
+          <span class="visually-hidden">{blog.topics}</span>
+          <select name="topic">
+            <option value="">{blog.allTopics}</option>
+            {BLOG_CLUSTERS.map((cluster) => (
+              <option value={cluster.id}>{blog.clusters[cluster.id].title}</option>
+            ))}
+          </select>
+          <Icon name="chevron" />
+        </label>
+        <p class="small" aria-live="polite" data-found={blog.found}></p>
+      </form>
+      <ul>
         {entries.map((entry) => (
-          <li class="post">
-            <a href={entry.href} class="post__link">
-              <time class="post__date mono" datetime={entry.date.toISOString()}>
-                {formatPostDate(entry.date, 'short', locale)}
-              </time>
-              <h2 class="post__title">{entry.title}</h2>
-              <p class="post__sum">{entry.summary}</p>
-            </a>
-          </li>
+          <PostRow
+            heading="h2"
+            locale={locale}
+            title={entry.title}
+            summary={entry.summary}
+            date={entry.date}
+            href={entry.href}
+            minutes={entry.minutes}
+            topics={entry.topics.join(' ')}
+          />
         ))}
       </ul>
-    </div>
+      <p class="nothing" data-nothing hidden>{blog.nothing}</p>
+    </post-list>
   </main>
   <Footer locale={locale} />
 </BaseLayout>
 
+<script>
+  class PostList extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form');
+      const found = this.querySelector<HTMLElement>('[data-found]');
+      const nothing = this.querySelector<HTMLElement>('[data-nothing]');
+      if (!form || !found || !nothing) return;
+
+      const posts = [...this.querySelectorAll<HTMLElement>('li')].map((element) => ({
+        element,
+        text: (element.textContent ?? '').toLocaleLowerCase(),
+        topics: (element.dataset.topics ?? '').split(' '),
+      }));
+      const filter = () => {
+        const chosen = new FormData(form);
+        const words = String(chosen.get('q')).toLocaleLowerCase().split(/\s+/).filter(Boolean);
+        const topic = String(chosen.get('topic'));
+        const matches = posts.filter(
+          (post) =>
+            (!topic || post.topics.includes(topic)) &&
+            words.every((word) => post.text.includes(word)),
+        );
+
+        for (const post of posts) post.element.hidden = !matches.includes(post);
+        nothing.hidden = matches.length > 0;
+        found.textContent =
+          words.length > 0 || topic
+            ? (found.dataset.found ?? '').replace('{n}', String(matches.length))
+            : '';
+      };
+
+      form.addEventListener('input', filter);
+      form.addEventListener('submit', (event) => event.preventDefault());
+      // The browser brings the choices back when the reader returns from a post, by the time of
+      // this event.
+      window.addEventListener('pageshow', filter);
+    }
+  }
+
+  customElements.define('post-list', PostList);
+</script>
+
 <style>
-  .blog {
-    padding-block: clamp(3rem, 7vw, 6rem);
-  }
-  .blog__inner {
-    max-width: var(--content-width);
+  .hubs {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .posts {
-    list-style: none;
-    margin-top: 2rem;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-  }
-  .blog__links {
-    display: flex;
-    gap: 1rem;
     flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
   }
-  .blog__hub {
-    font-family: var(--font-mono);
-    color: var(--accent-ink);
-  }
-  .paths {
-    margin-top: 2rem;
-    padding: 1.5rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: color-mix(in oklab, var(--surface-subtle) 62%, transparent);
-  }
-  .paths__head {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-  .paths__grid {
-    margin-top: 1.5rem;
+  .filter {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
   }
-  .path {
-    min-width: 0;
-    padding: 1rem;
-    border: 1px solid var(--line);
+  .filter label {
+    position: relative;
+  }
+  .filter :global(svg) {
+    position: absolute;
+    top: 0.75rem;
+    color: var(--text-soft);
+    pointer-events: none;
+  }
+  .filter__search :global(svg) {
+    left: 0.75rem;
+  }
+  .filter__topic :global(svg) {
+    right: 0.75rem;
+  }
+  .filter input,
+  .filter select {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius);
-    background: color-mix(in oklab, var(--surface) 38%, transparent);
+    background: var(--surface-raised);
+    appearance: none;
   }
-  .path__title {
-    font-family: var(--font-heading);
-    font-size: 1.1rem;
-    letter-spacing: -0.02em;
+  .filter input {
+    padding: 0.5rem 1rem 0.5rem 2.6rem;
   }
-  .path__lede {
-    margin-top: 0.45rem;
-    color: var(--text-muted);
-    line-height: 1.6;
+  .filter select {
+    padding: 0.5rem 2.6rem 0.5rem 1rem;
+    text-overflow: ellipsis;
   }
-  .path__list {
-    margin-top: 0.8rem;
-    padding-left: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
+  .filter p {
+    min-height: 1.4rem;
+  }
+  .nothing {
+    padding-block: 1.5rem;
     color: var(--text-muted);
   }
-  .path__list a:hover {
-    color: var(--accent-ink);
+  main {
+    padding-bottom: var(--section-space);
   }
-  .path__list a {
-    overflow-wrap: anywhere;
-  }
-  .blog__intro {
-    color: var(--text-muted);
-    line-height: 1.7;
-    max-width: 44rem;
-  }
-  .post {
-    min-width: 0;
-    border-top: 1px solid var(--line);
-  }
-  .post:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-  .post__link {
-    display: block;
-    min-width: 0;
-    padding: 1.6rem 0;
-    transition: opacity 0.2s;
-    overflow-wrap: anywhere;
-  }
-  .post__link:hover {
-    opacity: 0.85;
-  }
-  .post__date {
-    color: var(--accent-ink);
-  }
-  .post__title {
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    margin: 0.4rem 0;
-    overflow-wrap: anywhere;
-  }
-  .post__sum {
-    max-width: 74ch;
-    color: var(--text-muted);
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-  }
-  @media (max-width: 820px) {
-    .paths__grid {
-      grid-template-columns: minmax(0, 1fr);
+  @media (min-width: 48rem) {
+    .filter {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+    }
+    .filter p {
+      grid-column: 1 / -1;
     }
   }
 </style>

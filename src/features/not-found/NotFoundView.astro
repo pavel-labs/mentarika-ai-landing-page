@@ -1,0 +1,36 @@
+---
+import Footer from '../../components/shared/Footer.astro';
+import Nav from '../../components/shared/Nav.astro';
+import PageHead from '../../components/shared/PageHead.astro';
+import { getDict, localeHome, type Locale } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { notFound } = getDict(locale);
+---
+
+{/* nginx.landing.conf picks the page for the language in the address that was not found. */}
+<BaseLayout
+  locale={locale}
+  title={`${notFound.title} – Mentarika`}
+  description={notFound.message}
+  robots="noindex,follow"
+  suppressAlternates
+>
+  <Nav locale={locale} languagePath="" />
+  <main id="main" class="container">
+    <PageHead title={notFound.title} lede={notFound.message}>
+      <a class="btn" href={localeHome(locale)}>{notFound.back}</a>
+    </PageHead>
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>
+
+<style>
+  main {
+    min-height: 60vh;
+  }
+</style>

@@ -1,9 +1,12 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getDict, localeHome, type Locale } from '../../i18n/index';
-import { LEGAL_DOCS, LEGAL_EFFECTIVE_DATE, type LegalDoc } from '../../legal';
-import Nav from '../../components/shared/Nav.astro';
 import Footer from '../../components/shared/Footer.astro';
+import LongRead from '../../components/shared/LongRead.astro';
+import Nav from '../../components/shared/Nav.astro';
+import PageHead from '../../components/shared/PageHead.astro';
+import { formatPostDate } from '../../content/post-date';
+import { DEFAULT_LOCALE, getDict, localePath, type Locale } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LEGAL_DOCS, LEGAL_EFFECTIVE_DATE, type LegalDoc } from '../../legal';
 
 interface Props {
   locale: Locale;
@@ -12,86 +15,51 @@ interface Props {
 const { locale, doc } = Astro.props;
 const t = getDict(locale);
 const title = doc === 'privacy' ? t.legal.privacyTitle : t.legal.termsTitle;
-const sections = LEGAL_DOCS[locale][doc];
+const sections = LEGAL_DOCS[locale][doc].map((section, index) => ({
+  ...section,
+  id: `section-${String(index + 1)}`,
+}));
 ---
 
-<BaseLayout locale={locale} title={`${title} – Mentarika`} description={t.legal.notice}>
-  <Nav locale={locale} homeHref={localeHome(locale)} />
-  <main id="main" class="legal">
-    <div class="container legal__inner">
-      <a class="legal__back" href={localeHome(locale)}>
-        ← {t.legal.back}
-      </a>
-      <h1 class="h2">{title}</h1>
-      <p class="legal__notice" role="note">
-        {t.legal.notice}
+<BaseLayout
+  locale={locale}
+  title={`${title} – Mentarika`}
+  description={sections[0]?.body[0]}
+>
+  <Nav locale={locale} />
+  <main id="main" class="container">
+    <PageHead title={title}>
+      <p class="small">
+        {t.legal.updated}:
+        <time datetime={LEGAL_EFFECTIVE_DATE}>
+          {formatPostDate(new Date(LEGAL_EFFECTIVE_DATE), locale)}
+        </time>
       </p>
-
-      {sections.map((s) => (
-        <section class="legal__section">
-          <h2>{s.heading}</h2>
-          {s.body.map((p) => (
-            <p>{p}</p>
+      {locale !== DEFAULT_LOCALE && (
+        <a class="link" href={localePath(DEFAULT_LOCALE, doc)} hreflang={DEFAULT_LOCALE}>
+          {t.legal.notice}
+        </a>
+      )}
+    </PageHead>
+    <LongRead
+      contentsTitle={t.contentHub.blog.contents}
+      contents={sections.map((section) => ({ id: section.id, text: section.heading }))}
+    >
+      {sections.map((section) => (
+        <>
+          <h2 id={section.id}>{section.heading}</h2>
+          {section.body.map((paragraph) => (
+            <p>{paragraph}</p>
           ))}
-        </section>
+        </>
       ))}
-
-      <p class="legal__updated mono">
-        {t.legal.updated}: <time datetime={LEGAL_EFFECTIVE_DATE}>{LEGAL_EFFECTIVE_DATE}</time>
-      </p>
-    </div>
+    </LongRead>
   </main>
   <Footer locale={locale} />
 </BaseLayout>
 
 <style>
-  .legal {
-    padding-block: clamp(3rem, 7vw, 6rem);
-  }
-  .legal__inner {
-    max-width: 56rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-  }
-  .legal__back {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    align-self: flex-start;
-    transition: color 0.2s;
-  }
-  .legal__back:hover {
-    color: var(--accent-ink);
-  }
-  .legal__notice {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--accent-ink);
-    border: 1px solid color-mix(in oklab, var(--accent-ink) 40%, transparent);
-    border-radius: var(--radius);
-    padding: 0.9rem 1.1rem;
-    background: color-mix(in oklab, var(--accent-ink) 8%, var(--surface-raised));
-  }
-  .legal__section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    padding-block: 1.4rem 0;
-    border-top: 1px solid var(--line);
-  }
-  .legal__section h2 {
-    font-family: var(--font-heading);
-    font-size: 1.2rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .legal__section p {
-    color: var(--text-muted);
-    line-height: 1.65;
-  }
-  .legal__updated {
-    margin-top: 1rem;
-    color: var(--text-soft);
+  main {
+    padding-bottom: var(--section-space);
   }
 </style>

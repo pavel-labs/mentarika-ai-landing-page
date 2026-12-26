@@ -1,141 +1,226 @@
-import { parsePreviewMessage } from './preview-message';
-import type { MarketingArticleBlock } from './types.generated';
+import { articleContents, blockId } from '../features/blog/article-contents';
+import { typeset, typesetAll } from '../i18n/typeset';
+import type {
+  IMarketingArticle,
+  IMarketingFeature,
+  IMarketingLanding,
+  IMarketingMedia,
+  MarketingArticleBlock,
+} from './types.generated';
+import { safeUrl, storeUrl } from './urls';
 
-const node = (tag: string, text = '', className = '') => {
-  const element = document.createElement(tag);
-  element.textContent = text;
-  element.className = className;
-  return element;
-};
-const publicUrl = (value: unknown): string | null => {
-  try {
-    if (typeof value !== 'string') return null;
-    const url = new URL(value);
-    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
-  } catch {
-    return null;
-  }
-};
-const image = (media: { url: string; alt: string } | null | undefined) => {
-  const url = publicUrl(media?.url);
-  if (!url || !media || typeof media.alt !== 'string') return null;
-  const img = document.createElement('img');
-  img.src = url;
-  img.alt = media.alt;
-  img.loading = 'lazy';
-  img.referrerPolicy = 'no-referrer';
-  return img;
-};
-const blocks = (items: MarketingArticleBlock[]) => {
-  const prose = node('div', '', 'cms-prose');
-  for (const block of items.slice(0, 100)) {
-    if (!block || typeof block !== 'object') continue;
-    switch (block.type) {
-      case 'paragraph':
-      case 'heading':
-      case 'quote':
-        if (typeof block.text === 'string')
-          prose.append(
-            node(
-              block.type === 'heading' ? 'h2' : block.type === 'quote' ? 'blockquote' : 'p',
-              block.text,
-            ),
-          );
-        break;
-      case 'code':
-        if (typeof block.code === 'string') {
-          const pre = node('pre');
-          pre.append(node('code', block.code));
-          prose.append(pre);
-        }
-        break;
-      case 'list':
-        if (Array.isArray(block.items)) {
-          const list = node(block.ordered ? 'ol' : 'ul');
-          for (const item of block.items.slice(0, 30))
-            if (typeof item === 'string') list.append(node('li', item));
-          prose.append(list);
-        }
-        break;
-      case 'link': {
-        const url = publicUrl(block.url);
-        if (url && typeof block.label === 'string') {
-          const a = node('a', block.label) as HTMLAnchorElement;
-          a.href = url;
-          a.rel = 'noopener noreferrer';
-          prose.append(a);
-        }
-        break;
-      }
-      case 'image': {
-        const img = image(block);
-        if (img) prose.append(img);
-        break;
-      }
-    }
-  }
-  return prose;
+// The preview shows the published page itself. Its parts say which field of the CMS they hold
+// (`data-preview…`), and a draft is written into those places. Text is never read as HTML.
+
+const setText = (element: Element | null, text: string): void => {
+  if (element && element.textContent !== text) element.textContent = text;
 };
 
-/** Drafts stay in this frame. Text is never parsed as HTML and links require HTTPS. */
-export const renderPreview = (target: HTMLElement | null, input: unknown): void => {
-  const message = parsePreviewMessage(input);
-  if (!target || !message) return;
-  const fragment = document.createDocumentFragment();
-  fragment.append(node('p', 'Draft preview · unpublished', 'mono'));
-  if (message.kind === 'article') {
-    const article = message.content;
-    const container = node('article', '', 'cms-article');
-    container.append(node('h1', article.title), node('p', article.excerpt, 'lede'));
-    const cover = image(article.cover);
-    if (cover) container.append(cover);
-    container.append(blocks(article.blocks));
-    fragment.append(container);
-  } else if (message.kind === 'landing') {
-    const page = message.content;
-    const hero = node('section', '', 'cms-hero');
-    const copy = node('div', '', 'cms-copy');
-    copy.append(
-      node('p', page.hero.eyebrow, 'eyebrow'),
-      node('h1', page.hero.heading, 'display'),
-      node('p', page.hero.description, 'lede'),
-      node('span', page.hero.ctaLabel, 'btn'),
-    );
-    hero.append(copy);
-    const img = image(page.hero.image);
-    if (img) hero.append(img);
-    fragment.append(hero);
-    const features = node('section', '', 'cms-grid cms-section');
-    for (const feature of page.features.filter((item) => item.enabled)) {
-      const card = node('article', '', 'cms-feature');
-      card.append(node('h3', feature.title), node('p', feature.description));
-      const img = image(feature.image);
-      if (img) card.append(img);
-      features.append(card);
+const setTexts = (page: Element, texts: Readonly<Record<string, string>>): void => {
+  for (const element of page.querySelectorAll<HTMLElement>('[data-preview]')) {
+    const text = texts[element.dataset.preview ?? ''];
+    if (text !== undefined) setText(element, text);
+  }
+};
+
+const setHidden = (element: Element | null | undefined, hidden: boolean): void => {
+  element?.toggleAttribute('hidden', hidden);
+};
+
+/** A picture from the CMS takes the place of what is built into the page, or of nothing. */
+const setImage = (page: Element, field: string, media: IMarketingMedia | null): void => {
+  const place = page.querySelector(`[data-preview-image="${field}"]`);
+  const url = safeUrl(media?.url);
+  let image = place?.querySelector<HTMLImageElement>(':scope > img');
+
+  setHidden(place?.querySelector('[data-built-in]'), url !== null);
+  if (!place || !media || !url) {
+    image?.remove();
+    return;
+  }
+
+  image ??= place.appendChild(place.ownerDocument.createElement('img'));
+  if (image.getAttribute('src') !== url) image.setAttribute('src', url);
+  image.setAttribute('alt', media.alt);
+};
+
+const samples = new WeakMap<Element, Element>();
+
+/** Entries are copies of the first one, which the page always comes with. */
+const setList = <T>(
+  page: Element,
+  name: string,
+  items: readonly T[],
+  write: (entry: Element, item: T) => void,
+): void => {
+  const list = page.querySelector(`[data-preview-list="${name}"]`);
+  const sample = list && (samples.get(list) ?? list.firstElementChild);
+  if (!list || !sample) return;
+  if (!samples.has(list)) samples.set(list, sample.cloneNode(true) as Element);
+
+  while (list.children.length > items.length) list.lastElementChild?.remove();
+  while (list.children.length < items.length)
+    list.append((samples.get(list) ?? sample).cloneNode(true));
+  items.forEach((item, index) => {
+    const entry = list.children[index];
+    if (entry) write(entry, item);
+  });
+  setHidden(list, items.length === 0);
+};
+
+const setLink = (entry: Element, label: string, href: string): void => {
+  const link = entry.querySelector('a');
+  setText(link, label);
+  link?.setAttribute('href', href);
+};
+
+const setStores = (page: Element, ios: string | null, android: string | null): void => {
+  for (const list of page.querySelectorAll('[data-store-links]')) {
+    for (const [platform, url] of Object.entries({ ios, android })) {
+      const entry = list.querySelector(`[data-store="${platform}"]`);
+      if (url) entry?.querySelector('a')?.setAttribute('href', url);
+      setHidden(entry, url === null);
     }
-    fragment.append(
-      features,
-      node('h2', page.pricing.heading),
-      node('p', page.pricing.description),
-    );
-    const plans = node('div', '', 'cms-plans');
-    for (const [label, description] of [
-      ['Free', page.pricing.freeDescription],
-      ['Pro', page.pricing.proDescription],
-      ['Enterprise', page.pricing.enterpriseDescription],
-    ]) {
-      const card = node('article', '', 'cms-plan');
-      card.append(node('h3', label), node('p', description));
-      plans.append(card);
+    setHidden(list, !ios && !android);
+  }
+  setHidden(page.querySelector('[data-apps-later]'), Boolean(ios || android));
+};
+
+const setFeatures = (page: Element, features: readonly IMarketingFeature[]): void => {
+  const place = page.querySelector('[data-preview-section="features"]');
+  const inOrder = features.flatMap(
+    (feature) => page.querySelector(`[data-preview-feature="${feature.id}"]`) ?? [],
+  );
+  // Moving a part of the page resets what the reader has done in it, so only a new order does.
+  if (place && inOrder.some((part, index) => place.children[index] !== part))
+    place.append(...inOrder);
+
+  for (const feature of features) {
+    setImage(page, `features.${feature.id}.image`, feature.image);
+    for (const part of page.querySelectorAll(
+      `[data-preview-feature="${feature.id}"], [data-feature="${feature.id}"]`,
+    ))
+      setHidden(part, !feature.enabled);
+  }
+};
+
+export const drawLanding = (page: Element, draft: IMarketingLanding): void => {
+  const content = typesetAll(draft, draft.locale);
+  const { hero, features, pricing, links } = content;
+  const questions = content.faq.filter((item) => item.enabled);
+
+  setTexts(page, {
+    'hero.eyebrow': hero.eyebrow,
+    'hero.heading': hero.heading,
+    'hero.description': hero.description,
+    'hero.ctaLabel': hero.ctaLabel,
+    'pricing.heading': pricing.heading,
+    'pricing.description': pricing.description,
+    'pricing.freeDescription': pricing.freeDescription,
+    footerDescription: content.footerDescription,
+    ...Object.fromEntries(
+      features.flatMap(({ id, title, description }) => [
+        [`features.${id}.title`, title],
+        [`features.${id}.description`, description],
+      ]),
+    ),
+  });
+  setImage(page, 'hero.image', hero.image);
+  setFeatures(page, features);
+  setList(page, 'faq', questions, (entry, item) => {
+    setText(entry.querySelector('[data-preview="question"]'), item.question);
+    setText(entry.querySelector('[data-preview="answer"]'), item.answer);
+  });
+  setHidden(page.querySelector('[data-preview-section="faq"]'), questions.length === 0);
+  setList(page, 'social', links.social, (entry, link) => {
+    setLink(entry, link.label, safeUrl(link.url) ?? '#');
+  });
+  setStores(
+    page,
+    storeUrl(links.appStoreUrl, 'apple'),
+    storeUrl(links.googlePlayUrl, 'google'),
+  );
+};
+
+/** The same elements as in ArticleBlocks.astro. */
+const blockElement = (page: Document, block: MarketingArticleBlock, index: number): Element => {
+  const make = (tag: string, text = '', attributes: Record<string, string> = {}): HTMLElement => {
+    const element = page.createElement(tag);
+    element.textContent = text;
+    for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+    return element;
+  };
+
+  switch (block.type) {
+    case 'heading':
+      return make('h2', block.text, { id: blockId(index) });
+    case 'paragraph':
+      return make('p', block.text);
+    case 'quote':
+      return make('blockquote', block.text);
+    case 'code': {
+      const code = make('pre', '', { tabindex: '0' });
+      const language = block.language ? { class: `language-${block.language}` } : undefined;
+      code.append(make('code', block.code, language));
+      return code;
     }
-    fragment.append(plans);
-    for (const item of page.faq.slice(0, 30).filter((item) => item?.enabled)) {
-      const detail = node('details', '', 'cms-faq');
-      detail.append(node('summary', item.question), node('p', item.answer));
-      fragment.append(detail);
+    case 'list': {
+      const list = make(block.ordered ? 'ol' : 'ul');
+      list.append(...block.items.map((item) => make('li', item)));
+      return list;
     }
-    fragment.append(node('footer', page.footerDescription, 'cms-section mono'));
-  } else return;
-  target.textContent = '';
-  target.appendChild(fragment);
+    case 'link': {
+      const paragraph = make('p');
+      const href = safeUrl(block.url) ?? '#';
+      paragraph.append(make('a', block.label, { href, rel: 'noopener noreferrer' }));
+      return paragraph;
+    }
+    case 'image': {
+      const figure = make('figure');
+      const src = safeUrl(block.url);
+      if (src) figure.append(make('img', '', { src, alt: block.alt }));
+      figure.append(make('figcaption', block.alt));
+      return figure;
+    }
+  }
+};
+
+const drawn = new WeakMap<Element, string>();
+
+/** Blocks that did not change stay as they are, so pictures do not flicker while someone types. */
+const setBlocks = (text: Element, blocks: readonly MarketingArticleBlock[]): void => {
+  blocks.forEach((block, index) => {
+    const current = text.children[index];
+    const key = JSON.stringify([index, block]);
+    if (current && drawn.get(current) === key) return;
+
+    const next = blockElement(text.ownerDocument, block, index);
+    drawn.set(next, key);
+    if (current) current.replaceWith(next);
+    else text.append(next);
+  });
+  while (text.children.length > blocks.length) text.lastElementChild?.remove();
+};
+
+export const drawArticle = (
+  page: Element,
+  draft: IMarketingArticle,
+  line: { date: string; minutes: string },
+): void => {
+  const contents = articleContents(draft.blocks);
+  const text = page.querySelector('[data-preview-text]');
+
+  setTexts(page, {
+    title: typeset(draft.title, draft.locale),
+    excerpt: typeset(draft.excerpt, draft.locale),
+    author: draft.author,
+    ...line,
+  });
+  setImage(page, 'cover', draft.cover);
+  setList(page, 'tags', draft.tags, setText);
+  setList(page, 'contents', contents, (entry, part) => {
+    setLink(entry, part.text, `#${part.id}`);
+  });
+  setHidden(page.querySelector('[data-preview-list="contents"]')?.closest('nav'), contents.length < 2);
+  if (text) setBlocks(text, draft.blocks);
 };

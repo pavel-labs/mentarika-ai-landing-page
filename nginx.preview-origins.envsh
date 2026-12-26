@@ -1,0 +1,5 @@
+#!/bin/sh
+# Sourced by the nginx image before it fills in the templates. The site takes the consoles that may
+# send drafts as a comma-separated list, and a Content-Security-Policy wants spaces.
+PREVIEW_ORIGINS=$(printf '%s' "${PUBLIC_ADMIN_ORIGINS:-}" | tr ',' ' ')
+export PREVIEW_ORIGINS="${PREVIEW_ORIGINS:-'none'}"

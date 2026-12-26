@@ -57,12 +57,17 @@ FROM nginx:alpine AS runner
 ENV PORT=8080
 # Only keeps a local `docker run` starting; the proxy then answers 502.
 ENV BACKEND_UPSTREAM=http://127.0.0.1:3001
+# The same consoles that the build above lets send drafts to /preview/ may show it in a frame.
+ARG PUBLIC_ADMIN_ORIGINS=
+ENV PUBLIC_ADMIN_ORIGINS=$PUBLIC_ADMIN_ORIGINS
 # Exports NGINX_LOCAL_RESOLVERS from /etc/resolv.conf for the template's `resolver` directive.
 ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=true
 
 COPY --from=builder /app/dist /usr/share/nginx/html
 COPY nginx.landing.conf /etc/nginx/templates/default.conf.template
 COPY nginx.security-headers.conf /etc/nginx/security-headers.conf
+# Before 20-envsubst-on-templates.sh, which uses what it exports.
+COPY --chmod=755 nginx.preview-origins.envsh /docker-entrypoint.d/16-preview-origins.envsh
 
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \

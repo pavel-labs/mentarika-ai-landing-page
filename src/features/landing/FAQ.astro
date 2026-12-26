@@ -1,107 +1,79 @@
 ---
-import { getDict, type Locale } from '../../i18n/index';
-import SectionHead from '../../components/shared/SectionHead.astro';
+import Icon from '../../components/shared/Icon.astro';
+import { getDict, type Locale } from '../../i18n';
+import type { IMarketingFaq } from '../../marketing/types.generated';
+
 interface Props {
   locale: Locale;
-  items?: { q: string; a: string }[];
-  heading?: string;
+  items: IMarketingFaq[];
 }
-const {
-  locale,
-  items = getDict(locale).faq.items,
-  heading = getDict(locale).faq.heading,
-} = Astro.props;
-const faq = getDict(locale).faq;
+const { locale, items } = Astro.props;
 ---
 
 {items.length > 0 && (
-  <section id="faq">
-    <div class="container faq__grid">
-      <SectionHead eyebrow={faq.eyebrow} heading={heading} class="faq__head" />
-      <div class="faq__list" data-preview="faq">
+  <section class="section" id="faq" aria-labelledby="faq-title" data-preview-section="faq">
+    <div class="container faq">
+      <h2 class="h2" id="faq-title">{getDict(locale).faq.heading}</h2>
+      <div data-preview-list="faq">
         {items.map((item) => (
-          <details class="qa">
+          <details class="faq__item">
             <summary>
-              <span>{item.q}</span>
-              <span class="qa__sign" aria-hidden="true"></span>
+              <span data-preview="question">{item.question}</span>
+              <Icon name="chevron" />
             </summary>
-            <p>{item.a}</p>
+            <p data-preview="answer">{item.answer}</p>
           </details>
         ))}
       </div>
     </div>
   </section>
 )}
+
 <style>
-  .faq__grid {
+  .faq {
     display: grid;
-    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-    gap: clamp(2rem, 6vw, 6rem);
-    align-items: start;
+    gap: 1.75rem;
   }
-  .faq__head {
-    position: sticky;
-    top: 7rem;
-    margin-bottom: 0;
-  }
-  .qa {
+  .faq__item {
     border-top: 1px solid var(--line);
   }
-  .qa:last-child {
+  .faq__item:last-child {
     border-bottom: 1px solid var(--line);
   }
-  .qa summary {
+  .faq__item summary {
     display: flex;
     justify-content: space-between;
-    align-items: center;
     gap: 1.5rem;
-    padding: 1.6rem 0;
-    list-style: none;
-    font-size: 1.125rem;
+    padding-block: 1.05rem;
     font-weight: 550;
-    line-height: 1.4;
+    line-height: 1.5;
+    list-style: none;
     cursor: pointer;
   }
-  .qa summary::-webkit-details-marker {
+  .faq__item summary::-webkit-details-marker {
     display: none;
   }
-  .qa__sign {
-    position: relative;
+  .faq__item summary:hover {
+    color: var(--accent-ink);
+  }
+  .faq__item summary :global(svg) {
     flex: none;
-    width: 1.8rem;
-    height: 1.8rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 50%;
+    margin-top: 0.15rem;
+    color: var(--text-soft);
+    transition: transform 150ms ease;
   }
-  .qa__sign::before,
-  .qa__sign::after {
-    content: '';
-    position: absolute;
-    top: calc(50% - 0.5px);
-    left: 0.5rem;
-    right: 0.5rem;
-    height: 1px;
-    background: var(--text);
+  .faq__item[open] summary :global(svg) {
+    transform: rotate(180deg);
   }
-  .qa__sign::after {
-    transform: rotate(90deg);
-    transition: transform 180ms ease;
-  }
-  .qa[open] .qa__sign::after {
-    transform: rotate(0);
-  }
-  .qa p {
+  .faq__item p {
     max-width: 65ch;
-    padding: 0 2.5rem 1.6rem 0;
+    padding-bottom: 1.4rem;
     color: var(--text-muted);
-    line-height: 1.7;
   }
-  @media (max-width: 760px) {
-    .faq__grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .faq__head {
-      position: static;
+  @media (min-width: 64rem) {
+    .faq {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+      gap: clamp(3rem, 5vw, 5rem);
     }
   }
 </style>

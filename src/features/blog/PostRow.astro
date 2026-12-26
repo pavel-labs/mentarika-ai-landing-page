@@ -1,0 +1,91 @@
+---
+import { formatPostDate } from '../../content/post-date';
+import { fill, getDict, type Locale } from '../../i18n';
+import { typeset } from '../../i18n/typeset';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  summary: string;
+  date: Date;
+  href: string;
+  /** Reading time. */
+  minutes?: number;
+  /** What the search of the blog looks through, and its topics. */
+  search?: string;
+  topics?: string;
+  /** The heading of a row: h2 on a page where the rows come right after its title. */
+  heading?: 'h2' | 'h3';
+}
+const {
+  locale,
+  title,
+  summary,
+  date,
+  href,
+  minutes,
+  search,
+  topics,
+  heading: Heading = 'h3',
+} = Astro.props;
+---
+
+<li class="post" data-search={search} data-topics={topics}>
+  <div class="post__row">
+    <div class="post__text">
+      <Heading class="post__title"><a href={href}>{typeset(title, locale)}</a></Heading>
+      <p class="post__summary">{typeset(summary, locale)}</p>
+    </div>
+    <p class="post__date small">
+      <time datetime={date.toISOString()}>{formatPostDate(date, locale)}</time>
+      {minutes && <span>· {fill(getDict(locale).contentHub.blog.minutes, { n: minutes })}</span>}
+    </p>
+  </div>
+</li>
+
+<style>
+  .post {
+    position: relative;
+    container-type: inline-size;
+    padding-block: 1.15rem;
+    border-top: 1px solid var(--line);
+  }
+  .post:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .post__row,
+  .post__text {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .post__date {
+    line-height: 1.7;
+  }
+  /* Where the row is wide enough, the date stands beside the text. */
+  @container (min-width: 40rem) {
+    .post__row {
+      grid-template-columns: minmax(0, 44rem) auto;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+  }
+  .post__title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  /* The whole row opens the post; the link keeps its own short name. */
+  .post__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .post:hover .post__title {
+    color: var(--accent-ink);
+  }
+  .post__summary {
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+</style>

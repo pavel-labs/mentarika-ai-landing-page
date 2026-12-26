@@ -1,0 +1,98 @@
+---
+import SectionHead from '../../components/shared/SectionHead.astro';
+import { getDict, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const w = getDict(locale).why;
+---
+
+<section class="section" aria-labelledby="why-title">
+  <div class="container">
+    <SectionHead id="why-title" heading={w.heading} lede={w.lede} />
+    <table class="why">
+      <thead>
+        <tr>
+          <th scope="col">{w.topic}</th>
+          <th scope="col">{w.them}</th>
+          <th scope="col">{w.us}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {w.rows.map((row) => (
+          <tr>
+            <th scope="row">{row.topic}</th>
+            <td data-label={w.them}>{row.them}</td>
+            <td data-label={w.us} class="why__us">
+              {row.us}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .why {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    table-layout: fixed;
+  }
+  .why th,
+  .why td {
+    padding: 1rem 1.5rem 1rem 0;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.5;
+    vertical-align: top;
+  }
+  .why thead th {
+    padding-block: 0.6rem;
+    border-bottom-color: var(--line-strong);
+    color: var(--text-soft);
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+  .why tbody th {
+    font-weight: 550;
+  }
+  .why td {
+    color: var(--text-muted);
+  }
+  .why .why__us {
+    color: var(--text);
+  }
+  @media (max-width: 44rem) {
+    .why thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .why tr {
+      display: grid;
+      gap: 0.5rem;
+      padding-block: 1.1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .why tbody tr:first-child {
+      border-top: 1px solid var(--line);
+    }
+    .why tbody th,
+    .why td {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+    .why td::before {
+      content: attr(data-label);
+      display: block;
+      color: var(--text-soft);
+      font-size: 0.875rem;
+    }
+  }
+</style>

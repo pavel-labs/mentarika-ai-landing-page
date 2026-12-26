@@ -1,0 +1,63 @@
+---
+import { getDict, type Locale } from '../../i18n';
+import type { IMarketingLinks } from '../../marketing/types.generated';
+import PlatformIcon from './PlatformIcon.astro';
+
+interface Props {
+  locale: Locale;
+  links: IMarketingLinks;
+}
+const { locale, links } = Astro.props;
+const { stores } = getDict(locale);
+// Only the stores the app is really in: a badge that leads nowhere promises something it cannot keep.
+const available = (
+  [
+    { label: stores.ios, platform: 'ios', url: links.appStoreUrl, event: 'app_store_cta' },
+    {
+      label: stores.android,
+      platform: 'android',
+      url: links.googlePlayUrl,
+      event: 'google_play_cta',
+    },
+  ] as const
+).filter((store) => store.url);
+---
+
+{available.length > 0 && (
+  <ul class="stores" data-store-links>
+    {available.map((store) => (
+      <li data-store={store.platform}>
+        <a href={store.url} rel="noopener noreferrer" data-marketing-event={store.event}>
+          <PlatformIcon platform={store.platform} />
+          {store.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .stores a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    font-weight: 550;
+  }
+  .stores a:hover {
+    background: var(--surface-subtle);
+  }
+  .stores :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+</style>

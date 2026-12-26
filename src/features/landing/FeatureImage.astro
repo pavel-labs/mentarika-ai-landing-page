@@ -1,0 +1,34 @@
+---
+import type { IMarketingFeature } from '../../marketing/types.generated';
+
+interface Props {
+  feature: IMarketingFeature;
+}
+const { feature } = Astro.props;
+---
+
+{/* A picture chosen in the CMS takes the place of the product view that is built into the page. */}
+<div class="feature-image" data-preview-image={`features.${feature.id}.image`}>
+  {feature.image ? (
+    <img
+      src={feature.image.url}
+      alt={feature.image.alt}
+      width="1200"
+      height="750"
+      loading="lazy"
+    />
+  ) : (
+    <div data-built-in>
+      <slot />
+    </div>
+  )}
+</div>
+
+<style>
+  /* `> :global(img)`: the preview in the admin console puts pictures in while the page is open. */
+  .feature-image > :global(img) {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+  }
+</style>

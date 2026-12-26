@@ -2,13 +2,9 @@ import addFormats from 'ajv-formats';
 import Ajv2020 from 'ajv/dist/2020';
 import { describe, expect, it } from 'vitest';
 import { LOCALES } from '../i18n';
-import {
-  defaultLanding,
-  hasCompleteLocalizedLanding,
-  safeUrl,
-  storeUrl,
-} from './content';
+import { defaultLanding, hasCompleteLocalizedLanding } from './content';
 import contract from './contract.generated.json';
+import { safeUrl, storeUrl } from './urls';
 
 describe('marketing migration defaults', () => {
   const ajv = new Ajv2020({ strict: false, allErrors: true });

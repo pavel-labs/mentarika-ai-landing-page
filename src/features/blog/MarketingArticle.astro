@@ -1,18 +1,16 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getDict, localeHome, localePath } from '../../i18n/index';
-import { SITE } from '../../consts';
-import type { IMarketingPublishedArticle } from '../../marketing/types.generated';
-import '../../marketing/styles.css';
-import '../../styles/reading.css';
-import Nav from '../../components/shared/Nav.astro';
 import Footer from '../../components/shared/Footer.astro';
-import ArticleBlocks from './ArticleBlocks.astro';
+import Nav from '../../components/shared/Nav.astro';
+import { SITE } from '../../consts';
+import { localePath } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { IMarketingPublishedArticle } from '../../marketing/types.generated';
+import ArticleBody from './ArticleBody.astro';
+
 interface Props {
   article: IMarketingPublishedArticle;
 }
 const { article } = Astro.props;
-const blogLabel = getDict(article.locale).nav.find((link) => link.href === '/blog')?.label;
 const url = new URL(
   localePath(article.locale, `articles/${article.slug}`),
   Astro.site ?? SITE.domain,
@@ -41,34 +39,16 @@ const jsonLd = [
   suppressAlternates
   jsonLd={jsonLd}
 >
-  <Nav locale={article.locale} homeHref={localeHome(article.locale)} />
-  <main id="main" class="cms-article reading-shell" data-marketing-article>
-    <a class="link-arrow" href={localePath(article.locale, 'blog')}>
-      ← {blogLabel}
-    </a>
-    <header class="reading-header">
-      <p class="mono">
-        {article.author} ·{' '}
-        <time datetime={article.publishedAt}>{article.publishedAt.slice(0, 10)}</time>
-      </p>
-      <h1 class="reading-title">{article.title}</h1>
-      <p class="reading-summary">{article.excerpt}</p>
-      <div class="cms-tags">
-        {article.tags.map((tag) => (
-          <span>{tag}</span>
-        ))}
-      </div>
-      {article.cover && (
-        <img
-          src={article.cover.url}
-          alt={article.cover.alt}
-          width="960"
-          height="540"
-          fetchpriority="high"
-        />
-      )}
-    </header>
-    <ArticleBlocks blocks={article.blocks} />
+  {/* An article exists in one language, so the language menu leads to the blog in the others. */}
+  <Nav locale={article.locale} languagePath="blog" />
+  <main id="main" class="container" data-marketing-article>
+    <ArticleBody article={article} />
   </main>
   <Footer locale={article.locale} />
 </BaseLayout>
+
+<style>
+  main {
+    padding-bottom: var(--section-space);
+  }
+</style>

@@ -1,0 +1,112 @@
+---
+// A choice of one view out of a few. Radio buttons do the work, so it needs no script and arrow
+// keys move between the views. The views come as children: `<div data-tab="0">…</div>`.
+interface Props {
+  /** Unique on the page. */
+  name: string;
+  /** Names the choice for screen readers. */
+  legend: string;
+  /** Up to four. */
+  labels: string[];
+  class?: string;
+}
+const { name, legend, labels, class: className } = Astro.props;
+---
+
+<fieldset class:list={['tabs', className]}>
+  <legend class="visually-hidden">{legend}</legend>
+  {labels.map((_, index) => (
+    <input
+      class="tabs__pick visually-hidden"
+      type="radio"
+      name={name}
+      id={`${name}-${String(index)}`}
+      value={index}
+      checked={index === 0}
+    />
+  ))}
+  <div class="tabs__bar">
+    {labels.map((label, index) => (
+      <label for={`${name}-${String(index)}`} data-tab={index}>
+        {label}
+      </label>
+    ))}
+  </div>
+  <div class="tabs__panels">
+    <slot />
+  </div>
+</fieldset>
+
+<style is:global>
+  .tabs {
+    position: relative;
+  }
+  .tabs__bar {
+    display: flex;
+    gap: 0.25rem;
+    padding-inline: 0.75rem;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+  }
+  .tabs__bar label {
+    flex: none;
+    margin-bottom: -1px;
+    padding: 0.75rem 0.65rem 0.7rem;
+    border-bottom: 2px solid transparent;
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+    font-weight: 550;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .tabs__bar label:hover {
+    color: var(--text);
+  }
+  .tabs__panels > * {
+    display: none;
+    min-width: 0;
+  }
+  .tabs__pick[value='0']:checked ~ .tabs__panels > [data-tab='0'],
+  .tabs__pick[value='1']:checked ~ .tabs__panels > [data-tab='1'],
+  .tabs__pick[value='2']:checked ~ .tabs__panels > [data-tab='2'],
+  .tabs__pick[value='3']:checked ~ .tabs__panels > [data-tab='3'] {
+    display: block;
+    visibility: visible;
+  }
+  .tabs__pick[value='0']:checked ~ .tabs__bar [data-tab='0'],
+  .tabs__pick[value='1']:checked ~ .tabs__bar [data-tab='1'],
+  .tabs__pick[value='2']:checked ~ .tabs__bar [data-tab='2'],
+  .tabs__pick[value='3']:checked ~ .tabs__bar [data-tab='3'] {
+    border-color: var(--accent-ink);
+    color: var(--text);
+  }
+  .tabs__pick[value='0']:focus-visible ~ .tabs__bar [data-tab='0'],
+  .tabs__pick[value='1']:focus-visible ~ .tabs__bar [data-tab='1'],
+  .tabs__pick[value='2']:focus-visible ~ .tabs__bar [data-tab='2'],
+  .tabs__pick[value='3']:focus-visible ~ .tabs__bar [data-tab='3'] {
+    border-radius: 4px;
+    outline: 2px solid var(--accent-ink);
+    outline-offset: -4px;
+  }
+  @media (max-width: 30rem) {
+    .tabs__bar {
+      gap: 0;
+      padding-inline: 0.5rem;
+    }
+    .tabs__bar label {
+      padding-inline: 0.55rem;
+    }
+  }
+  /* Where there is room, the views lie on top of each other: the tallest one sets the height, and
+     nothing below moves when the view changes. */
+  @media (min-width: 64rem) {
+    .tabs__panels {
+      display: grid;
+    }
+    .tabs__panels > * {
+      display: block;
+      grid-area: 1 / 1;
+      visibility: hidden;
+    }
+  }
+</style>
