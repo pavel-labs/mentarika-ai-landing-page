@@ -24,7 +24,7 @@
     "@astrojs/sitemap": "^3.2.1",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.1.1",
-    "astro": "6.1.10",
+    "astro": "6.4.8",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
