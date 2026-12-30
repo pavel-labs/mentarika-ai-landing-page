@@ -316,7 +316,8 @@ site. It finds the places by these attributes, which have to stay in the markup:
 
 - `data-preview="<field>"` for a text, `data-preview-image="<field>"` for a picture;
 - `data-preview-section="<section>"` for the part the console scrolls to;
-- `data-preview-feature="<id>"` for a product section that can be moved or hidden;
+- `data-preview-feature="<id>"` for a product section that can be moved or hidden, and that the
+  console scrolls to while its fields are open;
 - `data-preview-list="<list>"` for the questions, the social links, the tags and the contents.
 
 Drafts are checked against the contract, never enter addresses or the public export, and are
