@@ -102,7 +102,7 @@ const article = (locale: Locale): IMarketingPublishedArticle => ({
     ]),
   );
   let shown = '';
-  let place: string | null = null;
+  let place = '';
 
   // Astro puts a component's script next to its first use, which is inside one of the copies. They
   // listen on the whole document or define custom elements, so each one runs once, right away.
@@ -112,16 +112,20 @@ const article = (locale: Locale): IMarketingPublishedArticle => ({
       document.head.append(document.importNode(script, true));
     }
 
-  // Not scrollIntoView(): that one moves the console around the frame as well.
-  const scrollTo = (section: string | null) => {
-    const part =
+  // Not scrollIntoView(): that one moves the console around the frame as well. False when the page
+  // has no such part, or not now: a product section can be turned off.
+  const scrollTo = (section: string | null): boolean => {
+    const name = CSS.escape(section ?? '');
+    const part = document.querySelector(
       section === 'links'
-        ? document.querySelector('footer')
-        : document.querySelector(`[data-preview-section="${CSS.escape(section ?? '')}"]`);
-    if (!part) return;
+        ? 'footer'
+        : `[data-preview-section="${name}"], [data-preview-feature="${name}"]`,
+    );
+    if (!part || part.getClientRects().length === 0) return false;
 
     const header = document.querySelector('header')?.offsetHeight ?? 0;
     window.scrollTo({ top: part.getBoundingClientRect().top + window.scrollY - header });
+    return true;
   };
 
   const draw = ({ kind, content, section }: PreviewMessage) => {
@@ -133,7 +137,7 @@ const article = (locale: Locale): IMarketingPublishedArticle => ({
       frame.replaceChildren(document.importNode(page.content, true));
       document.documentElement.lang = content.locale;
       shown = name;
-      place = null;
+      place = '';
     }
     if (kind === 'landing') drawLanding(frame, content);
     else {
@@ -143,8 +147,10 @@ const article = (locale: Locale): IMarketingPublishedArticle => ({
         minutes: (page.dataset.minutes ?? '').replace('{n}', minutes),
       });
     }
-    if (section !== place) scrollTo(section);
-    place = section;
+    // Its position counts too: the preview follows a section that is moved.
+    const order = kind === 'landing' ? content.features.findIndex(({ id }) => id === section) : -1;
+    const next = `${section} ${order}`;
+    if (next !== place) place = scrollTo(section) ? next : '';
   };
 
   window.addEventListener('message', (event: MessageEvent<unknown>) => {
