@@ -58,4 +58,4 @@ Ein nützlicher Übungsinterviewer:
 In Mentarika ist System Design eines der Themen, die du für ein Interview wählen kannst, auf
 Junior-, Middle- oder Senior-Level. Der Interviewer fragt zu deinem Design nach, und der Bericht
 zeigt, welche Teile schwach waren und was du als Nächstes üben solltest. Im Web kostenlos:
-[Interview starten](https://app.mentarika.app).
+[Interview starten](https://app.mentarika.app/?lang=de).

@@ -52,4 +52,4 @@ Ahí ayuda la IA. No porque sea más humana, sino porque siempre está.
 
 Mentarika te da justo eso: un entrevistador que pregunta sobre tus respuestas, un informe nada
 más terminar y un plan para la siguiente sesión. Gratis en la web:
-[empezar una entrevista](https://app.mentarika.app).
+[empezar una entrevista](https://app.mentarika.app/?lang=es).

@@ -53,7 +53,7 @@ Qué tiene:
 - pruebas de código que corrigen tests ocultos, separadas de la entrevista;
 - un informe con puntuaciones, citas de tus respuestas y un plan para la siguiente sesión.
 
-Mentarika es gratis en la web: [probar una entrevista](https://app.mentarika.app).
+Mentarika es gratis en la web: [probar una entrevista](https://app.mentarika.app/?lang=es).
 
 La mejor herramienta no es la que más explica, sino aquella después de la cual respondes mejor en
 una entrevista real.

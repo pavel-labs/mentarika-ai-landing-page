@@ -71,4 +71,4 @@ najtrudniejsze jest utrzymanie struktury, gdy zadaje ci się pytania.
 
 Do tego jest Mentarika: rekruter zadaje kolejne pytanie, zauważa, że pominąłeś krok 1, i po
 rozmowie mówi, gdzie twoje wyjaśnienie przestało przekonywać. Do samego kodu są osobne zadania z
-ukrytymi testami. [Wypróbuj za darmo](https://app.mentarika.app).
+ukrytymi testami. [Wypróbuj za darmo](https://app.mentarika.app/?lang=pl).

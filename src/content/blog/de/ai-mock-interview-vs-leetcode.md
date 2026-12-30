@@ -53,5 +53,5 @@ das Gespräch.
 Das ist langsamer als eine Aufgabe nach der anderen, aber so werden Menschen tatsächlich besser
 in Interviews.
 
-Mentarika ist im Web kostenlos: [Interview starten](https://app.mentarika.app). Coding-Aufgaben
+Mentarika ist im Web kostenlos: [Interview starten](https://app.mentarika.app/?lang=de). Coding-Aufgaben
 mit versteckten Tests gibt es dort auch, getrennt vom Interview.

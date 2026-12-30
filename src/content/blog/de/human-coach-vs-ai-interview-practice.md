@@ -46,4 +46,4 @@ Dann arbeitet der Coach an echten Problemen statt an Vermutungen, und dein Üben
 Mentarika deckt die ersten beiden Schritte ab: Es führt die Interviews und schreibt die Berichte.
 Dazu gibt es einen KI-Coach, der dein Interview gelesen hat und den Bericht mit dir durchgeht –
 eine Sitzung alle 30 Tage im kostenlosen Plan. Er ersetzt keinen Menschen, hilft dir aber zu
-entscheiden, was du als Nächstes übst. [Kostenlos ausprobieren](https://app.mentarika.app).
+entscheiden, was du als Nächstes übst. [Kostenlos ausprobieren](https://app.mentarika.app/?lang=de).

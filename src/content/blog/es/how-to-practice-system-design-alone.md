@@ -57,4 +57,4 @@ Un entrevistador de práctica útil:
 En Mentarika, system design es uno de los temas que puedes elegir para una entrevista, en nivel
 junior, middle o senior. El entrevistador hace preguntas de seguimiento sobre tu diseño y el
 informe muestra qué partes fueron débiles y qué practicar después. Gratis en la web:
-[empezar una entrevista](https://app.mentarika.app).
+[empezar una entrevista](https://app.mentarika.app/?lang=es).

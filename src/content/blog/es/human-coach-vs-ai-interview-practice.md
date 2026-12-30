@@ -46,4 +46,4 @@ Así el coach trabaja sobre problemas reales en vez de suposiciones, y tu práct
 Mentarika cubre los dos primeros pasos: hace las entrevistas y escribe los informes. Además tiene
 un coach de IA que ha leído tu entrevista y puede repasar el informe contigo: una sesión cada 30
 días en el plan gratuito. No sustituye a una persona, pero te ayuda a decidir qué practicar
-después. [Pruébalo gratis](https://app.mentarika.app).
+después. [Pruébalo gratis](https://app.mentarika.app/?lang=es).

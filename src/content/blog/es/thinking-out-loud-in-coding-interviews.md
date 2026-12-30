@@ -71,4 +71,4 @@ lo difícil es mantener la estructura mientras te hacen preguntas.
 
 Para eso está Mentarika: un entrevistador que hace la siguiente pregunta, nota cuando te saltaste
 el paso 1 y después te dice dónde tu explicación dejó de convencer. Para el código hay pruebas
-aparte con tests ocultos. [Pruébalo gratis](https://app.mentarika.app).
+aparte con tests ocultos. [Pruébalo gratis](https://app.mentarika.app/?lang=es).

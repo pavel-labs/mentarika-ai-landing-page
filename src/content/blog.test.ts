@@ -95,4 +95,15 @@ describe('editorial archive', () => {
       }
     }
   });
+
+  it('opens the app in the language of the post', async () => {
+    for (const locale of ['en', 'de', 'es', 'ru', 'pl']) {
+      const app = `https://app.mentarika.app${locale === 'en' ? '' : `/?lang=${locale}`}`;
+      const posts = [...(await getMarkdownPosts(locale)).values()].join('\n');
+      const links = posts.match(/https:\/\/app\.mentarika\.app[^)\s]*/g) ?? [];
+
+      expect(links.length).toBeGreaterThan(0);
+      expect(links.filter((link) => link !== app)).toEqual([]);
+    }
+  });
 });

@@ -54,7 +54,7 @@ Was es gibt:
 - einen Bericht mit Bewertungen, Zitaten aus deinen Antworten und einem Plan für die nächste
   Sitzung.
 
-Mentarika ist im Web kostenlos: [Interview ausprobieren](https://app.mentarika.app).
+Mentarika ist im Web kostenlos: [Interview ausprobieren](https://app.mentarika.app/?lang=de).
 
 Das beste Tool ist nicht das, das am meisten erklärt, sondern das, nach dem du im echten Interview
 besser antwortest.

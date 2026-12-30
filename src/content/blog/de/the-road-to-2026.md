@@ -44,5 +44,5 @@ Mentarika ist im Web verfügbar und kostenlos.
 
 ## Probier es aus
 
-[Kostenloses Interview starten](https://app.mentarika.app). Änderungen veröffentlichen wir hier
+[Kostenloses Interview starten](https://app.mentarika.app/?lang=de). Änderungen veröffentlichen wir hier
 und auf der [Startseite](/de/).

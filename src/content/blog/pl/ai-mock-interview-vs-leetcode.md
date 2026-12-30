@@ -53,5 +53,5 @@ rozmowę.
 To wolniejsze niż rozwiązywanie zadania za zadaniem, ale właśnie tak ludzie naprawdę coraz lepiej
 wypadają na rozmowach.
 
-Mentarika jest darmowa w przeglądarce: [zacznij rozmowę](https://app.mentarika.app). Są tam też
+Mentarika jest darmowa w przeglądarce: [zacznij rozmowę](https://app.mentarika.app/?lang=pl). Są tam też
 zadania programistyczne z ukrytymi testami, osobno od rozmowy.

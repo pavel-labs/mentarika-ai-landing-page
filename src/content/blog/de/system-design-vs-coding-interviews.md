@@ -49,4 +49,4 @@ Code schreiben sollst.
 
 Mentarika trennt das bewusst. Das Interview ist ein Gespräch mit Nachfragen, und System Design ist
 eines seiner Themen. Coding ist eine eigene Aufgabe: Du schreibst Code im Editor, und versteckte
-Tests prüfen ihn. [Beides kostenlos ausprobieren](https://app.mentarika.app).
+Tests prüfen ihn. [Beides kostenlos ausprobieren](https://app.mentarika.app/?lang=de).

@@ -58,4 +58,4 @@ Solcher Druck zeigt die Lücke früh genug, um sie zu schließen.
 Das höchste Level in Mentarika ist Senior, ein vollständiges Staff-Interview simuliert es also
 nicht. Aber ein Senior-Interview mit dem Thema System Design ist ein guter Ort, um das
 Schwierigste zu üben: ein Design zu verteidigen, während jemand immer wieder „warum" fragt.
-[Kostenlos ausprobieren](https://app.mentarika.app).
+[Kostenlos ausprobieren](https://app.mentarika.app/?lang=de).

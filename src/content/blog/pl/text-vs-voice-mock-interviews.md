@@ -44,4 +44,4 @@ Mentarika ma oba tryby:
   prawdziwej rozmowie online. W darmowym planie masz 3 rozmowy głosowe co 30 dni.
 
 Po każdej dostajesz taki sam raport, więc możesz porównać, gdzie jest luka.
-[Zacznij za darmo](https://app.mentarika.app).
+[Zacznij za darmo](https://app.mentarika.app/?lang=pl).

@@ -41,5 +41,5 @@ Mentarika está abierta en la web y es gratis.
 
 ## Pruébala
 
-[Empieza una entrevista gratis](https://app.mentarika.app). Publicaremos los cambios aquí y en la
+[Empieza una entrevista gratis](https://app.mentarika.app/?lang=es). Publicaremos los cambios aquí y en la
 [página principal](/es/).

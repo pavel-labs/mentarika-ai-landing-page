@@ -117,7 +117,7 @@ detección quieren atrapar, y no te enseñan nada que quede cuando desaparecen. 
 Mentarika entrena lo que este mercado valora ahora: una entrevista estructurada para tu rol y tu
 stack con repreguntas sobre tus propias respuestas, ejercicios de código corregidos con pruebas
 ocultas y separados de la conversación, y un informe cuyas notas están ligadas a lo que dijiste. Es
-gratis en la web: [haz tu primera entrevista](https://app.mentarika.app).
+gratis en la web: [haz tu primera entrevista](https://app.mentarika.app/?lang=es).
 
 ---
 

@@ -42,5 +42,5 @@ Mentarika jest dostępna w przeglądarce i darmowa.
 
 ## Wypróbuj
 
-[Zacznij darmową rozmowę](https://app.mentarika.app). O zmianach napiszemy tutaj i na
+[Zacznij darmową rozmowę](https://app.mentarika.app/?lang=pl). O zmianach napiszemy tutaj i na
 [stronie głównej](/pl/).

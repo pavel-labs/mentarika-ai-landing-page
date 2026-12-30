@@ -52,7 +52,7 @@ Co w niej jest:
 - zadania programistyczne sprawdzane ukrytymi testami, osobno od rozmowy;
 - raport z ocenami, cytatami z twoich odpowiedzi i planem na kolejną sesję.
 
-Mentarika jest darmowa w przeglądarce: [wypróbuj rozmowę](https://app.mentarika.app).
+Mentarika jest darmowa w przeglądarce: [wypróbuj rozmowę](https://app.mentarika.app/?lang=pl).
 
 Najlepsze narzędzie to nie to, które najwięcej tłumaczy, tylko to, po którym lepiej odpowiadasz
 na prawdziwej rozmowie.

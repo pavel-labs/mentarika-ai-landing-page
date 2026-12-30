@@ -9,7 +9,7 @@ import { findClusterBySlug } from '../../content/blog-clusters';
 import { readingMinutes } from '../../content/reading-time';
 import { getDict, localeHome, localePath, resolveNavHref, type Locale } from '../../i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { marketingLinks } from '../../marketing/content';
+import { appHome } from '../../marketing/content';
 import ArticleHead from './ArticleHead.astro';
 import PostRow from './PostRow.astro';
 
@@ -37,10 +37,9 @@ const cta = cluster && blog.clusters[cluster.id].cta;
 // Cluster CTAs point at site routes ('/enterprise#contact'); resolve them under the reader's
 // locale so a Russian reader lands on the Russian page. 'app' opens the web app, or the end of
 // the home page when the build has no app address, as "Start free" does.
-const webAppUrl = marketingLinks(locale).webAppUrl;
 const ctaHref = (href: string) =>
   href === 'app'
-    ? (webAppUrl ?? resolveNavHref(locale, '#main', '/#waitlist'))
+    ? (appHome(locale) ?? resolveNavHref(locale, '#main', '/#waitlist'))
     : resolveNavHref(locale, '#main', href);
 
 const origin = Astro.site ?? new URL(SITE.domain);

@@ -68,4 +68,4 @@ Narzędzie do ćwiczeń powinno być wymagające, na tyle przewidywalne, żeby m
 konkretne, żeby się na nim uczyć. Ocena, której nie da się wyjaśnić, niczego nie uczy. Raport z
 cytatami z twoich odpowiedzi pokazuje, od czego zacząć.
 
-Mentarika jest darmowa w przeglądarce: [wypróbuj rozmowę](https://app.mentarika.app).
+Mentarika jest darmowa w przeglądarce: [wypróbuj rozmowę](https://app.mentarika.app/?lang=pl).

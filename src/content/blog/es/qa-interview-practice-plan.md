@@ -95,4 +95,4 @@ lanzamiento, el riesgo que queda y cómo lo vigilará el equipo.
 
 QA es uno de los roles de Mentarika. La entrevista cubre diseño de pruebas, pruebas de API,
 investigación de bugs, automatización y estrategia de calidad, repregunta sobre tus respuestas y
-termina con un informe. [Empieza gratis](https://app.mentarika.app).
+termina con un informe. [Empieza gratis](https://app.mentarika.app/?lang=es).

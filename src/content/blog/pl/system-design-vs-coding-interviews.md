@@ -47,4 +47,4 @@ modne słowa. Albo dobrze mówić o architekturze i potknąć się, gdy trzeba n
 
 Mentarika celowo to rozdziela. Rozmowa to dialog z pytaniami pogłębiającymi, a system design jest
 jednym z jej tematów. Kod to osobne zadanie: piszesz w edytorze, a sprawdzają go ukryte testy.
-[Wypróbuj oba za darmo](https://app.mentarika.app).
+[Wypróbuj oba za darmo](https://app.mentarika.app/?lang=pl).

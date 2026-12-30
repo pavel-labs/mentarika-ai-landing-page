@@ -57,4 +57,4 @@ Esa presión muestra la carencia a tiempo para corregirla.
 El nivel más alto de Mentarika es senior, así que no simula una entrevista staff completa. Pero una
 entrevista senior con system design como tema es un buen sitio para practicar lo más difícil:
 defender un diseño mientras alguien no deja de preguntar «¿por qué?».
-[Pruébalo gratis](https://app.mentarika.app).
+[Pruébalo gratis](https://app.mentarika.app/?lang=es).

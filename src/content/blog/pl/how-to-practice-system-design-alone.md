@@ -56,4 +56,4 @@ Przydatny rekruter treningowy:
 
 W Mentarice system design to jeden z tematów, które możesz wybrać do rozmowy, na poziomie junior,
 middle lub senior. Rekruter dopytuje o twój projekt, a raport pokazuje, które części były słabe i
-co ćwiczyć dalej. Za darmo w przeglądarce: [zacznij rozmowę](https://app.mentarika.app).
+co ćwiczyć dalej. Za darmo w przeglądarce: [zacznij rozmowę](https://app.mentarika.app/?lang=pl).

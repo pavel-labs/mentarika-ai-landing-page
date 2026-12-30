@@ -71,4 +71,4 @@ Ein Übungswerkzeug sollte fordernd sein, berechenbar genug, um ihm zu vertrauen
 genug, um daraus zu lernen. Eine Bewertung, die man nicht erklären kann, lehrt nichts. Ein Bericht
 mit Zitaten aus deinen Antworten zeigt dir, wo du anfangen sollst.
 
-Mentarika ist im Web kostenlos: [Interview ausprobieren](https://app.mentarika.app).
+Mentarika ist im Web kostenlos: [Interview ausprobieren](https://app.mentarika.app/?lang=de).

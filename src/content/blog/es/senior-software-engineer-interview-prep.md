@@ -54,4 +54,4 @@ la entrevista real.
 
 En Mentarika puedes elegir el nivel senior para cualquier rol. El entrevistador espera entonces
 más profundidad y sigue preguntando hasta conseguirla, y el informe compara cada respuesta con el
-listón de ese nivel. [Pruébalo gratis](https://app.mentarika.app).
+listón de ese nivel. [Pruébalo gratis](https://app.mentarika.app/?lang=es).

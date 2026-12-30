@@ -94,4 +94,4 @@ Release, das verbleibende Risiko und wie das Team es beobachtet.
 
 QA-Engineer ist eine der Rollen in Mentarika. Das Interview deckt Testdesign, API-Tests,
 Fehlersuche, Automatisierung und Qualitätsstrategie ab, stellt Nachfragen zu deinen Antworten und
-endet mit einem Bericht. [Kostenlos starten](https://app.mentarika.app).
+endet mit einem Bericht. [Kostenlos starten](https://app.mentarika.app/?lang=de).

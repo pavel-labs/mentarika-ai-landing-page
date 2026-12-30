@@ -1,4 +1,4 @@
-import { getDict, LOCALES, type Locale } from '../i18n';
+import { DEFAULT_LOCALE, getDict, LOCALES, type Locale } from '../i18n';
 import { typesetAll } from '../i18n/typeset';
 import snapshot from './snapshot.generated.json';
 import type {
@@ -21,6 +21,19 @@ export const marketingLinks = (locale: Locale): IMarketingLinks =>
     googlePlayUrl: storeUrl(import.meta.env.PUBLIC_GOOGLE_PLAY_URL, 'google'),
     social: [],
   };
+/** The language a link asks the app for. An English page asks for none: the app starts in English. */
+export const appLanguage = (locale: Locale): string | undefined =>
+  locale === DEFAULT_LOCALE ? undefined : locale;
+/** The app's first page in the language of this one, or null until the app has an address. */
+export const appHome = (locale: Locale): string | null => {
+  const { webAppUrl } = marketingLinks(locale);
+  const language = appLanguage(locale);
+  if (!webAppUrl || !language) return webAppUrl;
+
+  const url = new URL(webAppUrl);
+  url.searchParams.set('lang', language);
+  return url.href;
+};
 export const hasCompleteLocalizedLanding = (
   landing: readonly Pick<IMarketingLanding, 'locale'>[],
   locales: readonly Locale[] = LOCALES,
