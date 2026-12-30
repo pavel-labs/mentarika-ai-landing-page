@@ -181,6 +181,10 @@ address: `prefillRole`, `prefillLevel`, `prefillDuration` and `prefillPersona`. 
 form, so it works without scripts. The names and values are the app's: check
 `apps/mobile/app/interview/setup.tsx` in the monorepo before changing them.
 
+Every link to the app from a page that is not in English also names the language of the page
+(`lang=ru`), in the Markdown posts too. On the visitor's first visit the app opens in that language,
+if it has it; someone who already uses the app keeps theirs.
+
 ## Security
 
 - **Content-Security-Policy.** Every page carries a policy: scripts and styles only from the site,

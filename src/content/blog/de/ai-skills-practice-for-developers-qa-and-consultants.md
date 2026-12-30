@@ -77,4 +77,4 @@ lass ab und zu eine Kollegin einen Versuch anhören.
 Mentarika führt Interviews für alle sechs Rollen: Softwareentwickler (Frontend, Backend,
 Algorithmen), QA, DevOps, Business Analyst, Datenanalyst und Produktmanager, auf Junior-, Middle-
 oder Senior-Level. Der Interviewer fragt zu deinen Antworten nach, und der Bericht zitiert sie.
-[Kostenlos starten](https://app.mentarika.app).
+[Kostenlos starten](https://app.mentarika.app/?lang=de).

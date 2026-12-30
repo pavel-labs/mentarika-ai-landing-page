@@ -45,4 +45,4 @@ Mentarika hat beides:
   einem echten Call. Im kostenlosen Plan gibt es 3 Voice-Interviews alle 30 Tage.
 
 Nach beiden bekommst du denselben Bericht und kannst vergleichen, wo die Lücke liegt.
-[Kostenlos starten](https://app.mentarika.app).
+[Kostenlos starten](https://app.mentarika.app/?lang=de).

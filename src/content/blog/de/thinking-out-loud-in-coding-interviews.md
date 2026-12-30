@@ -75,4 +75,4 @@ unterbricht, denn das Schwierige ist, die Struktur zu halten, während man dir F
 Genau dafür ist Mentarika da: ein Interviewer, der die nächste Frage stellt, merkt, wenn du
 Schritt 1 übersprungen hast, und dir hinterher sagt, wo deine Erklärung nicht mehr überzeugt hat.
 Für den Code selbst gibt es eigene Coding-Aufgaben mit versteckten Tests.
-[Kostenlos ausprobieren](https://app.mentarika.app).
+[Kostenlos ausprobieren](https://app.mentarika.app/?lang=de).

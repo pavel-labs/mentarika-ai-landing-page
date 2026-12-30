@@ -70,4 +70,4 @@ odpowiedzi. Celem jest zrozumieć temat na tyle, żeby wyjaśnić go własnymi s
 ## Wypróbuj
 
 Mentarika jest darmowa w przeglądarce. Wklej ogłoszenie oferty, na którą aplikujesz, i zrób dziś
-próbną rozmowę: [zacznij za darmo](https://app.mentarika.app).
+próbną rozmowę: [zacznij za darmo](https://app.mentarika.app/?lang=pl).

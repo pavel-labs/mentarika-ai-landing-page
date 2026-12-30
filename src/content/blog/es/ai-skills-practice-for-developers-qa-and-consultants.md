@@ -76,4 +76,4 @@ cifras, y de vez en cuando pide a un compañero que escuche un intento.
 Mentarika hace entrevistas para los seis roles: desarrollo de software (frontend, backend,
 algoritmos), QA, DevOps, análisis de negocio, análisis de datos y product management, en nivel
 junior, middle o senior. El entrevistador repregunta sobre tus respuestas y el informe las cita.
-[Empieza gratis](https://app.mentarika.app).
+[Empieza gratis](https://app.mentarika.app/?lang=es).

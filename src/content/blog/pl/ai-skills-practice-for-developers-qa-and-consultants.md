@@ -76,4 +76,4 @@ od czasu do czasu poproś kolegę, żeby posłuchał jednej próby.
 Mentarika prowadzi rozmowy dla wszystkich sześciu ról: programista (frontend, backend,
 algorytmy), QA, DevOps, analityk biznesowy, analityk danych i product manager, na poziomie junior,
 middle albo senior. Rekruter dopytuje o twoje odpowiedzi, a raport je cytuje.
-[Zacznij za darmo](https://app.mentarika.app).
+[Zacznij za darmo](https://app.mentarika.app/?lang=pl).

@@ -95,4 +95,4 @@ pozostałego ryzyka i tego, jak zespół będzie je obserwować.
 
 Inżynier QA to jedna z ról w Mentarice. Rozmowa obejmuje projektowanie testów, testy API, szukanie
 błędów, automatyzację i strategię jakości, dopytuje o twoje odpowiedzi i kończy się raportem.
-[Zacznij za darmo](https://app.mentarika.app).
+[Zacznij za darmo](https://app.mentarika.app/?lang=pl).

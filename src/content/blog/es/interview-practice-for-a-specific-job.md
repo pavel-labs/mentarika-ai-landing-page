@@ -73,4 +73,4 @@ lo memorizado. El objetivo es entender el tema lo bastante como para explicarlo 
 ## Pruébalo
 
 Mentarika es gratis en la web. Pega la oferta del puesto que quieres y haz hoy una entrevista de
-prueba: [empieza gratis](https://app.mentarika.app).
+prueba: [empieza gratis](https://app.mentarika.app/?lang=es).

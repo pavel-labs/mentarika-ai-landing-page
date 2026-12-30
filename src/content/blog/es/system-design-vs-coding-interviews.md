@@ -49,4 +49,4 @@ el código.
 
 Mentarika las separa a propósito. La entrevista es una conversación con preguntas de seguimiento,
 y system design es uno de sus temas. El código es una prueba aparte: escribes en un editor y lo
-comprueban tests ocultos. [Prueba las dos gratis](https://app.mentarika.app).
+comprueban tests ocultos. [Prueba las dos gratis](https://app.mentarika.app/?lang=es).

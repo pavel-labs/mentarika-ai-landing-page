@@ -52,4 +52,4 @@ Tu pomaga AI. Nie dlatego, że jest bardziej ludzka, tylko dlatego, że zawsze j
 
 Mentarika daje dokładnie to: rekrutera, który dopytuje o twoje odpowiedzi, raport zaraz po
 rozmowie i plan na kolejną sesję. Za darmo w przeglądarce:
-[zacznij rozmowę](https://app.mentarika.app).
+[zacznij rozmowę](https://app.mentarika.app/?lang=pl).

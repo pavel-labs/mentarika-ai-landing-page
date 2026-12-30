@@ -55,4 +55,4 @@ scheitern.
 
 In Mentarika kannst du für jede Rolle das Senior-Level wählen. Der Interviewer erwartet dann mehr
 Tiefe und fragt nach, bis er sie bekommt, und der Bericht misst jede Antwort an der Messlatte
-dieses Levels. [Kostenlos ausprobieren](https://app.mentarika.app).
+dieses Levels. [Kostenlos ausprobieren](https://app.mentarika.app/?lang=de).

@@ -115,7 +115,7 @@ a nie uczą niczego, co zostanie, gdy podpowiedzi znikną. Więcej porównań:
 Mentarika ćwiczy to, co ten rynek dziś nagradza: uporządkowaną rozmowę dla twojej roli i stacku z
 dopytywaniem o twoje odpowiedzi, zadania z kodowania oceniane ukrytymi testami i oddzielone od
 rozmowy oraz raport, którego oceny są powiązane z tym, co powiedziałeś. Jest darmowa w
-przeglądarce: [zacznij pierwszą rozmowę](https://app.mentarika.app).
+przeglądarce: [zacznij pierwszą rozmowę](https://app.mentarika.app/?lang=pl).
 
 ---
 

@@ -117,7 +117,7 @@ sie bringen dir nichts bei, was bleibt, wenn sie weg sind. Mehr Vergleiche:
 Mentarika trainiert, was dieser Markt jetzt belohnt: ein strukturiertes Interview für deine Rolle
 und deinen Stack mit Nachfragen zu deinen eigenen Antworten, Coding-Aufgaben, die versteckte Tests
 getrennt vom Gespräch bewerten, und einen Bericht, dessen Noten an deine Aussagen gebunden sind. Es
-ist kostenlos im Web: [starte dein erstes Interview](https://app.mentarika.app).
+ist kostenlos im Web: [starte dein erstes Interview](https://app.mentarika.app/?lang=de).
 
 ---
 

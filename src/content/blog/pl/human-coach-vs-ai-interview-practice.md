@@ -45,4 +45,4 @@ Wtedy coach pracuje nad prawdziwymi problemami, a nie domysłami, a twoje ćwicz
 Mentarika obejmuje dwa pierwsze kroki: prowadzi rozmowy i pisze raporty. Ma też coacha AI, który
 przeczytał twoją rozmowę i może omówić z tobą raport – jedna sesja co 30 dni w darmowym planie.
 Nie zastąpi człowieka, ale pomoże zdecydować, co ćwiczyć dalej.
-[Wypróbuj za darmo](https://app.mentarika.app).
+[Wypróbuj za darmo](https://app.mentarika.app/?lang=pl).

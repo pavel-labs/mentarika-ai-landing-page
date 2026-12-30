@@ -44,4 +44,4 @@ Mentarika tiene las dos:
   alta, como en una llamada real. El plan gratuito incluye 3 entrevistas de voz cada 30 días.
 
 Después de cualquiera de las dos recibes el mismo informe, así puedes comparar dónde está la
-diferencia. [Empieza gratis](https://app.mentarika.app).
+diferencia. [Empieza gratis](https://app.mentarika.app/?lang=es).

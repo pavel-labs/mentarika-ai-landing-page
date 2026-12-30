@@ -56,4 +56,4 @@ Taka presja pokazuje lukę na tyle wcześnie, żeby zdążyć ją zamknąć.
 
 Najwyższy poziom w Mentarice to senior, więc pełnej rozmowy na staffa nie symuluje. Ale rozmowa na
 poziomie senior z tematem system design to dobre miejsce, żeby ćwiczyć najtrudniejsze: bronić
-projektu, gdy ktoś ciągle pyta „dlaczego". [Wypróbuj za darmo](https://app.mentarika.app).
+projektu, gdy ktoś ciągle pyta „dlaczego". [Wypróbuj za darmo](https://app.mentarika.app/?lang=pl).

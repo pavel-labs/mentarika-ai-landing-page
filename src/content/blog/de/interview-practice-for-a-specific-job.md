@@ -76,4 +76,4 @@ schnell. Ziel ist, das Thema so gut zu verstehen, dass du es mit eigenen Worten 
 ## Probier es aus
 
 Mentarika ist kostenlos im Web. Füge die Anzeige der Stelle ein, auf die du dich bewirbst, und mach
-heute ein Probeinterview: [kostenlos starten](https://app.mentarika.app).
+heute ein Probeinterview: [kostenlos starten](https://app.mentarika.app/?lang=de).

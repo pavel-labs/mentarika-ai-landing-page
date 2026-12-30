@@ -53,4 +53,4 @@ które przyjmuje każdą odpowiedź, da ci poczucie gotowości – i pozwoli obl
 
 W Mentarice dla każdej roli możesz wybrać poziom senior. Rekruter oczekuje wtedy większej głębi i
 dopytuje, dopóki jej nie dostanie, a raport porównuje każdą odpowiedź z poprzeczką tego poziomu.
-[Wypróbuj za darmo](https://app.mentarika.app).
+[Wypróbuj za darmo](https://app.mentarika.app/?lang=pl).

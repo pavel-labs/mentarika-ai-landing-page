@@ -69,4 +69,4 @@ Una herramienta de práctica debe ser exigente, lo bastante predecible para conf
 bastante concreta para aprender de ella. Una puntuación que no se puede explicar no enseña nada.
 Un informe con citas de tus respuestas te muestra por dónde empezar.
 
-Mentarika es gratis en la web: [probar una entrevista](https://app.mentarika.app).
+Mentarika es gratis en la web: [probar una entrevista](https://app.mentarika.app/?lang=es).

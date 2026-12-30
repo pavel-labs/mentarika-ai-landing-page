@@ -52,4 +52,4 @@ Hier hilft KI. Nicht weil sie menschlicher ist, sondern weil sie immer da ist.
 
 Mentarika bietet genau das: einen Interviewer, der zu deinen Antworten nachfragt, einen Bericht
 direkt nach dem Interview und einen Plan für die nächste Sitzung. Im Web kostenlos:
-[Interview starten](https://app.mentarika.app).
+[Interview starten](https://app.mentarika.app/?lang=de).

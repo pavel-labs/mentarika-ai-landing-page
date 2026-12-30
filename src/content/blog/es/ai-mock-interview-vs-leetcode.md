@@ -54,5 +54,5 @@ le falta, la conversación.
 Es más lento que resolver un problema tras otro, pero así es como la gente mejora de verdad en
 las entrevistas.
 
-Mentarika es gratis en la web: [empezar una entrevista](https://app.mentarika.app). También hay
+Mentarika es gratis en la web: [empezar una entrevista](https://app.mentarika.app/?lang=es). También hay
 pruebas de código con tests ocultos, separadas de la entrevista.

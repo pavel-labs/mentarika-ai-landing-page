@@ -1,7 +1,7 @@
 ---
 import InterviewerPortrait from '../../components/shared/InterviewerPortrait.astro';
 import { fill, getDict, localeHome, type Locale } from '../../i18n';
-import { marketingLinks } from '../../marketing/content';
+import { appLanguage, marketingLinks } from '../../marketing/content';
 import {
   DEFAULT_SETUP,
   INTERVIEWERS,
@@ -24,6 +24,7 @@ const webAppUrl = marketingLinks(locale).webAppUrl;
 const action = webAppUrl
   ? new URL('/interview/setup', webAppUrl).href
   : `${localeHome(locale)}#waitlist`;
+const language = appLanguage(locale);
 
 const minutes = (n: number) => fill(i.minutes, { n });
 const stageTimes = (length: (typeof LENGTHS)[number]) => {
@@ -46,6 +47,7 @@ const when = (field: string, value: string, chosen: string) => ({
 
 <interview-setup>
   <form class="setup panel" method="get" action={action}>
+    {language && <input type="hidden" name="lang" value={language} />}
     <div class="setup__choices">
       <fieldset>
         <legend class="setup__legend">{i.role}</legend>
